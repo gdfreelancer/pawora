@@ -11,3 +11,10 @@ class HealthEmptyState extends StatelessWidget {const HealthEmptyState({super.ke
 class CareStatusChip extends StatelessWidget {const CareStatusChip(this.status,{super.key});final CareStatus status;@override Widget build(BuildContext c){final color=switch(status){CareStatus.completed=>AppColors.success,CareStatus.cancelled=>AppColors.textMuted,CareStatus.missed=>AppColors.error,CareStatus.active=>AppColors.primary,CareStatus.upcoming=>AppColors.warning};return DecoratedBox(decoration:BoxDecoration(color:color.withValues(alpha:.14),borderRadius:BorderRadius.circular(20)),child:Padding(padding:const EdgeInsets.symmetric(horizontal:10,vertical:5),child:Text(statusLabel(status),style:TextStyle(color:color,fontSize:11,fontWeight:FontWeight.w800))));}}
 class PetRequiredState extends StatelessWidget {const PetRequiredState({super.key});@override Widget build(BuildContext c)=>const Center(child:Padding(padding:EdgeInsets.all(28),child:Column(mainAxisSize:MainAxisSize.min,children:[Icon(LucideIcons.pawPrint,size:42,color:AppColors.primary),SizedBox(height:12),Text('Add a pet first',style:TextStyle(fontSize:18,fontWeight:FontWeight.w900,color:AppColors.text)),SizedBox(height:6),Text('Create a pet profile in My Pets before adding health information.',textAlign:TextAlign.center,style:TextStyle(color:AppColors.textMuted))])));}
 Widget healthInfoRow(String label,String value)=>Padding(padding:const EdgeInsets.symmetric(vertical:7),child:Row(children:[Expanded(child:Text(label,style:const TextStyle(color:AppColors.textMuted,fontSize:13))),Text(value,style:const TextStyle(color:AppColors.text,fontWeight:FontWeight.w800,fontSize:13))]));
+
+extension HealthIterableFirstOrNull<T> on Iterable<T> {
+  T? get firstOrNull {
+    final cursor = iterator;
+    return cursor.moveNext() ? cursor.current : null;
+  }
+}
