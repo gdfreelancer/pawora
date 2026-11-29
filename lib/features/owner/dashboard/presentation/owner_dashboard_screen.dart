@@ -13,6 +13,7 @@ import '../../pets/presentation/pet_form_screen.dart';
 import '../../pets/presentation/pet_list_screen.dart';
 import '../../health/presentation/health_tracking_screen.dart';
 import '../../health/presentation/appointments_screen.dart';
+import '../../additional/presentation/owner_additional_screen.dart';
 
 class OwnerDashboardScreen extends StatefulWidget {
   const OwnerDashboardScreen({super.key});
@@ -50,7 +51,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: _tab == 2 || _tab == 3 ? null : AppBar(
+    appBar: _tab == 2 || _tab == 3 || _tab == 5 ? null : AppBar(
       title: Row(children: [
         Container(width: 34, height: 34, decoration: const BoxDecoration(
           color: AppColors.primarySoft, shape: BoxShape.circle),
@@ -69,12 +70,14 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
         onViewPets: () => setState(() => _tab = 1),
         onViewHealth: () => setState(() => _tab = 2),
         onViewAppointments: () => setState(() => _tab = 3),
+        onViewMore: () => setState(() => _tab = 5),
         selectedPetId: _selectedPetId,
         onSelectPet: (id) => setState(() => _selectedPetId = id)),
       const PetListScreen(),
       const HealthTrackingScreen(),
       const AppointmentsScreen(),
       _ProfileTab(onChangeRole: _changeRole),
+      const OwnerAdditionalScreen(),
     ]),
     bottomNavigationBar: NavigationBar(
       selectedIndex: _tab,
@@ -85,6 +88,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
         NavigationDestination(icon: Icon(LucideIcons.heartPulse), label: 'Health'),
         NavigationDestination(icon: Icon(LucideIcons.calendarDays), label: 'Visits'),
         NavigationDestination(icon: Icon(LucideIcons.userRound), label: 'Profile'),
+        NavigationDestination(icon: Icon(LucideIcons.grid2x2), label: 'More'),
       ],
     ),
     floatingActionButton: _tab == 1 ? FloatingActionButton.extended(
@@ -95,8 +99,8 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
 
 class _OwnerHomeTab extends StatelessWidget {
   const _OwnerHomeTab({required this.onAddPet, required this.onOpenPet,
-    required this.onViewPets, required this.onViewHealth, required this.onViewAppointments, required this.selectedPetId, required this.onSelectPet});
-  final VoidCallback onAddPet, onViewPets, onViewHealth, onViewAppointments;
+    required this.onViewPets, required this.onViewHealth, required this.onViewAppointments, required this.onViewMore, required this.selectedPetId, required this.onSelectPet});
+  final VoidCallback onAddPet, onViewPets, onViewHealth, onViewAppointments, onViewMore;
   final ValueChanged<Pet> onOpenPet;
   final String? selectedPetId;
   final ValueChanged<String?> onSelectPet;
@@ -134,12 +138,15 @@ class _OwnerHomeTab extends StatelessWidget {
         const SizedBox(height: AppSpacing.lg),
         Text('Your pet care', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
         const SizedBox(height: AppSpacing.sm),
-        const PaworaCard(child: Row(children: [
-          Icon(LucideIcons.heart, color: AppColors.primary, size: 25),
-          SizedBox(width: AppSpacing.md),
-          Expanded(child: Text('Your pet's appointments, health observations, treatments and medical history are organised in Pawora.',
-            style: TextStyle(color: AppColors.textMuted, height: 1.45))),
-        ])),
+        InkWell(onTap: onViewMore, borderRadius: BorderRadius.circular(18), child: PaworaCard(child: Row(children: [
+          const Icon(LucideIcons.grid2x2, color: AppColors.primary, size: 25),
+          const SizedBox(width: AppSpacing.md),
+          const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('More care tools', style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
+            SizedBox(height: 3), Text('Reminders, training guides, pet shop and emergency support.', style: TextStyle(color: AppColors.textMuted, height: 1.4)),
+          ])),
+          const Icon(LucideIcons.chevronRight, color: AppColors.textMuted),
+        ]))),
       ]);
     },
   );

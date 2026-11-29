@@ -91,7 +91,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
           Row(children:[Expanded(child:Text(g.$1,style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text))),Container(padding:const EdgeInsets.symmetric(horizontal:9,vertical:4),decoration:BoxDecoration(color:AppColors.primarySoft,borderRadius:BorderRadius.circular(20)),child:Text(g.$2,style:const TextStyle(fontSize:10,color:AppColors.text,fontWeight:FontWeight.w800)))]),
           const SizedBox(height:6),Text(g.$3,style:const TextStyle(fontSize:12,color:AppColors.textMuted,height:1.4)),
           if(guidePet!=null)...[
-            const SizedBox(height:10),Row(children:[Expanded(child:Text(guidePet.name+' • '+count.toString()+'/5 practice sessions',style:const TextStyle(fontSize:11,color:AppColors.textMuted))),TextButton(onPressed:()=>s.saveTraining(TrainingProgress(id:guidePet.id+g.$1,petId:guidePet.id,topic:g.$1,completedSteps:(count+1).clamp(0,5),notes:progress?.notes??'')),child:Text(count>=5?'Completed':'Log session'))]),
+            const SizedBox(height:10),Row(children:[Expanded(child:Text(guidePet.name+' • '+count.toString()+'/5 practice sessions',style:const TextStyle(fontSize:11,color:AppColors.textMuted))),TextButton(onPressed:()=>s.saveTraining(TrainingProgress(id:guidePet.id+g.$1,petId:guidePet.id,topic:g.$1,completedSteps:(count+1).clamp(0,5).toInt(),notes:progress?.notes??'')),child:Text(count>=5?'Completed':'Log session'))]),
             LinearProgressIndicator(value:count/5,minHeight:5,backgroundColor:AppColors.surfaceSoft,color:AppColors.secondary,borderRadius:BorderRadius.circular(10)),
           ],
         ])));
@@ -153,7 +153,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
     if(value is EmergencyContact)OwnerAdditionalStore.instance.addContact(value);
   }
   TextStyle get _heading=>const TextStyle(fontSize:19,fontWeight:FontWeight.w900,color:AppColors.text);
-  IconData _productIcon(String category)=>category=='Food'?LucideIcons.bone:category=='Grooming'?LucideIcons.sparkles:category=='Toys'?LucideIcons.teddyBear:LucideIcons.shoppingBag;
+  IconData _productIcon(String category)=>category=='Food'?LucideIcons.bone:category=='Grooming'?LucideIcons.sparkles:category=='Toys'?LucideIcons.package:LucideIcons.shoppingBag;
   String _dateTime(DateTime d)=>d.day.toString().padLeft(2,'0')+'/'+d.month.toString().padLeft(2,'0')+'/'+d.year.toString()+' • '+d.hour.toString().padLeft(2,'0')+':'+d.minute.toString().padLeft(2,'0');
 }
 

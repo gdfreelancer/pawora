@@ -47,3 +47,12 @@ Google Fonts may need a first-run internet connection unless font files are bund
 - Daily-care overview with pet filter and today's meal/activity summaries.
 - Daily care is accessible from the Health & wellness hub.
 
+
+### Phase 4 — Pet Owner additional tools
+- In-app reminders for feeding, medication, vaccination, deworming, appointments, grooming, exercise and dental care, with due date/time, repeat label, completion and notes.
+- Positive-reinforcement training guides for dogs, cats and horses, plus simple per-pet practice-session progress.
+- Sample pet-shop catalogue with categories, product descriptions, illustrative prices, wishlist and local cart list. No checkout or live stock.
+- Emergency contacts for veterinarians, emergency clinics, pet hospitals and trusted contacts.
+- General emergency and first-aid guidance with clear direction to seek professional veterinary care.
+- New More tab and Home dashboard shortcut for these tools.
+
