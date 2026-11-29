@@ -154,11 +154,11 @@ class _DoctorPracticeScreenState extends State<DoctorPracticeScreen> {
     final result = TextEditingController(text: record?.result ?? '');
     final amount = TextEditingController(text: record?.amount == 0 ? '' : record!.amount.toString());
     String patientId = record?.patientId ?? store.patients.first.id;
-    String status = record?.status ?? 'Recorded';
-    DateTime date = record?.date ?? DateTime.now();
-    DateTime? due = record?.dueDate;
     final kind = record?.kind ?? _kind;
     final isInvoice = kind == PracticeRecordKind.invoice;
+    String status = isInvoice ? (record?.status == 'Paid' ? 'Paid' : 'Unpaid') : (record?.status ?? 'Recorded');
+    DateTime date = record?.date ?? DateTime.now();
+    DateTime? due = record?.dueDate;
     final saved = await showModalBottomSheet<bool>(context: context, isScrollControlled: true, backgroundColor: AppColors.surface, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))), builder: (ctx) => StatefulBuilder(builder: (ctx, refresh) => Padding(
       padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, MediaQuery.of(ctx).viewInsets.bottom + AppSpacing.lg),
       child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
