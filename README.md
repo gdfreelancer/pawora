@@ -39,3 +39,11 @@ This is a frontend-first implementation. There is no database, backend, API, Fir
 3. Run the app on an Android or iOS device/emulator.
 
 Google Fonts may need a first-run internet connection unless font files are bundled locally.
+
+### Phase 3 — Pet Owner daily care
+- Feeding diary with meal type, food, portion amount/unit, brand, date and notes.
+- Activity and exercise log for walks, play, training, running, hiking, riding or custom activities, including duration, intensity and optional distance.
+- Grooming history for baths, brushing, hair trims, nail trims, ear cleaning, dental care and hoof care, with provider and optional next-due date.
+- Daily-care overview with pet filter and today's meal/activity summaries.
+- Daily care is accessible from the Health & wellness hub.
+
