@@ -9,6 +9,7 @@ import '../../data/doctor_store.dart';
 import '../../domain/doctor_models.dart';
 import '../../presentation/doctor_clinical_screen.dart';
 import '../../presentation/doctor_practice_screen.dart';
+import '../../presentation/doctor_tools_screen.dart';
 import '../../presentation/appointment_form_sheet.dart';
 import '../../presentation/patient_detail_screen.dart';
 import '../../presentation/patient_form_sheet.dart';
@@ -74,6 +75,7 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
           onAdd: _addAppointment),
         const DoctorClinicalScreen(),
         const DoctorPracticeScreen(),
+        const DoctorToolsScreen(),
         _DoctorProfileTab(onChangeRole: _changeRole),
       ]),
       bottomNavigationBar: NavigationBar(
@@ -85,6 +87,7 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
           NavigationDestination(icon: Icon(LucideIcons.calendarDays), label: 'Schedule'),
           NavigationDestination(icon: Icon(LucideIcons.fileText), label: 'Clinical'),
           NavigationDestination(icon: Icon(LucideIcons.activity), label: 'Practice'),
+          NavigationDestination(icon: Icon(LucideIcons.wrench), label: 'Tools'),
           NavigationDestination(icon: Icon(LucideIcons.userRound), label: 'Profile'),
         ],
       ),

@@ -102,3 +102,18 @@ Google Fonts may need a first-run internet connection unless font files are bund
 - All Phase 7 data is local in-memory state only and is lost when the app process restarts. No database, backend, payment gateway, accounting integration, lab integration or notification scheduling is included.
 - Lab reference ranges and clinical interpretations must be entered and reviewed by the veterinarian; the app does not diagnose or automatically validate results.
 - Invoice payment status is a manual record only; no money is collected or reconciled.
+
+ 
+### Phase 8 — Veterinarian additional tools
+- Reminder workspace for appointments, follow-ups, vaccinations, preventive care, payments and general tasks.
+- Reminder create/edit/delete, optional patient association, due date/time, notes and completion/reopen status.
+- Overdue reminder highlighting and pending/completed summary counts.
+- Practice reports with patient, appointment, clinical, vaccination, laboratory and billing summaries.
+- Shareable PDF practice report with clinic identity and billing totals.
+- New Doctor Tools navigation destination; uses existing shared Pawora light theme and bottom-sheet reminder forms.
+- Patient-linked reminders are removed when the patient is deleted.
+
+### Phase 8 scope notes
+- Reminders are in-app records only; no background scheduling, push notifications or local notification permission flow is included.
+- Reports reflect temporary in-memory data and are not audited accounting or clinical reports. PDF export uses the existing native share/print integration.
+- No CSV export, database, backend or external integrations are included.
