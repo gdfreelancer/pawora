@@ -1,0 +1,112 @@
+import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/widgets/app_bottom_sheet.dart';
+import '../../../core/widgets/primary_button.dart';
+import '../domain/doctor_models.dart';
+
+class AppointmentFormSheet extends StatefulWidget {
+  const AppointmentFormSheet({super.key, required this.patients, this.appointment});
+  final List<DoctorPatient> patients;
+  final DoctorAppointment? appointment;
+
+  static Future<DoctorAppointment?> show(BuildContext context, {
+    required List<DoctorPatient> patients, DoctorAppointment? appointment,
+  }) => AppBottomSheet.show<DoctorAppointment>(context: context,
+    builder: (_) => AppointmentFormSheet(patients: patients, appointment: appointment));
+
+  @override
+  State<AppointmentFormSheet> createState() => _AppointmentFormSheetState();
+}
+
+class _AppointmentFormSheetState extends State<AppointmentFormSheet> {
+  final _formKey = GlobalKey<FormState>();
+  late String _patientId;
+  late final TextEditingController _title;
+  late final TextEditingController _reason;
+  late final TextEditingController _notes;
+  late DateTime _dateTime;
+  int _duration = 30;
+
+  @override
+  void initState() {
+    super.initState();
+    final a = widget.appointment;
+    _patientId = a?.patientId ?? widget.patients.first.id;
+    _title = TextEditingController(text: a?.title ?? 'Consultation');
+    _reason = TextEditingController(text: a?.reason ?? '');
+    _notes = TextEditingController(text: a?.notes ?? '');
+    _dateTime = a?.dateTime ?? DateTime.now().add(const Duration(hours: 1));
+    _duration = a?.durationMinutes ?? 30;
+  }
+
+  @override
+  void dispose() { _title.dispose(); _reason.dispose(); _notes.dispose(); super.dispose(); }
+
+  InputDecoration _dec(String label) => InputDecoration(labelText: label, filled: true,
+    fillColor: AppColors.surfaceSoft, border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none));
+
+  Future<void> _pickDateTime() async {
+    final date = await showDatePicker(context: context, initialDate: _dateTime,
+      firstDate: DateTime.now().subtract(const Duration(days: 365)),
+      lastDate: DateTime.now().add(const Duration(days: 365 * 5)));
+    if (date == null || !mounted) return;
+    final time = await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(_dateTime));
+    if (time != null) setState(() => _dateTime = DateTime(date.year, date.month, date.day, time.hour, time.minute));
+    else setState(() => _dateTime = DateTime(date.year, date.month, date.day, _dateTime.hour, _dateTime.minute));
+  }
+
+  void _save() {
+    if (!_formKey.currentState!.validate()) return;
+    final old = widget.appointment;
+    Navigator.pop(context, DoctorAppointment(
+      id: old?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
+      patientId: _patientId, title: _title.text.trim(), dateTime: _dateTime,
+      durationMinutes: _duration, reason: _reason.text.trim(), notes: _notes.text.trim(),
+      status: old?.status ?? DoctorAppointmentStatus.scheduled,
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg,
+      MediaQuery.viewInsetsOf(context).bottom + AppSpacing.lg),
+    child: Form(key: _formKey, child: SingleChildScrollView(child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+        Center(child: Container(width: 38, height: 4, decoration: BoxDecoration(
+          color: AppColors.border, borderRadius: BorderRadius.circular(9)))),
+        const SizedBox(height: AppSpacing.md),
+        Text(widget.appointment == null ? 'New appointment' : 'Edit appointment',
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
+        const SizedBox(height: AppSpacing.md),
+        DropdownButtonFormField<String>(
+          value: _patientId, decoration: _dec('Patient'),
+          items: widget.patients.map((p) => DropdownMenuItem(value: p.id, child: Text('${p.name} • ${p.ownerName}'))).toList(),
+          onChanged: (v) { if (v != null) setState(() => _patientId = v); },
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        TextFormField(controller: _title, decoration: _dec('Appointment type'),
+          validator: (v) => v == null || v.trim().isEmpty ? 'Required' : null),
+        const SizedBox(height: AppSpacing.sm),
+        TextFormField(controller: _reason, decoration: _dec('Reason / concern'), maxLines: 2),
+        const SizedBox(height: AppSpacing.sm),
+        OutlinedButton.icon(onPressed: _pickDateTime,
+          icon: const Icon(LucideIcons.calendarClock, size: 18),
+          label: Text('${_dateTime.day}/${_dateTime.month}/${_dateTime.year}  •  ${TimeOfDay.fromDateTime(_dateTime).format(context)}')),
+        const SizedBox(height: AppSpacing.sm),
+        DropdownButtonFormField<int>(
+          value: _duration, decoration: _dec('Duration'),
+          items: const [15, 30, 45, 60, 90].map((m) => DropdownMenuItem(value: m, child: Text('$m minutes'))).toList(),
+          onChanged: (v) { if (v != null) setState(() => _duration = v); },
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        TextFormField(controller: _notes, decoration: _dec('Internal notes'), maxLines: 2),
+        const SizedBox(height: AppSpacing.md),
+        PrimaryButton(label: widget.appointment == null ? 'Create appointment' : 'Save changes',
+          leading: const Icon(LucideIcons.check, size: 18), onPressed: _save),
+      ],
+    ))),
+  );
+}

@@ -1,0 +1,91 @@
+enum PatientSpecies { dog, cat, horse, other }
+
+extension PatientSpeciesLabel on PatientSpecies {
+  String get label => switch (this) {
+    PatientSpecies.dog => 'Dog',
+    PatientSpecies.cat => 'Cat',
+    PatientSpecies.horse => 'Horse',
+    PatientSpecies.other => 'Other',
+  };
+}
+
+enum DoctorAppointmentStatus { scheduled, completed, cancelled }
+
+extension DoctorAppointmentStatusLabel on DoctorAppointmentStatus {
+  String get label => switch (this) {
+    DoctorAppointmentStatus.scheduled => 'Scheduled',
+    DoctorAppointmentStatus.completed => 'Completed',
+    DoctorAppointmentStatus.cancelled => 'Cancelled',
+  };
+}
+
+class DoctorPatient {
+  DoctorPatient({
+    required this.id,
+    required this.name,
+    required this.species,
+    this.breed = '',
+    this.gender = '',
+    this.dateOfBirth,
+    this.weightKg,
+    this.color = '',
+    this.microchip = '',
+    this.allergies = '',
+    this.medicalNotes = '',
+    required this.ownerName,
+    this.ownerPhone = '',
+    this.ownerEmail = '',
+    this.emergencyContact = '',
+    this.emergencyPhone = '',
+  });
+
+  final String id;
+  String name;
+  PatientSpecies species;
+  String breed;
+  String gender;
+  DateTime? dateOfBirth;
+  double? weightKg;
+  String color;
+  String microchip;
+  String allergies;
+  String medicalNotes;
+  String ownerName;
+  String ownerPhone;
+  String ownerEmail;
+  String emergencyContact;
+  String emergencyPhone;
+
+  String get ageLabel {
+    final dob = dateOfBirth;
+    if (dob == null) return 'Age not added';
+    final months = (DateTime.now().year - dob.year) * 12 + DateTime.now().month - dob.month;
+    if (months < 12) return '${months < 0 ? 0 : months} months';
+    var years = DateTime.now().year - dob.year;
+    if (DateTime.now().month < dob.month ||
+        (DateTime.now().month == dob.month && DateTime.now().day < dob.day)) years--;
+    return '${years < 0 ? 0 : years} years';
+  }
+}
+
+class DoctorAppointment {
+  DoctorAppointment({
+    required this.id,
+    required this.patientId,
+    required this.title,
+    required this.dateTime,
+    this.durationMinutes = 30,
+    this.reason = '',
+    this.notes = '',
+    this.status = DoctorAppointmentStatus.scheduled,
+  });
+
+  final String id;
+  String patientId;
+  String title;
+  DateTime dateTime;
+  int durationMinutes;
+  String reason;
+  String notes;
+  DoctorAppointmentStatus status;
+}

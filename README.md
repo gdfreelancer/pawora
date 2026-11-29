@@ -56,3 +56,17 @@ Google Fonts may need a first-run internet connection unless font files are bund
 - General emergency and first-aid guidance with clear direction to seek professional veterinary care.
 - New More tab and Home dashboard shortcut for these tools.
 
+
+### Phase 5 — Veterinarian core experience
+- Veterinarian overview dashboard with patient totals, today's appointments, upcoming visits and quick actions.
+- Independent doctor-side patient registry for dogs, cats, horses and other species, with search by pet, breed or guardian.
+- Patient profiles with pet details, guardian contact information, emergency contact, microchip reference, known allergies and clinical overview notes.
+- Add, edit and remove patient records; removing a patient also removes its locally stored appointments.
+- Appointment creation and editing with patient selection, visit type, reason, date/time, duration and internal notes.
+- Daily schedule view with date navigation, appointment status, and actions to edit, complete, cancel or delete visits.
+- Practice profile placeholder and role switching, using the same Pawora light theme as the Pet Owner experience.
+
+### Current scope and limitations
+- Veterinarian patient and appointment data is stored separately from Pet Owner data and exists only in memory. There is no patient sharing or booking synchronization between devices or roles.
+- The schedule is a local day/agenda view with date navigation, not a connected clinic calendar. No online booking, availability sync, notifications, billing or external contact integration is included yet.
+- Owner and veterinarian records are not persisted after the app process restarts. Database and backend integration remain deferred.
