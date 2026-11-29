@@ -114,7 +114,7 @@ class _FilterChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(right: AppSpacing.xs),
-    child: ChoiceChip(label: Text(label), selected: selected, onSelected: (_) => onTap(),
+    child: ChoiceChip(label: Text(label), selected: selected, showCheckmark: false, onSelected: (_) => onTap(),
       selectedColor: AppColors.primarySoft, backgroundColor: AppColors.surface,
       side: BorderSide(color: selected ? AppColors.primary : AppColors.border),
       labelStyle: const TextStyle(color: AppColors.text, fontWeight: FontWeight.w700)),

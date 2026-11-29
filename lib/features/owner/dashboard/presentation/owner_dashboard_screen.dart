@@ -166,7 +166,7 @@ class _SelectedPetCard extends StatelessWidget {
       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
         const Text('Your pet', style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)),
         if (pets.length > 1) DropdownButton<String>(
-          value: selected.id, underline: const SizedBox.shrink(),
+          value: selected.id, icon: const Icon(LucideIcons.chevronDown, color: AppColors.primary), underline: const SizedBox.shrink(),
           items: pets.map((pet) => DropdownMenuItem(value: pet.id, child: Text(pet.name))).toList(),
           onChanged: onSelect,
         ),
