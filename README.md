@@ -15,7 +15,7 @@ Pawora is a multi-role pet care and veterinary practice app with one shared, lig
 - Separate Owner and Veterinarian role entry points.
 
 ### Phase 1 — Pet Owner core experience
-- Owner dashboard with Home, My Pets and Profile.
+- Owner dashboard with Home, My Pets, Health, Visits, Profile and More destinations.
 - Multiple pet profiles; add, edit, view and delete.
 - Dog, Cat and Horse species, pet photo gallery selection and local SVG fallbacks.
 - Name, breed, gender, date of birth, calculated age, weight, color, microchip and notes.
@@ -117,3 +117,16 @@ Google Fonts may need a first-run internet connection unless font files are bund
 - Reminders are in-app records only; no background scheduling, push notifications or local notification permission flow is included.
 - Reports reflect temporary in-memory data and are not audited accounting or clinical reports. PDF export uses the existing native share/print integration.
 - No CSV export, database, backend or external integrations are included.
+
+
+### Phase 9 — Final integration & quality
+- Added coordinated pet deletion: removing an Owner pet now also clears that pet's appointments, treatments, weight/vital history, vaccinations, medical records, meals, activities, grooming history, care reminders and training progress.
+- Kept emergency contacts and shop wishlist/cart selections independent because they are not tied to an individual pet in the current data model.
+- Standardised Owner data-store cleanup methods and ensured observers are notified only when related records were actually removed.
+- Confirmed both roles continue to use the same shared light theme, typography, Lucide icon set and bottom-sheet interaction patterns.
+- Preserved the frontend-only scope: all records remain temporary in-memory data; no backend, database, authentication or cross-device sync was introduced.
+
+### Final integration notes
+- Deleting a pet permanently removes its associated in-memory Owner records for the current app session. This mirrors the Doctor patient-deletion cleanup behavior.
+- Owner and Doctor profiles and records remain separate by design. A future shared clinic workflow will require an explicit data-sharing and synchronization layer.
+- Automated Flutter analysis, dependency resolution and device builds have not been run as part of this repository update.

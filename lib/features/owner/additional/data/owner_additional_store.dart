@@ -3,23 +3,55 @@ import '../domain/owner_additional_models.dart';
 
 class OwnerAdditionalStore extends ChangeNotifier {
   OwnerAdditionalStore._();
-  static final instance=OwnerAdditionalStore._();
-  final List<CareReminder> _reminders=[];
-  final List<TrainingProgress> _training=[];
-  final List<EmergencyContact> _contacts=[];
-  final Set<String> _wishlist={};
-  final Set<String> _cart={};
-  List<CareReminder> get reminders=>List.unmodifiable(_reminders);
-  List<TrainingProgress> get training=>List.unmodifiable(_training);
-  List<EmergencyContact> get contacts=>List.unmodifiable(_contacts);
-  Set<String> get wishlist=>Set.unmodifiable(_wishlist);
-  Set<String> get cart=>Set.unmodifiable(_cart);
-  void addReminder(CareReminder e){_reminders.add(e);notifyListeners();}
-  void toggleReminder(String id){final i=_reminders.indexWhere((e)=>e.id==id);if(i<0)return;_reminders[i]=_reminders[i].copyWith(completed:!_reminders[i].completed);notifyListeners();}
-  void removeReminder(String id){_reminders.removeWhere((e)=>e.id==id);notifyListeners();}
-  void saveTraining(TrainingProgress e){final i=_training.indexWhere((x)=>x.petId==e.petId&&x.topic==e.topic);if(i<0){_training.add(e);}else{_training[i]=e;}notifyListeners();}
-  void addContact(EmergencyContact e){_contacts.add(e);notifyListeners();}
-  void removeContact(String id){_contacts.removeWhere((e)=>e.id==id);notifyListeners();}
-  void toggleWishlist(String id){_wishlist.contains(id)?_wishlist.remove(id):_wishlist.add(id);notifyListeners();}
-  void toggleCart(String id){_cart.contains(id)?_cart.remove(id):_cart.add(id);notifyListeners();}
+  static final instance = OwnerAdditionalStore._();
+
+  final List<CareReminder> _reminders = [];
+  final List<TrainingProgress> _training = [];
+  final List<EmergencyContact> _contacts = [];
+  final Set<String> _wishlist = {};
+  final Set<String> _cart = {};
+
+  List<CareReminder> get reminders => List.unmodifiable(_reminders);
+  List<TrainingProgress> get training => List.unmodifiable(_training);
+  List<EmergencyContact> get contacts => List.unmodifiable(_contacts);
+  Set<String> get wishlist => Set.unmodifiable(_wishlist);
+  Set<String> get cart => Set.unmodifiable(_cart);
+
+  void addReminder(CareReminder value) { _reminders.add(value); notifyListeners(); }
+  void toggleReminder(String id) {
+    final index = _reminders.indexWhere((item) => item.id == id);
+    if (index < 0) return;
+    _reminders[index] = _reminders[index].copyWith(completed: !_reminders[index].completed);
+    notifyListeners();
+  }
+  void removeReminder(String id) { _reminders.removeWhere((item) => item.id == id); notifyListeners(); }
+  void saveTraining(TrainingProgress value) {
+    final index = _training.indexWhere((item) => item.petId == value.petId && item.topic == value.topic);
+    if (index < 0) {
+      _training.add(value);
+    } else {
+      _training[index] = value;
+    }
+    notifyListeners();
+  }
+  void addContact(EmergencyContact value) { _contacts.add(value); notifyListeners(); }
+  void removeContact(String id) { _contacts.removeWhere((item) => item.id == id); notifyListeners(); }
+  void toggleWishlist(String id) {
+    _wishlist.contains(id) ? _wishlist.remove(id) : _wishlist.add(id);
+    notifyListeners();
+  }
+  void toggleCart(String id) {
+    _cart.contains(id) ? _cart.remove(id) : _cart.add(id);
+    notifyListeners();
+  }
+
+  /// Removes pet-specific reminders and training progress.
+  /// Emergency contacts and shop selections are intentionally not pet-scoped.
+  void removePetRecords(String petId) {
+    final before = _reminders.length + _training.length;
+    _reminders.removeWhere((item) => item.petId == petId);
+    _training.removeWhere((item) => item.petId == petId);
+    final after = _reminders.length + _training.length;
+    if (before != after) notifyListeners();
+  }
 }
