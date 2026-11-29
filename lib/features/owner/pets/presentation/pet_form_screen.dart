@@ -1,0 +1,144 @@
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/primary_button.dart';
+import '../domain/pet.dart';
+
+class PetFormScreen extends StatefulWidget {
+  const PetFormScreen({super.key, this.pet});
+  final Pet? pet;
+  @override
+  State<PetFormScreen> createState() => _PetFormScreenState();
+}
+
+class _PetFormScreenState extends State<PetFormScreen> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _name, _breed, _weight, _color, _microchip, _notes;
+  late PetSpecies _species;
+  late String _gender;
+  DateTime? _dob;
+  String? _imagePath;
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final pet = widget.pet;
+    _name = TextEditingController(text: pet?.name ?? '');
+    _breed = TextEditingController(text: pet?.breed ?? '');
+    _weight = TextEditingController(text: pet?.weightKg?.toString() ?? '');
+    _color = TextEditingController(text: pet?.color ?? '');
+    _microchip = TextEditingController(text: pet?.microchip ?? '');
+    _notes = TextEditingController(text: pet?.notes ?? '');
+    _species = pet?.species ?? PetSpecies.dog;
+    _gender = pet?.gender ?? 'Not specified';
+    _dob = pet?.dateOfBirth;
+    _imagePath = pet?.imagePath;
+  }
+
+  @override
+  void dispose() {
+    _name.dispose(); _breed.dispose(); _weight.dispose();
+    _color.dispose(); _microchip.dispose(); _notes.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pickPhoto() async {
+    final picked = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 82, maxWidth: 1200);
+    if (picked != null && mounted) setState(() => _imagePath = picked.path);
+  }
+
+  Future<void> _pickDate() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(context: context, initialDate: _dob ?? now,
+      firstDate: DateTime(now.year - 35), lastDate: now);
+    if (picked != null) setState(() => _dob = picked);
+  }
+
+  void _save() {
+    if (!_formKey.currentState!.validate() || _saving) return;
+    setState(() => _saving = true);
+    Navigator.of(context).pop(Pet(
+      id: widget.pet?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
+      name: _name.text.trim(), species: _species, breed: _breed.text.trim(),
+      gender: _gender, dateOfBirth: _dob, weightKg: double.tryParse(_weight.text.trim()),
+      color: _color.text.trim(), microchip: _microchip.text.trim(),
+      notes: _notes.text.trim(), imagePath: _imagePath,
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(widget.pet == null ? 'Add a pet' : 'Edit pet'),
+      leading: IconButton(onPressed: () => Navigator.pop(context),
+        icon: const Icon(LucideIcons.arrowLeft, color: AppColors.primary))),
+    body: Form(key: _formKey, child: ListView(
+      padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.xxl),
+      children: [
+        Center(child: InkWell(onTap: _pickPhoto, borderRadius: BorderRadius.circular(70),
+          child: Stack(alignment: Alignment.bottomRight, children: [
+            Container(width: 116, height: 116, padding: const EdgeInsets.all(14),
+              decoration: const BoxDecoration(color: AppColors.primarySoft, shape: BoxShape.circle),
+              child: ClipOval(child: _imagePath != null
+                ? Image.file(File(_imagePath!), fit: BoxFit.cover, width: 116, height: 116)
+                : SvgPicture.asset(_species.asset, fit: BoxFit.contain))),
+            Container(width: 34, height: 34,
+              decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+              child: const Icon(LucideIcons.camera, color: Colors.white, size: 17)),
+          ]))),
+        const SizedBox(height: AppSpacing.xs),
+        const Center(child: Text('Add a pet photo', style: TextStyle(color: AppColors.textMuted, fontSize: 12))),
+        const SizedBox(height: AppSpacing.lg),
+        _label('Pet name'),
+        TextFormField(controller: _name, textCapitalization: TextCapitalization.words,
+          validator: (v) => v == null || v.trim().isEmpty ? 'Please enter your pet name' : null,
+          decoration: const InputDecoration(hintText: 'e.g. Bella')),
+        const SizedBox(height: AppSpacing.md),
+        _label('Species'),
+        DropdownButtonFormField<PetSpecies>(value: _species, decoration: const InputDecoration(),
+          items: PetSpecies.values.map((e) => DropdownMenuItem(value: e, child: Text(e.label))).toList(),
+          onChanged: (v) { if (v != null) setState(() => _species = v); }),
+        const SizedBox(height: AppSpacing.md),
+        _label('Breed'),
+        TextFormField(controller: _breed, textCapitalization: TextCapitalization.words,
+          decoration: const InputDecoration(hintText: 'Enter breed')),
+        const SizedBox(height: AppSpacing.md),
+        _label('Gender'),
+        DropdownButtonFormField<String>(value: _gender, decoration: const InputDecoration(),
+          items: const ['Not specified', 'Male', 'Female'].map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(),
+          onChanged: (v) { if (v != null) setState(() => _gender = v); }),
+        const SizedBox(height: AppSpacing.md),
+        _label('Date of birth'),
+        OutlinedButton.icon(onPressed: _pickDate, icon: const Icon(LucideIcons.calendarDays, size: 18),
+          label: Text(_dob == null ? 'Select date' : '${_dob!.day.toString().padLeft(2, '0')}/${_dob!.month.toString().padLeft(2, '0')}/${_dob!.year}')),
+        const SizedBox(height: AppSpacing.md),
+        _label('Weight (kg)'),
+        TextFormField(controller: _weight, keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          validator: (v) => v != null && v.trim().isNotEmpty && double.tryParse(v) == null ? 'Enter a valid weight' : null,
+          decoration: const InputDecoration(hintText: 'e.g. 8.5')),
+        const SizedBox(height: AppSpacing.md),
+        _label('Color'),
+        TextFormField(controller: _color, decoration: const InputDecoration(hintText: 'e.g. Golden')),
+        const SizedBox(height: AppSpacing.md),
+        _label('Microchip number'),
+        TextFormField(controller: _microchip, decoration: const InputDecoration(hintText: 'Optional')),
+        const SizedBox(height: AppSpacing.md),
+        _label('Additional notes'),
+        TextFormField(controller: _notes, minLines: 3, maxLines: 5,
+          decoration: const InputDecoration(hintText: 'Allergies, special needs or anything to remember')),
+        const SizedBox(height: AppSpacing.xl),
+        PrimaryButton(label: widget.pet == null ? 'Save pet profile' : 'Save changes',
+          onPressed: _save, leading: const Icon(LucideIcons.check, size: 18, color: Colors.white)),
+      ],
+    )),
+  );
+
+  Widget _label(String value) => Padding(
+    padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+    child: Text(value, style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)),
+  );
+}

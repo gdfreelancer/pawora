@@ -1,65 +1,224 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/services/role_manager.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pawora_card.dart';
-import '../../../../core/widgets/section_title.dart';
+import '../../pets/data/pet_store.dart';
+import '../../pets/domain/pet.dart';
+import '../../pets/presentation/pet_detail_screen.dart';
+import '../../pets/presentation/pet_form_screen.dart';
+import '../../pets/presentation/pet_list_screen.dart';
 
-class OwnerDashboardScreen extends StatelessWidget {
+class OwnerDashboardScreen extends StatefulWidget {
   const OwnerDashboardScreen({super.key});
+  @override
+  State<OwnerDashboardScreen> createState() => _OwnerDashboardScreenState();
+}
 
-  Future<void> _changeRole(BuildContext context) async {
+class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
+  int _tab = 0;
+  String? _selectedPetId;
+
+  Future<void> _changeRole() async {
     await RoleManager.clearRole();
-    if (!context.mounted) return;
+    if (!mounted) return;
     Navigator.of(context).pushReplacementNamed('/role-selection');
+  }
+
+  Future<void> _addPet() async {
+    final pet = await Navigator.of(context).push<Pet>(
+      MaterialPageRoute(builder: (_) => const PetFormScreen()),
+    );
+    if (pet != null) {
+      PetStore.instance.add(pet);
+      setState(() => _selectedPetId = pet.id);
+    }
+  }
+
+  void _openSelectedPet(Pet pet) {
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => PetDetailScreen(
+      pet: pet,
+      onUpdated: PetStore.instance.update,
+      onDeleted: () => PetStore.instance.remove(pet.id),
+    )));
   }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Pawora'), actions: [
-      IconButton(tooltip: 'Change role', onPressed: () => _changeRole(context),
-        icon: const Icon(LucideIcons.settings2, color: AppColors.primary)),
-      const SizedBox(width: AppSpacing.xs),
+    appBar: AppBar(
+      title: Row(children: [
+        Container(width: 34, height: 34, decoration: const BoxDecoration(
+          color: AppColors.primarySoft, shape: BoxShape.circle),
+          child: const Icon(LucideIcons.pawPrint, color: AppColors.primary, size: 19)),
+        const SizedBox(width: AppSpacing.xs),
+        const Text('Pawora'),
+      ]),
+      actions: [
+        IconButton(tooltip: 'Change role', onPressed: _changeRole,
+          icon: const Icon(LucideIcons.settings2, color: AppColors.primary)),
+        const SizedBox(width: AppSpacing.xs),
+      ],
+    ),
+    body: IndexedStack(index: _tab, children: [
+      _OwnerHomeTab(onAddPet: _addPet, onOpenPet: _openSelectedPet,
+        onViewPets: () => setState(() => _tab = 1), selectedPetId: _selectedPetId,
+        onSelectPet: (id) => setState(() => _selectedPetId = id)),
+      const PetListScreen(),
+      _ProfileTab(onChangeRole: _changeRole),
     ]),
-    body: ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
-      Text('Hello, Pet Parent!', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
-      const SizedBox(height: AppSpacing.xs),
-      Text('A little care makes every paw happier.', style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.textMuted)),
-      const SizedBox(height: AppSpacing.xl),
-      const PaworaCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(LucideIcons.pawPrint, color: AppColors.primary, size: 28),
-        SizedBox(height: AppSpacing.sm),
-        Text('Your pet journey starts here', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.text)),
-        SizedBox(height: AppSpacing.xs),
-        Text('Pet profiles, health records and daily care tools will appear here as we build the next phases.',
-          style: TextStyle(color: AppColors.textMuted, height: 1.45)),
-      ])),
-      const SizedBox(height: AppSpacing.xl),
-      const SectionTitle(title: 'Getting started'),
-      const SizedBox(height: AppSpacing.sm),
-      const _SetupTile(icon: LucideIcons.pawPrint, title: 'Add your first pet', subtitle: 'Create a profile for your dog, cat or horse.'),
-      const SizedBox(height: AppSpacing.sm),
-      const _SetupTile(icon: LucideIcons.heartPulse, title: 'Keep health details together', subtitle: 'Track important care information in one place.'),
-    ]),
+    bottomNavigationBar: NavigationBar(
+      selectedIndex: _tab,
+      onDestinationSelected: (value) => setState(() => _tab = value),
+      destinations: const [
+        NavigationDestination(icon: Icon(LucideIcons.house), label: 'Home'),
+        NavigationDestination(icon: Icon(LucideIcons.pawPrint), label: 'My Pets'),
+        NavigationDestination(icon: Icon(LucideIcons.userRound), label: 'Profile'),
+      ],
+    ),
+    floatingActionButton: _tab == 1 ? FloatingActionButton.extended(
+      onPressed: _addPet, backgroundColor: AppColors.primary, foregroundColor: Colors.white,
+      icon: const Icon(LucideIcons.plus), label: const Text('Add pet')) : null,
   );
 }
 
-class _SetupTile extends StatelessWidget {
-  const _SetupTile({required this.icon, required this.title, required this.subtitle});
-  final IconData icon;
-  final String title, subtitle;
+class _OwnerHomeTab extends StatelessWidget {
+  const _OwnerHomeTab({required this.onAddPet, required this.onOpenPet,
+    required this.onViewPets, required this.selectedPetId, required this.onSelectPet});
+  final VoidCallback onAddPet, onViewPets;
+  final ValueChanged<Pet> onOpenPet;
+  final String? selectedPetId;
+  final ValueChanged<String?> onSelectPet;
 
   @override
-  Widget build(BuildContext context) => PaworaCard(child: Row(children: [
-    Container(width: 44, height: 44,
-      decoration: const BoxDecoration(color: AppColors.primarySoft, shape: BoxShape.circle),
-      child: Icon(icon, color: AppColors.primary, size: 21)),
-    const SizedBox(width: AppSpacing.md),
-    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(title, style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)),
-      const SizedBox(height: 3),
-      Text(subtitle, style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: PetStore.instance,
+    builder: (context, _) {
+      final pets = PetStore.instance.pets;
+      final selected = pets.where((pet) => pet.id == selectedPetId).firstOrNull ?? (pets.isEmpty ? null : pets.first);
+      return ListView(padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 100), children: [
+        Text('Hello, Pet Parent!', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
+        const SizedBox(height: 4),
+        const Text('A little care makes every paw happier.', style: TextStyle(color: AppColors.textMuted)),
+        const SizedBox(height: AppSpacing.lg),
+        if (selected == null) _WelcomePetCard(onAdd: onAddPet) else _SelectedPetCard(
+          pets: pets, selected: selected, onSelect: onSelectPet, onOpen: () => onOpenPet(selected)),
+        const SizedBox(height: AppSpacing.lg),
+        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          Text('Quick actions', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
+          TextButton(onPressed: onViewPets, child: const Text('All pets')),
+        ]),
+        Row(children: [
+          Expanded(child: _QuickAction(icon: LucideIcons.pawPrint, label: 'Add pet', onTap: onAddPet)),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(child: _QuickAction(icon: LucideIcons.heartPulse, label: 'Health', onTap: onViewPets)),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(child: _QuickAction(icon: LucideIcons.calendarDays, label: 'Appointments', onTap: onViewPets)),
+        ]),
+        const SizedBox(height: AppSpacing.lg),
+        Text('Your pet care', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
+        const SizedBox(height: AppSpacing.sm),
+        const PaworaCard(child: Row(children: [
+          Icon(LucideIcons.heart, color: AppColors.primary, size: 25),
+          SizedBox(width: AppSpacing.md),
+          Expanded(child: Text('Keep your pet details in one place. Health records, reminders and daily care tools are coming in the next phases.',
+            style: TextStyle(color: AppColors.textMuted, height: 1.45))),
+        ])),
+      ]);
+    },
+  );
+}
+
+class _WelcomePetCard extends StatelessWidget {
+  const _WelcomePetCard({required this.onAdd});
+  final VoidCallback onAdd;
+  @override
+  Widget build(BuildContext context) => PaworaCard(padding: const EdgeInsets.all(AppSpacing.lg),
+    child: Column(children: [
+      SizedBox(height: 128, child: SvgPicture.asset('assets/images/pets/dog.svg')),
+      const SizedBox(height: AppSpacing.sm),
+      Text('Your pet journey starts here', textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
+      const SizedBox(height: AppSpacing.xs),
+      const Text('Create a profile for your dog, cat or horse and keep their important details close.',
+        textAlign: TextAlign.center, style: TextStyle(color: AppColors.textMuted, height: 1.45)),
+      const SizedBox(height: AppSpacing.md),
+      ElevatedButton.icon(onPressed: onAdd, icon: const Icon(LucideIcons.plus, size: 18), label: const Text('Add your first pet')),
+    ]));
+}
+
+class _SelectedPetCard extends StatelessWidget {
+  const _SelectedPetCard({required this.pets, required this.selected, required this.onSelect, required this.onOpen});
+  final List<Pet> pets;
+  final Pet selected;
+  final ValueChanged<String?> onSelect;
+  final VoidCallback onOpen;
+  @override
+  Widget build(BuildContext context) => PaworaCard(padding: const EdgeInsets.all(AppSpacing.md),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+        const Text('Your pet', style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)),
+        if (pets.length > 1) DropdownButton<String>(
+          value: selected.id, underline: const SizedBox.shrink(),
+          items: pets.map((pet) => DropdownMenuItem(value: pet.id, child: Text(pet.name))).toList(),
+          onChanged: onSelect,
+        ),
+      ]),
+      const SizedBox(height: AppSpacing.sm),
+      InkWell(onTap: onOpen, borderRadius: BorderRadius.circular(18),
+        child: Row(children: [
+          Container(width: 88, height: 88, padding: const EdgeInsets.all(10),
+            decoration: const BoxDecoration(color: AppColors.surfaceSoft, shape: BoxShape.circle),
+            child: SvgPicture.asset(selected.species.asset)),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(selected.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.text)),
+            const SizedBox(height: 3),
+            Text('${selected.breed.isEmpty ? selected.species.label : selected.breed} • ${selected.ageLabel}',
+              style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
+            const SizedBox(height: 8),
+            const Text('View pet profile', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w800, fontSize: 12)),
+          ])),
+          const Icon(LucideIcons.chevronRight, color: AppColors.textMuted),
+        ])),
+    ]));
+}
+
+class _QuickAction extends StatelessWidget {
+  const _QuickAction({required this.icon, required this.label, required this.onTap});
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => InkWell(onTap: onTap, borderRadius: BorderRadius.circular(18),
+    child: PaworaCard(padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 7),
+      child: Column(children: [
+        Icon(icon, color: AppColors.primary, size: 23),
+        const SizedBox(height: 7),
+        Text(label, textAlign: TextAlign.center, style: const TextStyle(fontSize: 11, color: AppColors.text, fontWeight: FontWeight.w800)),
+      ])));
+}
+
+class _ProfileTab extends StatelessWidget {
+  const _ProfileTab({required this.onChangeRole});
+  final VoidCallback onChangeRole;
+  @override
+  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
+    Text('Your profile', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
+    const SizedBox(height: AppSpacing.lg),
+    const PaworaCard(child: Row(children: [
+      CircleAvatar(radius: 27, backgroundColor: AppColors.primarySoft,
+        child: Icon(LucideIcons.userRound, color: AppColors.primary)),
+      SizedBox(width: AppSpacing.md),
+      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Pet Parent', style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
+        Text('Owner profile setup will be available soon.', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+      ]),
     ])),
-  ]));
+    const SizedBox(height: AppSpacing.md),
+    ListTile(leading: const Icon(LucideIcons.repeat2, color: AppColors.primary),
+      title: const Text('Change role'), trailing: const Icon(LucideIcons.chevronRight),
+      onTap: onChangeRole),
+  ]);
 }
