@@ -8,6 +8,7 @@ import '../../../core/widgets/section_title.dart';
 import '../data/doctor_store.dart';
 import '../domain/doctor_models.dart';
 import 'patient_form_sheet.dart';
+import 'doctor_clinical_screen.dart';
 
 class PatientDetailScreen extends StatefulWidget {
   const PatientDetailScreen({super.key, required this.patientId});
@@ -77,6 +78,14 @@ class _PatientDetailScreenState extends State<PatientDetailScreen> {
                 style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
               Text(a.status.label, style: const TextStyle(color: AppColors.primary, fontSize: 12, fontWeight: FontWeight.w700)),
             ])))),
+          const SizedBox(height: AppSpacing.lg),
+          SizedBox(width: double.infinity, child: ElevatedButton.icon(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => DoctorClinicalScreen(initialPatientId: patient.id),
+            )),
+            icon: const Icon(LucideIcons.fileText, size: 18),
+            label: const Text('Open clinical file'),
+          )),
           const SizedBox(height: AppSpacing.xl),
           OutlinedButton.icon(
             onPressed: () async {

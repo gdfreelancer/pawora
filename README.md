@@ -70,3 +70,20 @@ Google Fonts may need a first-run internet connection unless font files are bund
 - Veterinarian patient and appointment data is stored separately from Pet Owner data and exists only in memory. There is no patient sharing or booking synchronization between devices or roles.
 - The schedule is a local day/agenda view with date navigation, not a connected clinic calendar. No online booking, availability sync, notifications, billing or external contact integration is included yet.
 - Owner and veterinarian records are not persisted after the app process restarts. Database and backend integration remain deferred.
+
+### Phase 6 — Veterinarian clinical experience
+- Clinical workspace integrated into the veterinarian navigation and patient profiles.
+- Treatment plans with diagnosis, medication/treatment, dosage, frequency, duration, administration instructions, side effects, milestones, status and follow-up date.
+- Medical records with diagnosis, presenting symptoms, examination findings/results, care provided, record date and a manual attachment reference field.
+- Clinical notes with symptoms, findings, assessment/plan and follow-up date.
+- Prescription records with patient, medicine, dosage, frequency, duration, administration instructions, prescriber and refill details.
+- Edit and delete clinical entries; duplicate prescriptions to create a separate draft record.
+- Prescription history with create, edit, duplicate and delete actions; save reusable local prescription templates and apply them when creating a new prescription.
+- Prescription preview with native print workflow and shareable PDF export.
+- Removing a patient also removes that patient's local clinical entries.
+
+### Phase 6 scope notes
+- Clinical data is temporary in-memory data and is not shared with Pet Owner accounts or other devices.
+- The attachment field stores a reference/label only; binary document upload and storage are not included.
+- PDF export and printing are available through the device's native print/share sheet. Digital signatures, pharmacy transmission and electronic prescribing are not included.
+- Clinical content is a record-keeping interface, not automated diagnosis or medication guidance. Veterinarians must verify all clinical decisions and prescriptions.
