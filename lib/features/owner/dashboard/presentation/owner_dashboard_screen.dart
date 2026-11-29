@@ -97,7 +97,11 @@ class _OwnerHomeTab extends StatelessWidget {
     animation: PetStore.instance,
     builder: (context, _) {
       final pets = PetStore.instance.pets;
-      final selected = pets.where((pet) => pet.id == selectedPetId).firstOrNull ?? (pets.isEmpty ? null : pets.first);
+      Pet? selected;
+      for (final pet in pets) {
+        if (pet.id == selectedPetId) { selected = pet; break; }
+      }
+      selected ??= pets.isEmpty ? null : pets.first;
       return ListView(padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 100), children: [
         Text('Hello, Pet Parent!', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
         const SizedBox(height: 4),
