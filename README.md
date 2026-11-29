@@ -130,3 +130,13 @@ Google Fonts may need a first-run internet connection unless font files are bund
 - Deleting a pet permanently removes its associated in-memory Owner records for the current app session. This mirrors the Doctor patient-deletion cleanup behavior.
 - Owner and Doctor profiles and records remain separate by design. A future shared clinic workflow will require an explicit data-sharing and synchronization layer.
 - Automated Flutter analysis, dependency resolution and device builds have not been run as part of this repository update.
+
+
+## Build Android APK with GitHub Actions
+1. Open the repository's **Actions** tab.
+2. Select **Build Android APK**.
+3. Select **Run workflow**, choose the branch, and confirm **Run workflow**.
+4. Wait for the workflow to finish successfully.
+5. Open the completed run and download the `pawora-android-release-apk` artifact.
+
+The workflow is triggered only by `workflow_dispatch`. It does not run on pushes, commits, pull requests or releases. The build uses `flutter build apk --release` and uploads `app-release.apk` as a downloadable artifact.
