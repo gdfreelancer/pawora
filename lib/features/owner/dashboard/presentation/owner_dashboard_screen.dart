@@ -50,7 +50,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
+    appBar: _tab == 2 || _tab == 3 ? null : AppBar(
       title: Row(children: [
         Container(width: 34, height: 34, decoration: const BoxDecoration(
           color: AppColors.primarySoft, shape: BoxShape.circle),
