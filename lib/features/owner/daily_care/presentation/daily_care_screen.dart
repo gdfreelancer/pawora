@@ -5,7 +5,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pawora_card.dart';
 import '../../pets/data/pet_store.dart';
 import '../../pets/domain/pet.dart';
-import '../health/presentation/health_ui.dart';
+import '../../health/presentation/health_ui.dart';
 import '../domain/daily_care_models.dart';
 import '../data/daily_care_store.dart';
 
