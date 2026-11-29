@@ -102,13 +102,14 @@ class _OwnerHomeTab extends StatelessWidget {
         if (pet.id == selectedPetId) { selected = pet; break; }
       }
       selected ??= pets.isEmpty ? null : pets.first;
+      final activePet = selected;
       return ListView(padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 100), children: [
         Text('Hello, Pet Parent!', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
         const SizedBox(height: 4),
         const Text('A little care makes every paw happier.', style: TextStyle(color: AppColors.textMuted)),
         const SizedBox(height: AppSpacing.lg),
-        if (selected == null) _WelcomePetCard(onAdd: onAddPet) else _SelectedPetCard(
-          pets: pets, selected: selected, onSelect: onSelectPet, onOpen: () => onOpenPet(selected)),
+        if (activePet == null) _WelcomePetCard(onAdd: onAddPet) else _SelectedPetCard(
+          pets: pets, selected: activePet, onSelect: onSelectPet, onOpen: () => onOpenPet(activePet)),
         const SizedBox(height: AppSpacing.lg),
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Text('Quick actions', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
