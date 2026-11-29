@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -170,7 +171,7 @@ class _SelectedPetCard extends StatelessWidget {
         child: Row(children: [
           Container(width: 88, height: 88, padding: const EdgeInsets.all(10),
             decoration: const BoxDecoration(color: AppColors.surfaceSoft, shape: BoxShape.circle),
-            child: SvgPicture.asset(selected.species.asset)),
+            child: selected.imagePath == null ? SvgPicture.asset(selected.species.asset) : ClipOval(child: Image.file(File(selected.imagePath!), fit: BoxFit.cover))),
           const SizedBox(width: AppSpacing.md),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(selected.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.text)),

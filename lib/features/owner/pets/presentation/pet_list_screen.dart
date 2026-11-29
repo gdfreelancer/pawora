@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -90,7 +91,7 @@ class _PetTile extends StatelessWidget {
     child: PaworaCard(child: Row(children: [
       Container(width: 72, height: 72, padding: const EdgeInsets.all(10),
         decoration: const BoxDecoration(color: AppColors.surfaceSoft, shape: BoxShape.circle),
-        child: SvgPicture.asset(pet.species.asset)),
+        child: pet.imagePath == null ? SvgPicture.asset(pet.species.asset) : ClipOval(child: Image.file(File(pet.imagePath!), fit: BoxFit.cover))),
       const SizedBox(width: AppSpacing.md),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(pet.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.text)),
