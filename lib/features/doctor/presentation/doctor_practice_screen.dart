@@ -208,7 +208,7 @@ class _DoctorPracticeScreenState extends State<DoctorPracticeScreen> {
 
   Future<void> _editProfile() async {
     final p = DoctorStore.instance.practiceProfile;
-    final controllers = [p.doctorName,p.clinicName,p.phone,p.email,p.address,p.hours,p.services,p.fees].map(TextEditingController.new).toList();
+    final controllers = [p.doctorName,p.clinicName,p.phone,p.email,p.address,p.hours,p.services,p.fees].map((value) => TextEditingController(text: value)).toList();
     const labels = ['Veterinarian name','Clinic name','Phone','Email','Clinic address','Opening hours','Services offered','Consultation / service fees'];
     final saved = await showModalBottomSheet<bool>(context: context, isScrollControlled: true, backgroundColor: AppColors.surface, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))), builder: (ctx) => Padding(
       padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, MediaQuery.of(ctx).viewInsets.bottom + AppSpacing.lg),

@@ -69,7 +69,6 @@ class _Record extends StatelessWidget {
  final IconData icon;final String title,subtitle;final List<String> details;
  @override Widget build(BuildContext c)=>Padding(padding:const EdgeInsets.only(bottom:9),child:PaworaCard(child:Row(crossAxisAlignment:CrossAxisAlignment.start,children:[Container(width:40,height:40,decoration:const BoxDecoration(color:AppColors.primarySoft,shape:BoxShape.circle),child:Icon(icon,color:AppColors.primary,size:20)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),Text(subtitle,style:const TextStyle(fontSize:11,color:AppColors.textMuted)),for(final d in details)Padding(padding:const EdgeInsets.only(top:4),child:Text(d,style:const TextStyle(fontSize:12,color:AppColors.text)))]))])));
  }
-}
 class _CareForm extends StatefulWidget {const _CareForm({required this.pets,required this.tab});final List<Pet> pets;final int tab;@override State<_CareForm> createState()=>_CareFormState();}
 class _CareFormState extends State<_CareForm> {
  final keyForm=GlobalKey<FormState>();late String petId,choice;String unit='g',intensity='Moderate';
