@@ -11,6 +11,8 @@ import '../../pets/domain/pet.dart';
 import '../../pets/presentation/pet_detail_screen.dart';
 import '../../pets/presentation/pet_form_screen.dart';
 import '../../pets/presentation/pet_list_screen.dart';
+import '../../health/presentation/health_tracking_screen.dart';
+import '../../health/presentation/appointments_screen.dart';
 
 class OwnerDashboardScreen extends StatefulWidget {
   const OwnerDashboardScreen({super.key});
@@ -64,9 +66,14 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
     ),
     body: IndexedStack(index: _tab, children: [
       _OwnerHomeTab(onAddPet: _addPet, onOpenPet: _openSelectedPet,
-        onViewPets: () => setState(() => _tab = 1), selectedPetId: _selectedPetId,
+        onViewPets: () => setState(() => _tab = 1),
+        onViewHealth: () => setState(() => _tab = 2),
+        onViewAppointments: () => setState(() => _tab = 3),
+        selectedPetId: _selectedPetId,
         onSelectPet: (id) => setState(() => _selectedPetId = id)),
       const PetListScreen(),
+      const HealthTrackingScreen(),
+      const AppointmentsScreen(),
       _ProfileTab(onChangeRole: _changeRole),
     ]),
     bottomNavigationBar: NavigationBar(
@@ -75,6 +82,8 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
       destinations: const [
         NavigationDestination(icon: Icon(LucideIcons.house), label: 'Home'),
         NavigationDestination(icon: Icon(LucideIcons.pawPrint), label: 'My Pets'),
+        NavigationDestination(icon: Icon(LucideIcons.heartPulse), label: 'Health'),
+        NavigationDestination(icon: Icon(LucideIcons.calendarDays), label: 'Visits'),
         NavigationDestination(icon: Icon(LucideIcons.userRound), label: 'Profile'),
       ],
     ),
@@ -86,8 +95,8 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
 
 class _OwnerHomeTab extends StatelessWidget {
   const _OwnerHomeTab({required this.onAddPet, required this.onOpenPet,
-    required this.onViewPets, required this.selectedPetId, required this.onSelectPet});
-  final VoidCallback onAddPet, onViewPets;
+    required this.onViewPets, required this.onViewHealth, required this.onViewAppointments, required this.selectedPetId, required this.onSelectPet});
+  final VoidCallback onAddPet, onViewPets, onViewHealth, onViewAppointments;
   final ValueChanged<Pet> onOpenPet;
   final String? selectedPetId;
   final ValueChanged<String?> onSelectPet;
@@ -118,9 +127,9 @@ class _OwnerHomeTab extends StatelessWidget {
         Row(children: [
           Expanded(child: _QuickAction(icon: LucideIcons.pawPrint, label: 'Add pet', onTap: onAddPet)),
           const SizedBox(width: AppSpacing.sm),
-          Expanded(child: _QuickAction(icon: LucideIcons.heartPulse, label: 'Health', onTap: onViewPets)),
+          Expanded(child: _QuickAction(icon: LucideIcons.heartPulse, label: 'Health', onTap: onViewHealth)),
           const SizedBox(width: AppSpacing.sm),
-          Expanded(child: _QuickAction(icon: LucideIcons.calendarDays, label: 'Appointments', onTap: onViewPets)),
+          Expanded(child: _QuickAction(icon: LucideIcons.calendarDays, label: 'Appointments', onTap: onViewAppointments)),
         ]),
         const SizedBox(height: AppSpacing.lg),
         Text('Your pet care', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
@@ -128,7 +137,7 @@ class _OwnerHomeTab extends StatelessWidget {
         const PaworaCard(child: Row(children: [
           Icon(LucideIcons.heart, color: AppColors.primary, size: 25),
           SizedBox(width: AppSpacing.md),
-          Expanded(child: Text('Keep your pet details in one place. Health records, reminders and daily care tools are coming in the next phases.',
+          Expanded(child: Text('Your pet's appointments, health observations, treatments and medical history are organised in Pawora.',
             style: TextStyle(color: AppColors.textMuted, height: 1.45))),
         ])),
       ]);
