@@ -76,7 +76,7 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
         const DoctorClinicalScreen(),
         const DoctorPracticeScreen(),
         const DoctorToolsScreen(),
-        _DoctorProfileTab(onChangeRole: _changeRole),
+        const DoctorPracticeScreen(initialSection: 5),
       ]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,

@@ -9,13 +9,22 @@ import '../domain/doctor_models.dart';
 import '../domain/practice_models.dart';
 
 class DoctorPracticeScreen extends StatefulWidget {
-  const DoctorPracticeScreen({super.key});
+  const DoctorPracticeScreen({super.key, this.initialSection = 0});
+
+  final int initialSection;
+
   @override
   State<DoctorPracticeScreen> createState() => _DoctorPracticeScreenState();
 }
 
 class _DoctorPracticeScreenState extends State<DoctorPracticeScreen> {
   int _section = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _section = widget.initialSection.clamp(0, 5);
+  }
   static const _sections = ['Vitals', 'Vaccines', 'Laboratory', 'Preventive', 'Billing', 'Practice'];
   PracticeRecordKind get _kind => switch (_section) {
     0 => PracticeRecordKind.vital, 1 => PracticeRecordKind.vaccination,
