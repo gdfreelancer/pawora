@@ -4,9 +4,9 @@ class Appointment {
  final String id,petId,type,reason,clinic,vetName,notes; final DateTime dateTime; final double? fee; final CareStatus status;
 }
 class Treatment {
- Treatment({required this.id,required this.petId,required this.name,required this.dosage,required this.frequency,required this.startDate,required this.endDate,this.instructions='',this.diagnosis='',this.notes='',this.status=CareStatus.active,this.takenDays=const {}});
- final String id,petId,name,dosage,frequency,instructions,diagnosis,notes; final DateTime startDate,endDate; final CareStatus status; final Set<String> takenDays;
- Treatment copyWith({CareStatus? status,Set<String>? takenDays})=>Treatment(id:id,petId:petId,name:name,dosage:dosage,frequency:frequency,startDate:startDate,endDate:endDate,instructions:instructions,diagnosis:diagnosis,notes:notes,status:status??this.status,takenDays:takenDays??this.takenDays);
+ Treatment({required this.id,required this.petId,required this.name,required this.dosage,required this.frequency,required this.startDate,required this.endDate,this.instructions='',this.diagnosis='',this.notes='',this.status=CareStatus.active,this.takenDays=const {},this.missedDays=const {}});
+ final String id,petId,name,dosage,frequency,instructions,diagnosis,notes; final DateTime startDate,endDate; final CareStatus status; final Set<String> takenDays,missedDays;
+ Treatment copyWith({CareStatus? status,Set<String>? takenDays,Set<String>? missedDays})=>Treatment(id:id,petId:petId,name:name,dosage:dosage,frequency:frequency,startDate:startDate,endDate:endDate,instructions:instructions,diagnosis:diagnosis,notes:notes,status:status??this.status,takenDays:takenDays??this.takenDays,missedDays:missedDays??this.missedDays);
 }
 class WeightEntry { WeightEntry({required this.id,required this.petId,required this.kg,required this.date,this.note=''}); final String id,petId,note; final double kg; final DateTime date; }
 class VitalEntry { VitalEntry({required this.id,required this.petId,required this.date,this.temperatureC,this.heartRate,this.respiratoryRate,this.appetite='',this.waterIntake='',this.stool='',this.sleepHours,this.notes=''}); final String id,petId,appetite,waterIntake,stool,notes; final DateTime date; final double? temperatureC,sleepHours; final int? heartRate,respiratoryRate; }
