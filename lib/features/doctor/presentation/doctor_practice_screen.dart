@@ -23,7 +23,7 @@ class _DoctorPracticeScreenState extends State<DoctorPracticeScreen> {
   @override
   void initState() {
     super.initState();
-    _section = widget.initialSection.clamp(0, 5);
+    _section = widget.initialSection.clamp(0, 5).toInt();
   }
   static const _sections = ['Vitals', 'Vaccines', 'Laboratory', 'Preventive', 'Billing', 'Practice'];
   PracticeRecordKind get _kind => switch (_section) {
