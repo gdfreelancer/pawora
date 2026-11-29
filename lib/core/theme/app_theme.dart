@@ -27,6 +27,8 @@ abstract final class AppTheme {
     );
     return base.copyWith(
       textTheme: textTheme,
+      iconTheme: const IconThemeData(color: AppColors.textMuted),
+      primaryIconTheme: const IconThemeData(color: AppColors.primary),
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.background,
         foregroundColor: AppColors.text,
@@ -82,6 +84,11 @@ abstract final class AppTheme {
         ),
       ),
       dividerColor: AppColors.border,
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: AppColors.surface,
+        surfaceTintColor: AppColors.surface,
+        showDragHandle: true,
+      ),
       splashColor: AppColors.primarySoft,
       highlightColor: AppColors.primarySoft.withValues(alpha: .45),
     );
