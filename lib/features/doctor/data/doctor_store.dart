@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import '../domain/doctor_models.dart';
 import '../domain/clinical_models.dart';
+import '../domain/practice_models.dart';
 
 class DoctorStore extends ChangeNotifier {
   DoctorStore._();
@@ -10,11 +11,14 @@ class DoctorStore extends ChangeNotifier {
   final List<DoctorAppointment> _appointments = [];
   final List<DoctorClinicalEntry> _clinicalEntries = [];
   final List<DoctorPrescriptionTemplate> _prescriptionTemplates = [];
+  final List<DoctorPracticeRecord> _practiceRecords = [];
+  final DoctorPracticeProfile practiceProfile = DoctorPracticeProfile();
 
   List<DoctorPatient> get patients => List.unmodifiable(_patients);
   List<DoctorAppointment> get appointments => List.unmodifiable(_appointments);
   List<DoctorClinicalEntry> get clinicalEntries => List.unmodifiable(_clinicalEntries);
   List<DoctorPrescriptionTemplate> get prescriptionTemplates => List.unmodifiable(_prescriptionTemplates);
+  List<DoctorPracticeRecord> get practiceRecords => List.unmodifiable(_practiceRecords);
 
   DoctorPatient? patientById(String id) {
     for (final patient in _patients) {
@@ -39,6 +43,7 @@ class DoctorStore extends ChangeNotifier {
     _patients.removeWhere((item) => item.id == id);
     _appointments.removeWhere((item) => item.patientId == id);
     _clinicalEntries.removeWhere((item) => item.patientId == id);
+    _practiceRecords.removeWhere((item) => item.patientId == id);
     notifyListeners();
   }
 
@@ -73,6 +78,19 @@ class DoctorStore extends ChangeNotifier {
 
   void removeClinicalEntry(String id) {
     _clinicalEntries.removeWhere((item) => item.id == id);
+    notifyListeners();
+  }
+
+  void addPracticeRecord(DoctorPracticeRecord record) { _practiceRecords.add(record); notifyListeners(); }
+  void updatePracticeRecord(DoctorPracticeRecord record) {
+    final index = _practiceRecords.indexWhere((item) => item.id == record.id);
+    if (index >= 0) { _practiceRecords[index] = record; notifyListeners(); }
+  }
+  void removePracticeRecord(String id) { _practiceRecords.removeWhere((item) => item.id == id); notifyListeners(); }
+  void updatePracticeProfile(DoctorPracticeProfile value) {
+    practiceProfile.doctorName=value.doctorName; practiceProfile.clinicName=value.clinicName;
+    practiceProfile.phone=value.phone; practiceProfile.email=value.email; practiceProfile.address=value.address;
+    practiceProfile.hours=value.hours; practiceProfile.services=value.services; practiceProfile.fees=value.fees;
     notifyListeners();
   }
 

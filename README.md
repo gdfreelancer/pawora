@@ -87,3 +87,18 @@ Google Fonts may need a first-run internet connection unless font files are bund
 - The attachment field stores a reference/label only; binary document upload and storage are not included.
 - PDF export and printing are available through the device's native print/share sheet. Digital signatures, pharmacy transmission and electronic prescribing are not included.
 - Clinical content is a record-keeping interface, not automated diagnosis or medication guidance. Veterinarians must verify all clinical decisions and prescriptions.
+
+ 
+### Phase 7 — Veterinarian healthcare & practice
+- Patient vitals and health observations, including measurement/value, units, date and clinical notes.
+- Vaccination administration/history with vaccine details, status, administration date and next due date.
+- Laboratory test records with result and manually entered reference-range context.
+- Preventive-care records and schedules with due dates and statuses for follow-up.
+- Clinic and veterinarian profile, contact details, address, opening hours, offered services and fee guide.
+- Invoice records with service/reference, amount, due date and manual paid/unpaid status, plus invoiced and outstanding totals.
+- Dedicated Healthcare & practice workspace in veterinarian navigation; patient-linked records are removed when the patient is deleted.
+
+### Phase 7 scope notes
+- All Phase 7 data is local in-memory state only and is lost when the app process restarts. No database, backend, payment gateway, accounting integration, lab integration or notification scheduling is included.
+- Lab reference ranges and clinical interpretations must be entered and reviewed by the veterinarian; the app does not diagnose or automatically validate results.
+- Invoice payment status is a manual record only; no money is collected or reconciled.
