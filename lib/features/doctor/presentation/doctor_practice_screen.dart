@@ -194,7 +194,7 @@ class _DoctorPracticeScreenState extends State<DoctorPracticeScreen> {
         const SizedBox(height: AppSpacing.md),
         Text(record == null ? 'Add ${kind.label.toLowerCase()}' : 'Edit ${kind.label.toLowerCase()}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.text)),
         const SizedBox(height: AppSpacing.md),
-        DropdownButtonFormField<String>(value: patientId, decoration: const InputDecoration(labelText: 'Patient'), items: store.patients.map((p) => DropdownMenuItem(value: p.id, child: Text(p.name))).toList(), onChanged: (v) => refresh(() => patientId = v ?? patientId)),
+        AppSelectField<String>(label: 'Patient', value: patientId, items: store.patients.map((p) => p.id).toList(), itemLabel: (id) => store.patientById(id)?.name ?? 'Patient', onChanged: (v) => refresh(() => patientId = v)),
         const SizedBox(height: 10),
         TextField(controller: title, decoration: InputDecoration(labelText: isInvoice ? 'Invoice title / service' : kind == PracticeRecordKind.vital ? 'Measurement (e.g. Weight, Temperature)' : kind == PracticeRecordKind.vaccination ? 'Vaccine name' : kind == PracticeRecordKind.laboratory ? 'Test name' : 'Preventive care item')),
         const SizedBox(height: 10),
