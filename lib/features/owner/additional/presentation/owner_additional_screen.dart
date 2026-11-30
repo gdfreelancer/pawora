@@ -198,9 +198,9 @@ class _ReminderFormState extends State<_ReminderForm>{
  @override Widget build(BuildContext c)=>_FormSheet(title:widget.existing==null?'New reminder':'Edit reminder',child:Form(key:keyForm,child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
   _label('Pet'),AppSelectField<String>(label:'Pet',value:petId,items:widget.pets.map((p)=>p.id).toList(),itemLabel:(id)=>widget.pets.firstWhere((p)=>p.id==id).name,onChanged:(v)=>setState(()=>petId=v)),
   const SizedBox(height:9),_label('Reminder'),TextFormField(controller:title,validator:(v)=>v==null||v.trim().isEmpty?'Enter a reminder':null,decoration:const InputDecoration(hintText:'e.g. Evening medicine')),
-  const SizedBox(height:9),_label('Category'),DropdownButtonFormField<String>(value:category,items:categories.map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setState(()=>category=v!),decoration:const InputDecoration()),
+  const SizedBox(height:9),_label('Category'),AppSelectField<String>(label:'Category',value:category,items:categories,itemLabel:(v)=>v,onChanged:(v)=>setState(()=>category=v)),
   const SizedBox(height:9),_label('Due date and time'),OutlinedButton.icon(onPressed:pick,icon:const Icon(LucideIcons.calendarClock,size:17),label:Text(due.toString().substring(0,16))),
-  const SizedBox(height:9),_label('Repeat'),DropdownButtonFormField<String>(value:repeat,items:repeats.map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setState(()=>repeat=v!),decoration:const InputDecoration()),
+  const SizedBox(height:9),_label('Repeat'),AppSelectField<String>(label:'Repeat',value:repeat,items:repeats,itemLabel:(v)=>v,onChanged:(v)=>setState(()=>repeat=v)),
   const SizedBox(height:9),_label('Notes'),TextFormField(controller:notes,maxLines:2,decoration:const InputDecoration(hintText:'Optional details')),
   const SizedBox(height:AppSpacing.md),SizedBox(width:double.infinity,child:ElevatedButton(onPressed:save,child:Text(widget.existing==null?'Save reminder':'Save changes'))),
  ])));
@@ -214,7 +214,7 @@ class _ContactFormState extends State<_ContactForm>{
  @override Widget build(BuildContext c)=>_FormSheet(title:widget.existing==null?'Add emergency contact':'Edit emergency contact',child:Form(key:keyForm,child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
   _label('Contact name'),TextFormField(controller:name,validator:(v)=>v==null||v.trim().isEmpty?'Enter a name':null,decoration:const InputDecoration(hintText:'Clinic or contact name')),
   const SizedBox(height:9),_label('Phone'),TextFormField(controller:phone,keyboardType:TextInputType.phone,validator:(v)=>v==null||v.trim().isEmpty?'Enter a phone number':null,decoration:const InputDecoration(hintText:'Phone number')),
-  const SizedBox(height:9),_label('Type'),DropdownButtonFormField<String>(value:type,items:const ['Veterinarian','Emergency clinic','Pet hospital','Trusted contact','Other'].map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setState(()=>type=v!),decoration:const InputDecoration()),
+  const SizedBox(height:9),_label('Type'),AppSelectField<String>(label:'Contact type',value:type,items:const ['Veterinarian','Emergency clinic','Pet hospital','Trusted contact','Other'],itemLabel:(v)=>v,onChanged:(v)=>setState(()=>type=v)),
   const SizedBox(height:9),_label('Address'),TextFormField(controller:address,decoration:const InputDecoration(hintText:'Optional address')),
   const SizedBox(height:9),_label('Notes'),TextFormField(controller:notes,maxLines:2,decoration:const InputDecoration(hintText:'Opening hours or other details')),
   const SizedBox(height:AppSpacing.md),SizedBox(width:double.infinity,child:ElevatedButton(onPressed:save,child:Text(widget.existing==null?'Save contact':'Save changes'))),
