@@ -27,7 +27,7 @@ class AppSelectField<T> extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           Text(label, style: Theme.of(sheetContext).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: AppSpacing.sm),
-          Flexible(child: ListView.separated(shrinkWrap: true, itemCount: items.length, separatorBuilder: (_, __) => const SizedBox(height: 4), itemBuilder: (context, index) {
+          ConstrainedBox(constraints: const BoxConstraints(maxHeight: 360), child: ListView.separated(shrinkWrap: true, itemCount: items.length, separatorBuilder: (_, __) => const SizedBox(height: 4), itemBuilder: (context, index) {
             final item = items[index]; final selected = item == value;
             return Material(color: selected ? AppColors.primarySoft : Colors.transparent, borderRadius: BorderRadius.circular(AppRadius.md),
               child: InkWell(borderRadius: BorderRadius.circular(AppRadius.md), onTap: () => Navigator.pop(sheetContext, item),
