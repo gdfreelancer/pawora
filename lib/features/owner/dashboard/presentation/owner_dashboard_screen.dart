@@ -2,7 +2,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import '../../../../core/services/role_manager.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pawora_card.dart';
@@ -25,12 +24,6 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
   int _tab = 0;
   String? _selectedPetId;
 
-  Future<void> _changeRole() async {
-    await RoleManager.clearRole();
-    if (!mounted) return;
-    Navigator.of(context).pushReplacementNamed('/role-selection');
-  }
-
   Future<void> _addPet() async {
     final pet = await Navigator.of(context).push<Pet>(
       MaterialPageRoute(builder: (_) => const PetFormScreen()),
@@ -51,7 +44,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: _tab == 2 || _tab == 3 || _tab == 5 ? null : AppBar(
+    appBar: _tab == 2 || _tab == 3 || _tab == 4 ? null : AppBar(
       title: Row(children: [
         Container(width: 34, height: 34, decoration: const BoxDecoration(
           color: AppColors.primarySoft, shape: BoxShape.circle),
@@ -59,24 +52,18 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
         const SizedBox(width: AppSpacing.xs),
         const Text('Pawora'),
       ]),
-      actions: [
-        IconButton(tooltip: 'Change role', onPressed: _changeRole,
-          icon: const Icon(LucideIcons.settings2, color: AppColors.primary)),
-        const SizedBox(width: AppSpacing.xs),
-      ],
     ),
     body: IndexedStack(index: _tab, children: [
       _OwnerHomeTab(onAddPet: _addPet, onOpenPet: _openSelectedPet,
         onViewPets: () => setState(() => _tab = 1),
         onViewHealth: () => setState(() => _tab = 2),
         onViewAppointments: () => setState(() => _tab = 3),
-        onViewMore: () => setState(() => _tab = 5),
+        onViewMore: () => setState(() => _tab = 4),
         selectedPetId: _selectedPetId,
         onSelectPet: (id) => setState(() => _selectedPetId = id)),
       const PetListScreen(),
       const HealthTrackingScreen(),
       const AppointmentsScreen(),
-      _ProfileTab(onChangeRole: _changeRole),
       const OwnerAdditionalScreen(),
     ]),
     bottomNavigationBar: NavigationBar(
@@ -87,7 +74,6 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
         NavigationDestination(icon: Icon(LucideIcons.pawPrint), label: 'My Pets'),
         NavigationDestination(icon: Icon(LucideIcons.heartPulse), label: 'Health'),
         NavigationDestination(icon: Icon(LucideIcons.calendarDays), label: 'Visits'),
-        NavigationDestination(icon: Icon(LucideIcons.userRound), label: 'Profile'),
         NavigationDestination(icon: Icon(LucideIcons.grid2x2), label: 'More'),
       ],
     ),
@@ -222,25 +208,3 @@ class _QuickAction extends StatelessWidget {
       ])));
 }
 
-class _ProfileTab extends StatelessWidget {
-  const _ProfileTab({required this.onChangeRole});
-  final VoidCallback onChangeRole;
-  @override
-  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
-    Text('Your profile', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
-    const SizedBox(height: AppSpacing.lg),
-    const PaworaCard(child: Row(children: [
-      CircleAvatar(radius: 27, backgroundColor: AppColors.primarySoft,
-        child: Icon(LucideIcons.userRound, color: AppColors.primary)),
-      SizedBox(width: AppSpacing.md),
-      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Pet Parent', style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
-        Text('Owner profile setup will be available soon.', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
-      ]),
-    ])),
-    const SizedBox(height: AppSpacing.md),
-    ListTile(leading: const Icon(LucideIcons.repeat2, color: AppColors.primary),
-      title: const Text('Change role'), trailing: const Icon(LucideIcons.chevronRight),
-      onTap: onChangeRole),
-  ]);
-}
