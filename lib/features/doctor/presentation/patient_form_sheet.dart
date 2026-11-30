@@ -76,9 +76,15 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
   );
 
   Widget _field(TextEditingController c, String label, {TextInputType? keyboard, int lines = 1, bool required = false}) =>
-      Padding(padding: const EdgeInsets.only(bottom: AppSpacing.sm), child: TextFormField(
-        controller: c, keyboardType: keyboard, maxLines: lines, decoration: _decoration(label),
-        validator: required ? (v) => v == null || v.trim().isEmpty ? 'Required' : null : null,
+      Padding(padding: const EdgeInsets.only(bottom: AppSpacing.md), child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(padding: const EdgeInsets.only(left: 2, bottom: AppSpacing.xs),
+            child: Text(label, style: const TextStyle(color: AppColors.text, fontSize: 13, fontWeight: FontWeight.w800))),
+          TextFormField(controller: c, keyboardType: keyboard, maxLines: lines,
+            decoration: InputDecoration(hintText: 'Enter ${label.toLowerCase()}'),
+            validator: required ? (v) => v == null || v.trim().isEmpty ? 'Required' : null : null),
+        ],
       ));
 
   Future<void> _pickDob() async {
