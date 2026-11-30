@@ -44,15 +44,15 @@ class _DailyCareScreenState extends State<DailyCareScreen> {
     if(tab==0)...[
      const _Heading('Meal history','Food, portion size and meal time.'),
      if(meals.isEmpty)const _Empty('No meals logged yet','Add breakfast, lunch, dinner or a treat to start a food diary.'),
-     ...meals.map((e)=>_Record(icon:LucideIcons.utensils,title:e.food,subtitle:_petName(pets,e.petId)+' • '+e.mealType+' • '+dateTimeLabel(e.dateTime),details:['Portion: '+e.amount+' '+e.unit,if(e.brand.isNotEmpty)'Brand: '+e.brand,if(e.notes.isNotEmpty)e.notes])),
+     ...meals.map((e)=>_Record(icon:LucideIcons.utensils,title:e.food,subtitle:_petName(pets,e.petId)+' • '+e.mealType+' • '+dateTimeLabel(e.dateTime),details:['Portion: '+e.amount+' '+e.unit,if(e.brand.isNotEmpty)'Brand: '+e.brand,if(e.notes.isNotEmpty)e.notes],onDelete:()=>DailyCareStore.instance.removeMeal(e.id))),
     ]else if(tab==1)...[
      const _Heading('Activity history','Track walks, play, training and exercise.'),
      if(activities.isEmpty)const _Empty('No activities logged yet','Record duration and intensity to follow daily movement.'),
-     ...activities.map((e)=>_Record(icon:LucideIcons.footprints,title:e.activity,subtitle:_petName(pets,e.petId)+' • '+dateTimeLabel(e.dateTime),details:['Duration: '+e.durationMinutes.toString()+' minutes • '+e.intensity,if(e.distanceKm!=null)'Distance: '+e.distanceKm.toString()+' km',if(e.notes.isNotEmpty)e.notes])),
+     ...activities.map((e)=>_Record(icon:LucideIcons.footprints,title:e.activity,subtitle:_petName(pets,e.petId)+' • '+dateTimeLabel(e.dateTime),details:['Duration: '+e.durationMinutes.toString()+' minutes • '+e.intensity,if(e.distanceKm!=null)'Distance: '+e.distanceKm.toString()+' km',if(e.notes.isNotEmpty)e.notes],onDelete:()=>DailyCareStore.instance.removeActivity(e.id))),
     ]else...[
      const _Heading('Grooming history','Keep baths, brushing and care appointments organised.'),
      if(grooming.isEmpty)const _Empty('No grooming records yet','Add a service and an optional next-due date.'),
-     ...grooming.map((e)=>_Record(icon:LucideIcons.sparkles,title:e.service,subtitle:_petName(pets,e.petId)+' • '+dateLabel(e.date),details:[if(e.provider.isNotEmpty)'Provider: '+e.provider,if(e.nextDue!=null)'Next due: '+dateLabel(e.nextDue!),if(e.notes.isNotEmpty)e.notes])),
+     ...grooming.map((e)=>_Record(icon:LucideIcons.sparkles,title:e.service,subtitle:_petName(pets,e.petId)+' • '+dateLabel(e.date),details:[if(e.provider.isNotEmpty)'Provider: '+e.provider,if(e.nextDue!=null)'Next due: '+dateLabel(e.nextDue!),if(e.notes.isNotEmpty)e.notes],onDelete:()=>DailyCareStore.instance.removeGrooming(e.id))),
     ],
     const SizedBox(height:AppSpacing.lg),
     const Text('Use food portions and exercise targets recommended for your pet by a veterinarian. This log is for organisation, not medical advice.',style:TextStyle(fontSize:12,color:AppColors.textMuted,height:1.4)),
@@ -65,9 +65,9 @@ class _Metric extends StatelessWidget {const _Metric(this.value,this.label,this.
 class _Heading extends StatelessWidget {const _Heading(this.title,this.subtitle);final String title,subtitle;@override Widget build(BuildContext c)=>Padding(padding:const EdgeInsets.only(bottom:10),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:Theme.of(c).textTheme.titleLarge?.copyWith(fontWeight:FontWeight.w900)),Text(subtitle,style:const TextStyle(color:AppColors.textMuted,fontSize:12))]));}
 class _Empty extends StatelessWidget {const _Empty(this.title,this.message);final String title,message;@override Widget build(BuildContext c)=>PaworaCard(child:Column(children:[const Icon(LucideIcons.heartHandshake,color:AppColors.primary,size:30),const SizedBox(height:8),Text(title,style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),Text(message,textAlign:TextAlign.center,style:const TextStyle(color:AppColors.textMuted,fontSize:12))]));}
 class _Record extends StatelessWidget {
- const _Record({required this.icon,required this.title,required this.subtitle,required this.details});
- final IconData icon;final String title,subtitle;final List<String> details;
- @override Widget build(BuildContext c)=>Padding(padding:const EdgeInsets.only(bottom:9),child:PaworaCard(child:Row(crossAxisAlignment:CrossAxisAlignment.start,children:[Container(width:40,height:40,decoration:const BoxDecoration(color:AppColors.primarySoft,shape:BoxShape.circle),child:Icon(icon,color:AppColors.primary,size:20)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),Text(subtitle,style:const TextStyle(fontSize:11,color:AppColors.textMuted)),for(final d in details)Padding(padding:const EdgeInsets.only(top:4),child:Text(d,style:const TextStyle(fontSize:12,color:AppColors.text)))]))])));
+ const _Record({required this.icon,required this.title,required this.subtitle,required this.details,required this.onDelete});
+ final IconData icon;final String title,subtitle;final List<String> details;final VoidCallback onDelete;
+ @override Widget build(BuildContext c)=>Padding(padding:const EdgeInsets.only(bottom:9),child:PaworaCard(child:Row(crossAxisAlignment:CrossAxisAlignment.start,children:[Container(width:40,height:40,decoration:const BoxDecoration(color:AppColors.primarySoft,shape:BoxShape.circle),child:Icon(icon,color:AppColors.primary,size:20)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),Text(subtitle,style:const TextStyle(fontSize:11,color:AppColors.textMuted)),for(final d in details)Padding(padding:const EdgeInsets.only(top:4),child:Text(d,style:const TextStyle(fontSize:12,color:AppColors.text)))])),IconButton(tooltip:'Delete record',onPressed:onDelete,icon:const Icon(LucideIcons.trash2,color:AppColors.error,size:18))])));
  }
 class _CareForm extends StatefulWidget {const _CareForm({required this.pets,required this.tab});final List<Pet> pets;final int tab;@override State<_CareForm> createState()=>_CareFormState();}
 class _CareFormState extends State<_CareForm> {
