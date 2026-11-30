@@ -8,6 +8,7 @@ import '../../pets/domain/pet.dart';
 import '../../health/presentation/health_ui.dart';
 import '../domain/daily_care_models.dart';
 import '../data/daily_care_store.dart';
+import '../../../../core/widgets/app_select_field.dart';
 
 class DailyCareScreen extends StatefulWidget {
  const DailyCareScreen({super.key});
@@ -35,7 +36,7 @@ class _DailyCareScreenState extends State<DailyCareScreen> {
    body:pets.isEmpty?const PetRequiredState():ListView(padding:const EdgeInsets.fromLTRB(AppSpacing.lg,AppSpacing.sm,AppSpacing.lg,100),children:[
     const Text('Build healthy routines, one day at a time.',style:TextStyle(color:AppColors.textMuted)),
     const SizedBox(height:AppSpacing.md),
-    DropdownButtonFormField<String>(value:petId,decoration:const InputDecoration(labelText:'Pet'),items:pets.map((p)=>DropdownMenuItem(value:p.id,child:Text(p.name))).toList(),onChanged:(v)=>setState(()=>petId=v)),
+    AppSelectField<String>(label:'Selected pet',value:petId!,items:pets.map((p)=>p.id).toList(),itemLabel:(id)=>pets.firstWhere((p)=>p.id==id).name,onChanged:(v)=>setState(()=>petId=v)),
     const SizedBox(height:AppSpacing.md),
     Row(children:[Expanded(child:_Metric(mealCount.toString(),'Meals today',LucideIcons.utensils)),const SizedBox(width:8),Expanded(child:_Metric(minutes.toString()+' min','Activity today',LucideIcons.activity)),const SizedBox(width:8),Expanded(child:_Metric(grooming.length.toString(),'Grooming logs',LucideIcons.sparkles))]),
     const SizedBox(height:AppSpacing.lg),
