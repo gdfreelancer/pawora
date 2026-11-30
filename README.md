@@ -139,4 +139,4 @@ Google Fonts may need a first-run internet connection unless font files are bund
 4. Wait for the workflow to finish successfully.
 5. Open the completed run and download the `pawora-android-release-apk` artifact.
 
-The workflow is triggered only by `workflow_dispatch`. It does not run on pushes, commits, pull requests or releases. The build uses `flutter build apk --release` and uploads `app-release.apk` as a downloadable artifact.
+The workflow is triggered only by `workflow_dispatch`. It does not run on pushes, commits, pull requests or releases. The build uses `flutter build apk --release --no-tree-shake-icons` and uploads `app-release.apk` as a downloadable artifact. The `--no-tree-shake-icons` option is intentional: it prevents Flutter's release icon-font subsetting from dropping Lucide variable-font glyphs, which can otherwise appear as missing rectangular boxes. For local release builds, use the same command.
