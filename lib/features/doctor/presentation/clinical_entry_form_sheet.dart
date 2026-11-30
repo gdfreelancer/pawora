@@ -117,14 +117,16 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
   Widget _field(TextEditingController controller, String label, {
     int lines = 1, bool required = false, TextInputType? keyboard,
   }) => Padding(
-    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-    child: TextFormField(
-      controller: controller,
-      maxLines: lines,
-      keyboardType: keyboard,
-      decoration: _dec(label),
-      validator: required ? (v) => v == null || v.trim().isEmpty ? 'Required' : null : null,
-    ),
+    padding: const EdgeInsets.only(bottom: AppSpacing.md),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Padding(padding: const EdgeInsets.only(left: 2, bottom: AppSpacing.xs),
+        child: Text(label, style: const TextStyle(color: AppColors.text, fontSize: 13, fontWeight: FontWeight.w800))),
+      TextFormField(
+        controller: controller, maxLines: lines, keyboardType: keyboard,
+        decoration: InputDecoration(hintText: 'Enter ${label.toLowerCase()}'),
+        validator: required ? (v) => v == null || v.trim().isEmpty ? 'Required' : null : null,
+      ),
+    ]),
   );
 
   Future<void> _pickDate({required bool followUp}) async {
