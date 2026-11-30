@@ -20,6 +20,7 @@ class HealthStore extends ChangeNotifier {
   List<MedicalRecord> get records => List.unmodifiable(_records);
 
   void addAppointment(Appointment value) { _appointments.add(value); notifyListeners(); }
+  void removeAppointment(String id) { _appointments.removeWhere((item) => item.id == id); notifyListeners(); }
   void updateAppointment(Appointment value) {
     final index = _appointments.indexWhere((item) => item.id == value.id);
     if (index < 0) return;
@@ -27,6 +28,7 @@ class HealthStore extends ChangeNotifier {
     notifyListeners();
   }
   void addTreatment(Treatment value) { _treatments.add(value); notifyListeners(); }
+  void removeTreatment(String id) { _treatments.removeWhere((item) => item.id == id); notifyListeners(); }
   void updateTreatment(Treatment value) {
     final index = _treatments.indexWhere((item) => item.id == value.id);
     if (index < 0) return;
@@ -37,6 +39,7 @@ class HealthStore extends ChangeNotifier {
   void addVital(VitalEntry value) { _vitals.add(value); notifyListeners(); }
   void addVaccination(Vaccination value) { _vaccinations.add(value); notifyListeners(); }
   void addRecord(MedicalRecord value) { _records.add(value); notifyListeners(); }
+  void removeRecord(String id) { _records.removeWhere((item) => item.id == id); notifyListeners(); }
 
   /// Removes every health record belonging to a deleted pet.
   void removePetRecords(String petId) {
