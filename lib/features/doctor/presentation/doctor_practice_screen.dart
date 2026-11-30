@@ -39,14 +39,25 @@ class _DoctorPracticeScreenState extends State<DoctorPracticeScreen> {
       final store = DoctorStore.instance;
       final profile = store.practiceProfile;
       if (_section == 5) {
-        return ListView(padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 100), children: [
+        return Scaffold(
+          backgroundColor: AppColors.background,
+          appBar: AppBar(
+            title: const Text('Doctor & clinic profile'),
+            backgroundColor: AppColors.background,
+            surfaceTintColor: Colors.transparent,
+          ),
+          body: ListView(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 100),
+            children: [
           _header(context),
           _profileCard(profile),
           const SizedBox(height: AppSpacing.md),
           FilledButton.icon(onPressed: _editProfile, icon: const Icon(LucideIcons.pencil), label: const Text('Edit practice profile')),
           const SizedBox(height: AppSpacing.md),
           const PaworaCard(child: Text('Add your professional details, clinic contact information, opening hours, services and fee guide. These details stay on this device.', style: TextStyle(color: AppColors.textMuted, height: 1.45))),
-        ]);
+            ],
+          ),
+        );
       }
       final records = store.practiceRecords.where((r) => r.kind == _kind).toList()
         ..sort((a,b) => b.date.compareTo(a.date));
@@ -54,6 +65,11 @@ class _DoctorPracticeScreenState extends State<DoctorPracticeScreen> {
       final unpaid = records.where((r) => r.kind == PracticeRecordKind.invoice && r.status != 'Paid').fold<double>(0,(s,r)=>s+r.amount);
       return Scaffold(
         backgroundColor: AppColors.background,
+        appBar: AppBar(
+          title: const Text('Healthcare & practice'),
+          backgroundColor: AppColors.background,
+          surfaceTintColor: Colors.transparent,
+        ),
         body: ListView(padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 110), children: [
           _header(context),
           SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: List.generate(_sections.length, (i) => Padding(
