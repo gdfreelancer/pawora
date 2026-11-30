@@ -209,7 +209,7 @@ class _DoctorClinicalScreenState extends State<DoctorClinicalScreen> {
               ...store.prescriptionTemplates.map((template) => Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                 child: PaworaCard(child: Row(children: [
-                  const Icon(LucideIcons.bookMarked, color: AppColors.primary),
+                  const Icon(LucideIcons.bookmark, color: AppColors.primary),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(template.name, style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
