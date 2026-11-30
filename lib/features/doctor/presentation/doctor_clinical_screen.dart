@@ -46,6 +46,56 @@ class _DoctorClinicalScreenState extends State<DoctorClinicalScreen> {
     if (entry != null) store.addClinicalEntry(entry);
   }
 
+
+  Future<void> _editTemplate(DoctorPrescriptionTemplate template) async {
+    final controllers = [
+      TextEditingController(text: template.name),
+      TextEditingController(text: template.diagnosis),
+      TextEditingController(text: template.medicine),
+      TextEditingController(text: template.dosage),
+      TextEditingController(text: template.frequency),
+      TextEditingController(text: template.duration),
+      TextEditingController(text: template.instructions),
+      TextEditingController(text: template.prescriber),
+      TextEditingController(text: template.refills),
+    ];
+    final labels = ['Template name', 'Diagnosis', 'Medicine', 'Dosage', 'Frequency', 'Duration', 'Instructions', 'Prescriber', 'Refills'];
+    final saved = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      backgroundColor: AppColors.surface,
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, MediaQuery.viewInsetsOf(ctx).bottom + AppSpacing.lg),
+        child: SingleChildScrollView(child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Edit prescription template', style: Theme.of(ctx).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
+            const SizedBox(height: AppSpacing.md),
+            ...List.generate(controllers.length, (i) => Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: TextField(controller: controllers[i], maxLines: i == 6 ? 2 : 1, decoration: InputDecoration(labelText: labels[i])),
+            )),
+            const SizedBox(height: AppSpacing.md),
+            SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Save changes'))),
+          ],
+        )),
+      ),
+    );
+    if (saved == true) {
+      DoctorStore.instance.updatePrescriptionTemplate(DoctorPrescriptionTemplate(
+        id: template.id, name: controllers[0].text.trim(), diagnosis: controllers[1].text.trim(),
+        medicine: controllers[2].text.trim(), dosage: controllers[3].text.trim(),
+        frequency: controllers[4].text.trim(), duration: controllers[5].text.trim(),
+        instructions: controllers[6].text.trim(), prescriber: controllers[7].text.trim(),
+        refills: controllers[8].text.trim(),
+      ));
+    }
+    for (final controller in controllers) { controller.dispose(); }
+  }
+
   Future<void> _editEntry(DoctorClinicalEntry entry) async {
     final updated = await ClinicalEntryFormSheet.show(
       context,
@@ -151,6 +201,25 @@ class _DoctorClinicalScreenState extends State<DoctorClinicalScreen> {
                     : null,
                 ),
               )),
+
+            if (store.prescriptionTemplates.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.lg),
+              SectionTitle(title: 'Saved prescription templates', actionLabel: '${store.prescriptionTemplates.length}'),
+              const SizedBox(height: AppSpacing.sm),
+              ...store.prescriptionTemplates.map((template) => Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: PaworaCard(child: Row(children: [
+                  const Icon(LucideIcons.bookMarked, color: AppColors.primary),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(template.name, style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
+                    Text('${template.medicine} • ${template.dosage}', style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+                  ])),
+                  IconButton(tooltip: 'Edit template', onPressed: () => _editTemplate(template), icon: const Icon(LucideIcons.pencil, color: AppColors.primary, size: 18)),
+                  IconButton(tooltip: 'Delete template', onPressed: () => store.removePrescriptionTemplate(template.id), icon: const Icon(LucideIcons.trash2, color: AppColors.error, size: 18)),
+                ])),
+              )),
+            ],
             const SizedBox(height: AppSpacing.lg),
             const PaworaCard(child: Text(
               'Clinical records are local working notes. Confirm medicine, dosage and treatment decisions using your professional judgement and applicable veterinary standards.',
