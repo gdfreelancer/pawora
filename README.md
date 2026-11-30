@@ -152,3 +152,8 @@ The workflow is triggered only by `workflow_dispatch`. It does not run on pushes
 Pawora seeds a small set of sample records for both Pet Owner and Veterinarian roles at app startup from `lib/core/data/demo_data.dart`. The sample data is inserted into the same in-memory stores used by the screens, so users can try adding, editing, completing and deleting records without connecting a backend or database.
 
 Demo records include pets, appointments, treatments, health history, daily-care logs, reminders, doctor patients, clinical notes and records, prescriptions, practice records, and invoices. The seed runs once per app process; changes are temporary and sample records are restored on the next fresh app launch. Replace the demo seed with persistent repositories when local database support is introduced.
+
+
+## Record management
+
+User-created records across both roles now expose edit and delete actions in their respective lists, including owner pets, appointments, treatments, health observations, weight logs, vaccinations, medical history, meals, activities, grooming, care reminders, training progress and emergency contacts; and veterinarian patients, appointments, clinical entries, prescription templates, practice records and reminders. The app continues to use temporary in-memory stores, so changes are not persisted after a fresh app launch.
