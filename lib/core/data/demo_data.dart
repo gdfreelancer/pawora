@@ -1,16 +1,16 @@
-import '../features/owner/pets/data/pet_store.dart';
-import '../features/owner/pets/domain/pet.dart';
-import '../features/owner/health/data/health_store.dart';
-import '../features/owner/health/domain/health_models.dart';
-import '../features/owner/daily_care/data/daily_care_store.dart';
-import '../features/owner/daily_care/domain/daily_care_models.dart';
-import '../features/owner/additional/data/owner_additional_store.dart';
-import '../features/owner/additional/domain/owner_additional_models.dart';
-import '../features/doctor/data/doctor_store.dart';
-import '../features/doctor/domain/doctor_models.dart';
-import '../features/doctor/domain/clinical_models.dart';
-import '../features/doctor/domain/practice_models.dart';
-import '../features/doctor/domain/doctor_reminder.dart';
+import '../../features/owner/pets/data/pet_store.dart';
+import '../../features/owner/pets/domain/pet.dart';
+import '../../features/owner/health/data/health_store.dart';
+import '../../features/owner/health/domain/health_models.dart';
+import '../../features/owner/daily_care/data/daily_care_store.dart';
+import '../../features/owner/daily_care/domain/daily_care_models.dart';
+import '../../features/owner/additional/data/owner_additional_store.dart';
+import '../../features/owner/additional/domain/owner_additional_models.dart';
+import '../../features/doctor/data/doctor_store.dart';
+import '../../features/doctor/domain/doctor_models.dart';
+import '../../features/doctor/domain/clinical_models.dart';
+import '../../features/doctor/domain/practice_models.dart';
+import '../../features/doctor/domain/doctor_reminder.dart';
 
 /// Temporary in-memory sample data for exploring both Pawora roles.
 ///
