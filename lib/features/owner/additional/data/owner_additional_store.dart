@@ -24,6 +24,7 @@ class OwnerAdditionalStore extends ChangeNotifier {
     _reminders[index] = _reminders[index].copyWith(completed: !_reminders[index].completed);
     notifyListeners();
   }
+  void updateReminder(CareReminder value) { final i = _reminders.indexWhere((item) => item.id == value.id); if (i < 0) return; _reminders[i] = value; notifyListeners(); }
   void removeReminder(String id) { _reminders.removeWhere((item) => item.id == id); notifyListeners(); }
   void saveTraining(TrainingProgress value) {
     final index = _training.indexWhere((item) => item.petId == value.petId && item.topic == value.topic);
@@ -35,7 +36,9 @@ class OwnerAdditionalStore extends ChangeNotifier {
     notifyListeners();
   }
   void addContact(EmergencyContact value) { _contacts.add(value); notifyListeners(); }
+  void updateContact(EmergencyContact value) { final i = _contacts.indexWhere((item) => item.id == value.id); if (i < 0) return; _contacts[i] = value; notifyListeners(); }
   void removeContact(String id) { _contacts.removeWhere((item) => item.id == id); notifyListeners(); }
+  void removeTraining(String petId, String topic) { _training.removeWhere((item) => item.petId == petId && item.topic == topic); notifyListeners(); }
   void toggleWishlist(String id) {
     _wishlist.contains(id) ? _wishlist.remove(id) : _wishlist.add(id);
     notifyListeners();
