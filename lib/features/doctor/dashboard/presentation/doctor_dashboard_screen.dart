@@ -273,7 +273,7 @@ class _ScheduleTab extends StatelessWidget {
 }
 
 class _AppointmentTile extends StatelessWidget {
-  const _AppointmentTile({required this.appointment, required this.patient, this.showActions = false});
+  const _AppointmentTile({required this.appointment, required this.patient, this.showActions = true});
   final DoctorAppointment appointment;
   final DoctorPatient? patient;
   final bool showActions;
