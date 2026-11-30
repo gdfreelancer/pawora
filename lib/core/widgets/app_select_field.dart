@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_radius.dart';
@@ -32,7 +33,7 @@ class AppSelectField<T> extends StatelessWidget {
               child: InkWell(borderRadius: BorderRadius.circular(AppRadius.md), onTap: () => Navigator.pop(sheetContext, item),
                 child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 14), child: Row(children: [
                   Expanded(child: Text(itemLabel(item), style: TextStyle(color: AppColors.text, fontWeight: selected ? FontWeight.w800 : FontWeight.w600))),
-                  if (selected) const Icon(Icons.check_rounded, color: AppColors.primary, size: 19),
+                  if (selected) const Icon(LucideIcons.check, color: AppColors.primary, size: 19),
                 ]))),
             );
           })),
@@ -49,7 +50,7 @@ class AppSelectField<T> extends StatelessWidget {
       child: Row(children: [if (leading != null) ...[leading!, const SizedBox(width: AppSpacing.sm)], Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(label, style: const TextStyle(color: AppColors.textMuted, fontSize: 11, fontWeight: FontWeight.w700)), const SizedBox(height: 3),
         Text(itemLabel(value), style: const TextStyle(color: AppColors.text, fontSize: 14, fontWeight: FontWeight.w700)),
-      ])), const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.primary, size: 23)]),
+      ])), const Icon(LucideIcons.chevronDown, color: AppColors.primary, size: 23)]),
     ),
   ));
 }
