@@ -120,6 +120,16 @@ abstract final class AppTheme {
           borderSide: const BorderSide(color: AppColors.error, width: 1.5),
         ),
       ),
+      datePickerTheme: DatePickerThemeData(
+        backgroundColor: AppColors.surface,
+        headerBackgroundColor: AppColors.primarySoft,
+        headerForegroundColor: AppColors.text,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
+        todayForegroundColor: const WidgetStatePropertyAll(AppColors.primary),
+        todayBorder: const BorderSide(color: AppColors.primary),
+        dayForegroundColor: const WidgetStatePropertyAll(AppColors.text),
+        yearForegroundColor: const WidgetStatePropertyAll(AppColors.text),
+      ),
       dropdownMenuTheme: DropdownMenuThemeData(
         textStyle: GoogleFonts.nunito(color: AppColors.text, fontSize: 14),
         menuStyle: MenuStyle(
