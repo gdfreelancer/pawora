@@ -4,6 +4,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_bottom_sheet.dart';
 import '../../../core/widgets/primary_button.dart';
+import '../../../core/widgets/app_select_field.dart';
+import '../../../core/widgets/app_date_field.dart';
 import '../domain/clinical_models.dart';
 import '../data/doctor_store.dart';
 import '../domain/doctor_models.dart';
@@ -187,12 +189,11 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
           Text(widget.entry == null ? 'Add ${widget.kind.singular}' : 'Edit ${widget.kind.singular}',
             style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
           const SizedBox(height: AppSpacing.md),
-          DropdownButtonFormField<String>(
-            value: _patientId,
-            decoration: _dec('Patient'),
-            items: widget.patients.map((p) => DropdownMenuItem(
-              value: p.id, child: Text('${p.name} • ${p.ownerName}'))).toList(),
-            onChanged: (v) { if (v != null) setState(() => _patientId = v); },
+          AppSelectField<String>(
+            label: 'Patient', value: _patientId,
+            items: widget.patients.map((p) => p.id).toList(),
+            itemLabel: (id) { final p = widget.patients.firstWhere((p) => p.id == id); return '${p.name} • ${p.ownerName}'; },
+            onChanged: (v) => setState(() => _patientId = v),
           ),
           const SizedBox(height: AppSpacing.sm),
           _field(_title, _isPrescription ? 'Prescription title / diagnosis' : 'Title', required: true),
@@ -201,30 +202,19 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
           if (_isRecord || _isNote)
             _field(_symptoms, 'Presenting symptoms', lines: 2),
           if (_isPrescription && DoctorStore.instance.prescriptionTemplates.isNotEmpty) ...[
-            DropdownButtonFormField<String?>(
-              value: _templateId,
-              decoration: _dec('Use saved prescription template'),
-              items: [
-                const DropdownMenuItem<String?>(value: null, child: Text('Start from scratch')),
-                ...DoctorStore.instance.prescriptionTemplates.map((t) =>
-                  DropdownMenuItem<String?>(value: t.id, child: Text(t.name))),
-              ],
+            AppSelectField<String>(
+              label: 'Use saved prescription template',
+              value: _templateId ?? '',
+              items: ['', ...DoctorStore.instance.prescriptionTemplates.map((t) => t.id)],
+              itemLabel: (id) => id.isEmpty ? 'Start from scratch' : DoctorStore.instance.prescriptionTemplates.firstWhere((t) => t.id == id).name,
               onChanged: (id) {
-                if (id == null) {
-                  setState(() => _templateId = null);
-                  return;
-                }
+                if (id.isEmpty) { setState(() => _templateId = null); return; }
                 final template = DoctorStore.instance.prescriptionTemplates.firstWhere((t) => t.id == id);
                 setState(() {
-                  _templateId = id;
-                  _title.text = template.name;
-                  _diagnosis.text = template.diagnosis;
-                  _medicine.text = template.medicine;
-                  _dosage.text = template.dosage;
-                  _frequency.text = template.frequency;
-                  _duration.text = template.duration;
-                  _instructions.text = template.instructions;
-                  _prescriber.text = template.prescriber;
+                  _templateId = id; _title.text = template.name; _diagnosis.text = template.diagnosis;
+                  _medicine.text = template.medicine; _dosage.text = template.dosage;
+                  _frequency.text = template.frequency; _duration.text = template.duration;
+                  _instructions.text = template.instructions; _prescriber.text = template.prescriber;
                   _refills.text = template.refills;
                 });
               },
@@ -241,13 +231,7 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
           if (_isTreatment) ...[
             _field(_sideEffects, 'Possible / observed side effects', lines: 2),
             _field(_milestones, 'Treatment milestones and progress', lines: 3),
-            DropdownButtonFormField<String>(
-              value: _status,
-              decoration: _dec('Treatment status'),
-              items: const ['Active', 'On hold', 'Completed', 'Discontinued']
-                .map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
-              onChanged: (v) { if (v != null) setState(() => _status = v); },
-            ),
+            AppSelectField<String>(label: 'Treatment status', value: _status, items: const ['Active', 'On hold', 'Completed', 'Discontinued'], itemLabel: (v) => v, onChanged: (v) => setState(() => _status = v)),
             const SizedBox(height: AppSpacing.sm),
           ],
           if (_isRecord) ...[
@@ -264,20 +248,10 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
             _field(_prescriber, 'Prescribed by'),
             _field(_refills, 'Refills (if applicable)'),
           ],
-          OutlinedButton.icon(
-            onPressed: () => _pickDate(followUp: false),
-            icon: const Icon(LucideIcons.calendarDays, size: 18),
-            label: Text('Record date: ${_date.day}/${_date.month}/${_date.year}'),
-          ),
+          AppDateField(label: 'Record date', value: _date, onChanged: (v) { if (v != null) setState(() => _date = v); }),
           if (_isTreatment || _isNote) ...[
             const SizedBox(height: AppSpacing.xs),
-            OutlinedButton.icon(
-              onPressed: () => _pickDate(followUp: true),
-              icon: const Icon(LucideIcons.calendarClock, size: 18),
-              label: Text(_followUp == null
-                ? 'Add follow-up date'
-                : 'Follow-up: ${_followUp!.day}/${_followUp!.month}/${_followUp!.year}'),
-            ),
+            AppDateField(label: 'Follow-up date (optional)', value: _followUp, onChanged: (v) => setState(() => _followUp = v)),
           ],
           const SizedBox(height: AppSpacing.md),
           PrimaryButton(
