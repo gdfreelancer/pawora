@@ -8,6 +8,7 @@ import '../../../core/widgets/section_title.dart';
 import '../data/doctor_store.dart';
 import '../domain/doctor_models.dart';
 import 'patient_form_sheet.dart';
+import 'appointment_form_sheet.dart';
 import 'doctor_clinical_screen.dart';
 
 class PatientDetailScreen extends StatefulWidget {
@@ -72,7 +73,7 @@ class _PatientDetailScreenState extends State<PatientDetailScreen> {
           if (appointments.isEmpty) const Text('No appointments recorded yet.', style: TextStyle(color: AppColors.textMuted))
           else ...appointments.map((a) => Padding(padding: const EdgeInsets.only(bottom: AppSpacing.sm),
             child: PaworaCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(a.title, style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)),
+              Row(children:[Expanded(child:Text(a.title,style:const TextStyle(fontWeight:FontWeight.w800,color:AppColors.text))),IconButton(tooltip:'Edit appointment',onPressed:() async {final updated=await AppointmentFormSheet.show(context,patients:DoctorStore.instance.patients,appointment:a);if(updated!=null)DoctorStore.instance.updateAppointment(updated);},icon:const Icon(LucideIcons.pencil,color:AppColors.primary,size:18)),IconButton(tooltip:'Delete appointment',onPressed:()=>DoctorStore.instance.removeAppointment(a.id),icon:const Icon(LucideIcons.trash2,color:AppColors.error,size:18))]),
               const SizedBox(height: 4),
               Text('${a.dateTime.day}/${a.dateTime.month}/${a.dateTime.year} • ${TimeOfDay.fromDateTime(a.dateTime).format(context)}',
                 style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
