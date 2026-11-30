@@ -17,6 +17,18 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
   AppRole? _selectedRole;
   bool _saving = false;
 
+  @override
+  void initState() {
+    super.initState();
+    _redirectIfRoleAlreadySelected();
+  }
+
+  Future<void> _redirectIfRoleAlreadySelected() async {
+    final role = await RoleManager.readRole();
+    if (!mounted || role == null) return;
+    Navigator.of(context).pushReplacementNamed(role == AppRole.owner ? '/owner' : '/doctor');
+  }
+
   Future<void> _continue() async {
     final role = _selectedRole;
     if (role == null || _saving) return;
@@ -68,7 +80,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
           leading: const Icon(LucideIcons.arrowRight, size: 18, color: Colors.white),
         ),
         const SizedBox(height: AppSpacing.md),
-        Center(child: Text('You can change your role later in Settings.',
+        Center(child: Text('Your selected role is saved on this device.',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.textMuted))),
       ]),
