@@ -86,7 +86,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
           if(e.notes.isNotEmpty)Text(e.notes,style:const TextStyle(fontSize:12,color:AppColors.textMuted)),
           if(overdue)const Text('Overdue',style:TextStyle(color:AppColors.error,fontWeight:FontWeight.w800,fontSize:11)),
         ])),
-        IconButton(onPressed:()=>s.removeReminder(e.id),icon:const Icon(LucideIcons.trash2,size:18,color:AppColors.textMuted)),
+        Column(children:[IconButton(tooltip:'Edit reminder',onPressed:()=>_showForm(c,_ReminderForm(pets:pets,existing:e),existing:e),icon:const Icon(LucideIcons.pencil,size:18,color:AppColors.primary)),IconButton(tooltip:'Delete reminder',onPressed:()=>s.removeReminder(e.id),icon:const Icon(LucideIcons.trash2,size:18,color:AppColors.error))]),
       ])));}),
       const SizedBox(height:8),const Text('These are in-app checklist reminders only. Scheduled notifications will require a later notification integration.',style:TextStyle(fontSize:12,color:AppColors.textMuted)),
     ]);
@@ -108,7 +108,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
           Row(children:[Expanded(child:Text(g.$1,style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text))),Container(padding:const EdgeInsets.symmetric(horizontal:9,vertical:4),decoration:BoxDecoration(color:AppColors.primarySoft,borderRadius:BorderRadius.circular(20)),child:Text(g.$2,style:const TextStyle(fontSize:10,color:AppColors.text,fontWeight:FontWeight.w800)))]),
           const SizedBox(height:6),Text(g.$3,style:const TextStyle(fontSize:12,color:AppColors.textMuted,height:1.4)),
           if(guidePet!=null)...[
-            const SizedBox(height:10),Row(children:[Expanded(child:Text(guidePet.name+' • '+count.toString()+'/5 practice sessions',style:const TextStyle(fontSize:11,color:AppColors.textMuted))),TextButton(onPressed:()=>s.saveTraining(TrainingProgress(id:guidePet.id+g.$1,petId:guidePet.id,topic:g.$1,completedSteps:(count+1).clamp(0,5).toInt(),notes:progress?.notes??'')),child:Text(count>=5?'Completed':'Log session'))]),
+            const SizedBox(height:10),Row(children:[Expanded(child:Text(guidePet.name+' • '+count.toString()+'/5 practice sessions',style:const TextStyle(fontSize:11,color:AppColors.textMuted))),Wrap(spacing:2,children:[IconButton(tooltip:'Decrease progress',onPressed:progress==null||count==0?null:()=>s.saveTraining(TrainingProgress(id:progress.id,petId:guidePet.id,topic:g.$1,completedSteps:count-1,notes:progress.notes)),icon:const Icon(LucideIcons.minusCircle,size:18)),TextButton(onPressed:()=>s.saveTraining(TrainingProgress(id:progress?.id??guidePet.id+g.$1,petId:guidePet.id,topic:g.$1,completedSteps:(count+1).clamp(0,5).toInt(),notes:progress?.notes??'')),child:Text(count>=5?'Completed':'Log session')),if(progress!=null)IconButton(tooltip:'Delete progress',onPressed:()=>s.removeTraining(guidePet.id,g.$1),icon:const Icon(LucideIcons.trash2,size:18,color:AppColors.error))])]),
             LinearProgressIndicator(value:count/5,minHeight:5,backgroundColor:AppColors.surfaceSoft,color:AppColors.secondary,borderRadius:BorderRadius.circular(10)),
           ],
         ])));
@@ -151,7 +151,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
       ...s.contacts.map((e)=>Padding(padding:const EdgeInsets.only(bottom:8),child:PaworaCard(child:Row(children:[
         const CircleAvatar(backgroundColor:AppColors.primarySoft,child:Icon(LucideIcons.phone,color:AppColors.primary)),
         const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(e.name,style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),Text(e.type+' • '+e.phone,style:const TextStyle(fontSize:12,color:AppColors.textMuted)),if(e.address.isNotEmpty)Text(e.address,style:const TextStyle(fontSize:12,color:AppColors.textMuted)),if(e.notes.isNotEmpty)Text(e.notes,style:const TextStyle(fontSize:12,color:AppColors.textMuted))])),
-        IconButton(onPressed:()=>s.removeContact(e.id),icon:const Icon(LucideIcons.trash2,size:18,color:AppColors.textMuted)),
+        Column(children:[IconButton(tooltip:'Edit contact',onPressed:()=>_showForm(c,_ContactForm(existing:e),existing:e),icon:const Icon(LucideIcons.pencil,size:18,color:AppColors.primary)),IconButton(tooltip:'Delete contact',onPressed:()=>s.removeContact(e.id),icon:const Icon(LucideIcons.trash2,size:18,color:AppColors.error))]),
       ])))),
       const SizedBox(height:AppSpacing.md),const Text('First-aid quick guidance',style:TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),
       const SizedBox(height:8),
@@ -164,10 +164,10 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
     ]);
   }
 
-  Future<void> _showForm(BuildContext c,Widget form)async{
+  Future<void> _showForm(BuildContext c,Widget form,{Object? existing})async{
     final value=await showModalBottomSheet<Object>(context:c,isScrollControlled:true,useSafeArea:true,showDragHandle:true,backgroundColor:AppColors.surface,builder:(_)=>form);
-    if(value is CareReminder)OwnerAdditionalStore.instance.addReminder(value);
-    if(value is EmergencyContact)OwnerAdditionalStore.instance.addContact(value);
+    if(value is CareReminder){if(existing==null)OwnerAdditionalStore.instance.addReminder(value);else OwnerAdditionalStore.instance.updateReminder(value);}
+    if(value is EmergencyContact){if(existing==null)OwnerAdditionalStore.instance.addContact(value);else OwnerAdditionalStore.instance.updateContact(value);}
   }
   TextStyle get _heading=>const TextStyle(fontSize:19,fontWeight:FontWeight.w900,color:AppColors.text);
   IconData _productIcon(String category)=>category=='Food'?LucideIcons.bone:category=='Grooming'?LucideIcons.sparkles:category=='Toys'?LucideIcons.package:LucideIcons.shoppingBag;
@@ -183,39 +183,40 @@ class _FirstAid extends StatelessWidget{
  @override Widget build(BuildContext c)=>Padding(padding:const EdgeInsets.only(bottom:8),child:PaworaCard(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),const SizedBox(height:4),Text(body,style:const TextStyle(fontSize:12,color:AppColors.textMuted,height:1.4))])));
 }
 class _ReminderForm extends StatefulWidget{
- const _ReminderForm({required this.pets});final List<Pet> pets;
+ const _ReminderForm({required this.pets,this.existing});final List<Pet> pets;final CareReminder? existing;
  @override State<_ReminderForm> createState()=>_ReminderFormState();
 }
 class _ReminderFormState extends State<_ReminderForm>{
  final keyForm=GlobalKey<FormState>();late String petId,category,repeat;final title=TextEditingController(),notes=TextEditingController();DateTime due=DateTime.now().add(const Duration(hours:1));
  static const categories=['Feeding','Medication','Vaccination','Deworming','Appointment','Grooming','Exercise','Dental care','Other'];
  static const repeats=['Does not repeat','Daily','Weekly','Monthly','Yearly'];
- @override void initState(){super.initState();petId=widget.pets.first.id;category=categories.first;repeat=repeats.first;}
+ @override void initState(){super.initState();final e=widget.existing;petId=e?.petId??widget.pets.first.id;category=e?.category??categories.first;repeat=e?.repeat??repeats.first;due=e?.dueAt??due;title.text=e?.title??'';notes.text=e?.notes??'';}
  @override void dispose(){title.dispose();notes.dispose();super.dispose();}
  Future<void> pick()async{final d=await showDatePicker(context:context,initialDate:due,firstDate:DateTime.now().subtract(const Duration(days:365)),lastDate:DateTime.now().add(const Duration(days:3650)));if(d==null||!mounted)return;final t=await showTimePicker(context:context,initialTime:TimeOfDay.fromDateTime(due));if(t!=null)setState(()=>due=DateTime(d.year,d.month,d.day,t.hour,t.minute));}
- void save(){if(!keyForm.currentState!.validate())return;Navigator.pop(context,CareReminder(id:DateTime.now().microsecondsSinceEpoch.toString(),petId:petId,title:title.text.trim(),category:category,dueAt:due,repeat:repeat,notes:notes.text.trim()));}
- @override Widget build(BuildContext c)=>_FormSheet(title:'New reminder',child:Form(key:keyForm,child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
+ void save(){if(!keyForm.currentState!.validate())return;Navigator.pop(context,CareReminder(id:widget.existing?.id??DateTime.now().microsecondsSinceEpoch.toString(),petId:petId,title:title.text.trim(),category:category,dueAt:due,repeat:repeat,notes:notes.text.trim(),completed:widget.existing?.completed??false));}
+ @override Widget build(BuildContext c)=>_FormSheet(title:widget.existing==null?'New reminder':'Edit reminder',child:Form(key:keyForm,child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
   _label('Pet'),DropdownButtonFormField<String>(value:petId,items:widget.pets.map((p)=>DropdownMenuItem(value:p.id,child:Text(p.name))).toList(),onChanged:(v)=>setState(()=>petId=v!),decoration:const InputDecoration()),
   const SizedBox(height:9),_label('Reminder'),TextFormField(controller:title,validator:(v)=>v==null||v.trim().isEmpty?'Enter a reminder':null,decoration:const InputDecoration(hintText:'e.g. Evening medicine')),
   const SizedBox(height:9),_label('Category'),DropdownButtonFormField<String>(value:category,items:categories.map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setState(()=>category=v!),decoration:const InputDecoration()),
   const SizedBox(height:9),_label('Due date and time'),OutlinedButton.icon(onPressed:pick,icon:const Icon(LucideIcons.calendarClock,size:17),label:Text(due.toString().substring(0,16))),
   const SizedBox(height:9),_label('Repeat'),DropdownButtonFormField<String>(value:repeat,items:repeats.map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setState(()=>repeat=v!),decoration:const InputDecoration()),
   const SizedBox(height:9),_label('Notes'),TextFormField(controller:notes,maxLines:2,decoration:const InputDecoration(hintText:'Optional details')),
-  const SizedBox(height:AppSpacing.md),SizedBox(width:double.infinity,child:ElevatedButton(onPressed:save,child:const Text('Save reminder'))),
+  const SizedBox(height:AppSpacing.md),SizedBox(width:double.infinity,child:ElevatedButton(onPressed:save,child:Text(widget.existing==null?'Save reminder':'Save changes'))),
  ])));
 }
-class _ContactForm extends StatefulWidget{const _ContactForm();@override State<_ContactForm> createState()=>_ContactFormState();}
+class _ContactForm extends StatefulWidget{const _ContactForm({this.existing});final EmergencyContact? existing;@override State<_ContactForm> createState()=>_ContactFormState();}
 class _ContactFormState extends State<_ContactForm>{
  final keyForm=GlobalKey<FormState>();final name=TextEditingController(),phone=TextEditingController(),address=TextEditingController(),notes=TextEditingController();String type='Veterinarian';
+ @override void initState(){super.initState();final e=widget.existing;name.text=e?.name??'';phone.text=e?.phone??'';address.text=e?.address??'';notes.text=e?.notes??'';type=e?.type??'Veterinarian';}
  @override void dispose(){name.dispose();phone.dispose();address.dispose();notes.dispose();super.dispose();}
- void save(){if(!keyForm.currentState!.validate())return;Navigator.pop(context,EmergencyContact(id:DateTime.now().microsecondsSinceEpoch.toString(),name:name.text.trim(),phone:phone.text.trim(),type:type,address:address.text.trim(),notes:notes.text.trim()));}
- @override Widget build(BuildContext c)=>_FormSheet(title:'Add emergency contact',child:Form(key:keyForm,child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
+ void save(){if(!keyForm.currentState!.validate())return;Navigator.pop(context,EmergencyContact(id:widget.existing?.id??DateTime.now().microsecondsSinceEpoch.toString(),name:name.text.trim(),phone:phone.text.trim(),type:type,address:address.text.trim(),notes:notes.text.trim()));}
+ @override Widget build(BuildContext c)=>_FormSheet(title:widget.existing==null?'Add emergency contact':'Edit emergency contact',child:Form(key:keyForm,child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
   _label('Contact name'),TextFormField(controller:name,validator:(v)=>v==null||v.trim().isEmpty?'Enter a name':null,decoration:const InputDecoration(hintText:'Clinic or contact name')),
   const SizedBox(height:9),_label('Phone'),TextFormField(controller:phone,keyboardType:TextInputType.phone,validator:(v)=>v==null||v.trim().isEmpty?'Enter a phone number':null,decoration:const InputDecoration(hintText:'Phone number')),
   const SizedBox(height:9),_label('Type'),DropdownButtonFormField<String>(value:type,items:const ['Veterinarian','Emergency clinic','Pet hospital','Trusted contact','Other'].map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setState(()=>type=v!),decoration:const InputDecoration()),
   const SizedBox(height:9),_label('Address'),TextFormField(controller:address,decoration:const InputDecoration(hintText:'Optional address')),
   const SizedBox(height:9),_label('Notes'),TextFormField(controller:notes,maxLines:2,decoration:const InputDecoration(hintText:'Opening hours or other details')),
-  const SizedBox(height:AppSpacing.md),SizedBox(width:double.infinity,child:ElevatedButton(onPressed:save,child:const Text('Save contact'))),
+  const SizedBox(height:AppSpacing.md),SizedBox(width:double.infinity,child:ElevatedButton(onPressed:save,child:Text(widget.existing==null?'Save contact':'Save changes'))),
  ])));
 }
 class _FormSheet extends StatelessWidget{
