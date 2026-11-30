@@ -43,11 +43,28 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
         ButtonSegment(value:1,label:Text('Training'),icon:Icon(LucideIcons.graduationCap)),
         ButtonSegment(value:2,label:Text('Shop'),icon:Icon(LucideIcons.shoppingBag)),
         ButtonSegment(value:3,label:Text('Emergency'),icon:Icon(LucideIcons.heartPulse)),
+        ButtonSegment(value:4,label:Text('Profile'),icon:Icon(LucideIcons.userRound)),
       ],selected:{tab},showSelectedIcon:false,onSelectionChanged:(v)=>setState(()=>tab=v.first)),
       const SizedBox(height:AppSpacing.md),
-      if(tab==0)_reminders(context,store) else if(tab==1)_training(context,store) else if(tab==2)_shop(context,store) else _emergency(context,store),
+      if(tab==0)_reminders(context,store) else if(tab==1)_training(context,store) else if(tab==2)_shop(context,store) else if(tab==3)_emergency(context,store) else _profile(),
     ]));
   });
+
+  Widget _profile() => Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    Text('Your profile',style:Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight:FontWeight.w900)),
+    const SizedBox(height:AppSpacing.md),
+    const PaworaCard(child:Row(children:[
+      CircleAvatar(radius:27,backgroundColor:AppColors.primarySoft,child:Icon(LucideIcons.userRound,color:AppColors.primary)),
+      SizedBox(width:AppSpacing.md),
+      Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        Text('Pet Parent',style:TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),
+        SizedBox(height:3),
+        Text('Your owner profile settings will be available here.',style:TextStyle(color:AppColors.textMuted,fontSize:12)),
+      ])),
+    ])),
+    const SizedBox(height:AppSpacing.md),
+    const PaworaCard(child:Text('Your selected app role is fixed for this installation.',style:TextStyle(color:AppColors.textMuted))),
+  ]);
 
   Widget _reminders(BuildContext c,OwnerAdditionalStore s){
     final pets=PetStore.instance.pets;
