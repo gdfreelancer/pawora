@@ -8,6 +8,7 @@ import '../../pets/domain/pet.dart';
 import '../../health/presentation/health_ui.dart';
 import '../data/owner_additional_store.dart';
 import '../domain/owner_additional_models.dart';
+import '../../../../core/widgets/app_select_field.dart';
 
 class OwnerAdditionalScreen extends StatefulWidget {
   const OwnerAdditionalScreen({super.key});
@@ -195,7 +196,7 @@ class _ReminderFormState extends State<_ReminderForm>{
  Future<void> pick()async{final d=await showDatePicker(context:context,initialDate:due,firstDate:DateTime.now().subtract(const Duration(days:365)),lastDate:DateTime.now().add(const Duration(days:3650)));if(d==null||!mounted)return;final t=await showTimePicker(context:context,initialTime:TimeOfDay.fromDateTime(due));if(t!=null)setState(()=>due=DateTime(d.year,d.month,d.day,t.hour,t.minute));}
  void save(){if(!keyForm.currentState!.validate())return;Navigator.pop(context,CareReminder(id:widget.existing?.id??DateTime.now().microsecondsSinceEpoch.toString(),petId:petId,title:title.text.trim(),category:category,dueAt:due,repeat:repeat,notes:notes.text.trim(),completed:widget.existing?.completed??false));}
  @override Widget build(BuildContext c)=>_FormSheet(title:widget.existing==null?'New reminder':'Edit reminder',child:Form(key:keyForm,child:Column(mainAxisSize:MainAxisSize.min,crossAxisAlignment:CrossAxisAlignment.start,children:[
-  _label('Pet'),DropdownButtonFormField<String>(value:petId,items:widget.pets.map((p)=>DropdownMenuItem(value:p.id,child:Text(p.name))).toList(),onChanged:(v)=>setState(()=>petId=v!),decoration:const InputDecoration()),
+  _label('Pet'),AppSelectField<String>(label:'Pet',value:petId,items:widget.pets.map((p)=>p.id).toList(),itemLabel:(id)=>widget.pets.firstWhere((p)=>p.id==id).name,onChanged:(v)=>setState(()=>petId=v)),
   const SizedBox(height:9),_label('Reminder'),TextFormField(controller:title,validator:(v)=>v==null||v.trim().isEmpty?'Enter a reminder':null,decoration:const InputDecoration(hintText:'e.g. Evening medicine')),
   const SizedBox(height:9),_label('Category'),DropdownButtonFormField<String>(value:category,items:categories.map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setState(()=>category=v!),decoration:const InputDecoration()),
   const SizedBox(height:9),_label('Due date and time'),OutlinedButton.icon(onPressed:pick,icon:const Icon(LucideIcons.calendarClock,size:17),label:Text(due.toString().substring(0,16))),
