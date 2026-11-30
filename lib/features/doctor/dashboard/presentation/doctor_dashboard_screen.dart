@@ -389,25 +389,3 @@ class _PatientTile extends StatelessWidget {
     ])));
 }
 
-class _DoctorProfileTab extends StatelessWidget {
-  const _DoctorProfileTab({required this.onChangeRole});
-  final VoidCallback onChangeRole;
-  @override
-  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
-    Text('Practice profile', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
-    const SizedBox(height: AppSpacing.md),
-    const PaworaCard(child: Row(children: [
-      CircleAvatar(radius: 28, backgroundColor: AppColors.primarySoft,
-        child: Icon(LucideIcons.stethoscope, color: AppColors.primary, size: 24)),
-      SizedBox(width: AppSpacing.md),
-      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Veterinarian', style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
-        Text('Practice details and professional profile can be configured in a later phase.',
-          style: TextStyle(color: AppColors.textMuted, fontSize: 12, height: 1.4)),
-      ])),
-    ])),
-    const SizedBox(height: AppSpacing.md),
-    ListTile(leading: const Icon(LucideIcons.repeat2, color: AppColors.primary),
-      title: const Text('Change role'), trailing: const Icon(LucideIcons.chevronRight), onTap: onChangeRole),
-  ]);
-}
