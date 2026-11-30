@@ -7,6 +7,7 @@ import '../../../core/widgets/section_title.dart';
 import '../data/doctor_store.dart';
 import '../domain/doctor_models.dart';
 import '../domain/practice_models.dart';
+import '../../../core/widgets/app_select_field.dart';
 
 class DoctorPracticeScreen extends StatefulWidget {
   const DoctorPracticeScreen({super.key, this.initialSection = 0});
@@ -202,9 +203,9 @@ class _DoctorPracticeScreenState extends State<DoctorPracticeScreen> {
         TextField(controller: detail, decoration: const InputDecoration(labelText: 'Notes / instructions', alignLabelWithHint: true), maxLines: 2),
         if (isInvoice) ...[
           const SizedBox(height: 10), TextField(controller: amount, keyboardType: const TextInputType.numberWithOptions(decimal: true), decoration: const InputDecoration(labelText: 'Amount (INR)', prefixText: '₹ ')),
-          const SizedBox(height: 10), DropdownButtonFormField<String>(value: status == 'Paid' ? 'Paid' : 'Unpaid', decoration: const InputDecoration(labelText: 'Payment status'), items: const [DropdownMenuItem(value: 'Unpaid', child: Text('Unpaid')), DropdownMenuItem(value: 'Paid', child: Text('Paid'))], onChanged: (v) => refresh(() => status = v ?? 'Unpaid')),
+          const SizedBox(height: 10), AppSelectField<String>(label: 'Payment status', value: status == 'Paid' ? 'Paid' : 'Unpaid', items: const ['Unpaid', 'Paid'], itemLabel: (v) => v, onChanged: (v) => refresh(() => status = v)),
         ] else if (kind == PracticeRecordKind.preventive || kind == PracticeRecordKind.vaccination) ...[
-          const SizedBox(height: 10), DropdownButtonFormField<String>(value: status, decoration: const InputDecoration(labelText: 'Status'), items: const ['Scheduled','Completed','Due','Overdue'].map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(), onChanged: (v) => refresh(() => status = v ?? status)),
+          const SizedBox(height: 10), AppSelectField<String>(label: 'Status', value: status, items: const ['Scheduled','Completed','Due','Overdue'], itemLabel: (v) => v, onChanged: (v) => refresh(() => status = v)),
         ],
         const SizedBox(height: AppSpacing.md),
         Row(children: [
