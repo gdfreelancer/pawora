@@ -145,3 +145,10 @@ The workflow is triggered only by `workflow_dispatch`. It does not run on pushes
 ### Navigation and role selection
 - Both Pet Owner and Veterinarian dashboards have a maximum of five bottom navigation destinations. Secondary workspaces and profile settings are grouped under More.
 - The first role selected is saved locally and cannot be changed from within the app. The role-selection screen redirects to the already selected role if opened again.
+
+
+## Temporary demo data
+
+Pawora seeds a small set of sample records for both Pet Owner and Veterinarian roles at app startup from `lib/core/data/demo_data.dart`. The sample data is inserted into the same in-memory stores used by the screens, so users can try adding, editing, completing and deleting records without connecting a backend or database.
+
+Demo records include pets, appointments, treatments, health history, daily-care logs, reminders, doctor patients, clinical notes and records, prescriptions, practice records, and invoices. The seed runs once per app process; changes are temporary and sample records are restored on the next fresh app launch. Replace the demo seed with persistent repositories when local database support is introduced.
