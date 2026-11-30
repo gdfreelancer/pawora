@@ -109,11 +109,13 @@ class _DoctorPracticeScreenState extends State<DoctorPracticeScreen> {
     },
   );
 
-  Widget _header(BuildContext context) => Padding(padding: const EdgeInsets.only(bottom: AppSpacing.md), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-    Text('Healthcare & practice', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
-    const SizedBox(height: 4),
-    const Text('Vitals, preventive care and everyday clinic operations.', style: TextStyle(color: AppColors.textMuted)),
-  ]));
+  Widget _header(BuildContext context) => const Padding(
+    padding: EdgeInsets.only(bottom: AppSpacing.md),
+    child: Text(
+      'Vitals, preventive care and everyday clinic operations.',
+      style: TextStyle(color: AppColors.textMuted, fontSize: 13),
+    ),
+  );
 
   Widget _summary(String label, double value) => PaworaCard(padding: const EdgeInsets.all(AppSpacing.md), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
     Text(label, style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
