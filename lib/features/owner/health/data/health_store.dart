@@ -36,9 +36,16 @@ class HealthStore extends ChangeNotifier {
     notifyListeners();
   }
   void addWeight(WeightEntry value) { _weights.add(value); notifyListeners(); }
+  void updateWeight(WeightEntry value) { final i = _weights.indexWhere((item) => item.id == value.id); if (i < 0) return; _weights[i] = value; notifyListeners(); }
+  void removeWeight(String id) { _weights.removeWhere((item) => item.id == id); notifyListeners(); }
   void addVital(VitalEntry value) { _vitals.add(value); notifyListeners(); }
+  void updateVital(VitalEntry value) { final i = _vitals.indexWhere((item) => item.id == value.id); if (i < 0) return; _vitals[i] = value; notifyListeners(); }
+  void removeVital(String id) { _vitals.removeWhere((item) => item.id == id); notifyListeners(); }
   void addVaccination(Vaccination value) { _vaccinations.add(value); notifyListeners(); }
+  void updateVaccination(Vaccination value) { final i = _vaccinations.indexWhere((item) => item.id == value.id); if (i < 0) return; _vaccinations[i] = value; notifyListeners(); }
+  void removeVaccination(String id) { _vaccinations.removeWhere((item) => item.id == id); notifyListeners(); }
   void addRecord(MedicalRecord value) { _records.add(value); notifyListeners(); }
+  void updateRecord(MedicalRecord value) { final i = _records.indexWhere((item) => item.id == value.id); if (i < 0) return; _records[i] = value; notifyListeners(); }
   void removeRecord(String id) { _records.removeWhere((item) => item.id == id); notifyListeners(); }
 
   /// Removes every health record belonging to a deleted pet.
