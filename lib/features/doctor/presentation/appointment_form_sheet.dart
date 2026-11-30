@@ -4,6 +4,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_bottom_sheet.dart';
 import '../../../core/widgets/primary_button.dart';
+import '../../../core/widgets/app_select_field.dart';
+import '../../../core/widgets/app_date_field.dart';
 import '../domain/doctor_models.dart';
 
 class AppointmentFormSheet extends StatefulWidget {
@@ -81,10 +83,11 @@ class _AppointmentFormSheetState extends State<AppointmentFormSheet> {
         Text(widget.appointment == null ? 'New appointment' : 'Edit appointment',
           style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
         const SizedBox(height: AppSpacing.md),
-        DropdownButtonFormField<String>(
-          value: _patientId, decoration: _dec('Patient'),
-          items: widget.patients.map((p) => DropdownMenuItem(value: p.id, child: Text('${p.name} • ${p.ownerName}'))).toList(),
-          onChanged: (v) { if (v != null) setState(() => _patientId = v); },
+        AppSelectField<String>(
+          label: 'Patient', value: _patientId,
+          items: widget.patients.map((p) => p.id).toList(),
+          itemLabel: (id) { final p = widget.patients.firstWhere((p) => p.id == id); return '${p.name} • ${p.ownerName}'; },
+          onChanged: (v) => setState(() => _patientId = v),
         ),
         const SizedBox(height: AppSpacing.sm),
         TextFormField(controller: _title, decoration: _dec('Appointment type'),
@@ -96,10 +99,10 @@ class _AppointmentFormSheetState extends State<AppointmentFormSheet> {
           icon: const Icon(LucideIcons.calendarClock, size: 18),
           label: Text('${_dateTime.day}/${_dateTime.month}/${_dateTime.year}  •  ${TimeOfDay.fromDateTime(_dateTime).format(context)}')),
         const SizedBox(height: AppSpacing.sm),
-        DropdownButtonFormField<int>(
-          value: _duration, decoration: _dec('Duration'),
-          items: const [15, 30, 45, 60, 90].map((m) => DropdownMenuItem(value: m, child: Text('$m minutes'))).toList(),
-          onChanged: (v) { if (v != null) setState(() => _duration = v); },
+        AppSelectField<int>(
+          label: 'Duration', value: _duration, items: const [15, 30, 45, 60, 90],
+          itemLabel: (minutes) => '$minutes minutes',
+          onChanged: (v) => setState(() => _duration = v),
         ),
         const SizedBox(height: AppSpacing.sm),
         TextFormField(controller: _notes, decoration: _dec('Internal notes'), maxLines: 2),
