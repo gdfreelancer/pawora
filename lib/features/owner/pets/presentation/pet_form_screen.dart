@@ -6,6 +6,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/primary_button.dart';
+import '../../../../core/widgets/app_select_field.dart';
+import '../../../../core/widgets/app_date_field.dart';
 import '../domain/pet.dart';
 
 class PetFormScreen extends StatefulWidget {
@@ -99,22 +101,17 @@ class _PetFormScreenState extends State<PetFormScreen> {
           decoration: const InputDecoration(hintText: 'e.g. Bella')),
         const SizedBox(height: AppSpacing.md),
         _label('Species'),
-        DropdownButtonFormField<PetSpecies>(value: _species, icon: const Icon(LucideIcons.chevronDown, color: AppColors.primary), decoration: const InputDecoration(),
-          items: PetSpecies.values.map((e) => DropdownMenuItem(value: e, child: Text(e.label))).toList(),
-          onChanged: (v) { if (v != null) setState(() => _species = v); }),
+        AppSelectField<PetSpecies>(label: 'Species', value: _species, items: PetSpecies.values, itemLabel: (v) => v.label, onChanged: (v) => setState(() => _species = v)),
         const SizedBox(height: AppSpacing.md),
         _label('Breed'),
         TextFormField(controller: _breed, textCapitalization: TextCapitalization.words,
           decoration: const InputDecoration(hintText: 'Enter breed')),
         const SizedBox(height: AppSpacing.md),
         _label('Gender'),
-        DropdownButtonFormField<String>(value: _gender, icon: const Icon(LucideIcons.chevronDown, color: AppColors.primary), decoration: const InputDecoration(),
-          items: const ['Not specified', 'Male', 'Female'].map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(),
-          onChanged: (v) { if (v != null) setState(() => _gender = v); }),
+        AppSelectField<String>(label: 'Gender', value: _gender, items: const ['Not specified', 'Male', 'Female'], itemLabel: (v) => v, onChanged: (v) => setState(() => _gender = v)),
         const SizedBox(height: AppSpacing.md),
         _label('Date of birth'),
-        OutlinedButton.icon(onPressed: _pickDate, icon: const Icon(LucideIcons.calendarDays, size: 18),
-          label: Text(_dob == null ? 'Select date' : '${_dob!.day.toString().padLeft(2, '0')}/${_dob!.month.toString().padLeft(2, '0')}/${_dob!.year}')),
+        AppDateField(label: 'Date of birth', value: _dob, firstDate: DateTime(DateTime.now().year - 35), lastDate: DateTime.now(), onChanged: (v) => setState(() => _dob = v)),
         const SizedBox(height: AppSpacing.md),
         _label('Weight (kg)'),
         TextFormField(controller: _weight, keyboardType: const TextInputType.numberWithOptions(decimal: true),
