@@ -112,7 +112,7 @@ class DemoData {
       nextDue: today.add(const Duration(days: 325)),
       dose: '1 dose', veterinarian: 'Dr. A. Mehta',
     ));
-    health.addMedicalRecord(MedicalRecord(
+    health.addRecord(MedicalRecord(
       id: 'demo-owner-record-1', petId: buddyId,
       type: 'Consultation', title: 'Annual wellness check',
       date: today.subtract(const Duration(days: 2)),
@@ -120,7 +120,7 @@ class DemoData {
       treatment: 'Routine examination', veterinarian: 'Dr. A. Mehta',
       notes: 'Sample medical history entry.',
     ));
-    health.addMedicalRecord(MedicalRecord(
+    health.addRecord(MedicalRecord(
       id: 'demo-owner-record-2', petId: lunaId,
       type: 'Dental', title: 'Dental examination',
       date: today.subtract(const Duration(days: 12)),
