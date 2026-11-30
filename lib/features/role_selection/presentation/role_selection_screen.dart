@@ -59,7 +59,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
         _RoleCard(
           title: 'Pet Owner',
           description: 'Care for your pets, track their health and manage everyday needs.',
-          asset: 'assets/images/pets/dog.svg',
+          asset: 'assets/images/illustrations/pet-owner-role.svg',
           icon: LucideIcons.heart,
           selected: _selectedRole == AppRole.owner,
           onTap: () => setState(() => _selectedRole = AppRole.owner),
@@ -68,7 +68,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
         _RoleCard(
           title: 'Veterinarian',
           description: 'Manage patients, appointments, treatments and your practice.',
-          asset: 'assets/images/pets/horse.svg',
+          asset: 'assets/images/illustrations/veterinarian-role.svg',
           icon: LucideIcons.stethoscope,
           selected: _selectedRole == AppRole.doctor,
           onTap: () => setState(() => _selectedRole = AppRole.doctor),
