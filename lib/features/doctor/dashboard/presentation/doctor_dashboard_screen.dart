@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import '../../../../core/services/role_manager.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pawora_card.dart';
@@ -8,8 +7,7 @@ import '../../../../core/widgets/section_title.dart';
 import '../../data/doctor_store.dart';
 import '../../domain/doctor_models.dart';
 import '../../presentation/doctor_clinical_screen.dart';
-import '../../presentation/doctor_practice_screen.dart';
-import '../../presentation/doctor_tools_screen.dart';
+import '../../presentation/doctor_more_screen.dart';
 import '../../presentation/appointment_form_sheet.dart';
 import '../../presentation/patient_detail_screen.dart';
 import '../../presentation/patient_form_sheet.dart';
@@ -24,12 +22,6 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
   int _tab = 0;
   String _patientQuery = '';
   DateTime _calendarDate = DateTime.now();
-
-  Future<void> _changeRole() async {
-    await RoleManager.clearRole();
-    if (!mounted) return;
-    Navigator.of(context).pushReplacementNamed('/role-selection');
-  }
 
   Future<void> _addPatient() async {
     final patient = await PatientFormSheet.show(context);
@@ -59,11 +51,6 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
           const SizedBox(width: AppSpacing.xs),
           const Text('Pawora'),
         ]),
-        actions: [
-          IconButton(tooltip: 'Change role', onPressed: _changeRole,
-            icon: const Icon(LucideIcons.settings2, color: AppColors.primary)),
-          const SizedBox(width: AppSpacing.xs),
-        ],
       ),
       body: IndexedStack(index: _tab, children: [
         _OverviewTab(onPatients: () => setState(() => _tab = 1),
@@ -74,9 +61,7 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
         _ScheduleTab(date: _calendarDate, onDate: (d) => setState(() => _calendarDate = d),
           onAdd: _addAppointment),
         const DoctorClinicalScreen(),
-        const DoctorPracticeScreen(),
-        const DoctorToolsScreen(),
-        const DoctorPracticeScreen(initialSection: 5),
+        const DoctorMoreScreen(),
       ]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
@@ -86,9 +71,7 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
           NavigationDestination(icon: Icon(LucideIcons.pawPrint), label: 'Patients'),
           NavigationDestination(icon: Icon(LucideIcons.calendarDays), label: 'Schedule'),
           NavigationDestination(icon: Icon(LucideIcons.fileText), label: 'Clinical'),
-          NavigationDestination(icon: Icon(LucideIcons.activity), label: 'Practice'),
-          NavigationDestination(icon: Icon(LucideIcons.wrench), label: 'Tools'),
-          NavigationDestination(icon: Icon(LucideIcons.userRound), label: 'Profile'),
+          NavigationDestination(icon: Icon(LucideIcons.grid2x2), label: 'More'),
         ],
       ),
       floatingActionButton: _tab == 1 ? FloatingActionButton.extended(
