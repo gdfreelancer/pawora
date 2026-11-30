@@ -9,6 +9,7 @@ import '../../../core/widgets/section_title.dart';
 import '../data/doctor_store.dart';
 import '../domain/doctor_models.dart';
 import '../domain/doctor_reminder.dart';
+import '../../../core/widgets/app_select_field.dart';
 
 class DoctorToolsScreen extends StatefulWidget {
   const DoctorToolsScreen({super.key});
@@ -156,12 +157,9 @@ class _DoctorToolsScreenState extends State<DoctorToolsScreen> {
         const SizedBox(height: AppSpacing.md),
         TextField(controller: title, decoration: const InputDecoration(labelText: 'Reminder title')),
         const SizedBox(height: 10),
-        DropdownButtonFormField<DoctorReminderCategory>(value: category, decoration: const InputDecoration(labelText: 'Category'), items: DoctorReminderCategory.values.map((v) => DropdownMenuItem(value: v, child: Text(v.label))).toList(), onChanged: (v) => refresh(() => category = v ?? category)),
+        AppSelectField<DoctorReminderCategory>(label: 'Category', value: category, items: DoctorReminderCategory.values, itemLabel: (v) => v.label, onChanged: (v) => refresh(() => category = v)),
         const SizedBox(height: 10),
-        DropdownButtonFormField<String?>(value: patientId, decoration: const InputDecoration(labelText: 'Related patient (optional)'), items: [
-          const DropdownMenuItem<String?>(value: null, child: Text('No patient')),
-          ...store.patients.map((p) => DropdownMenuItem<String?>(value: p.id, child: Text(p.name))),
-        ], onChanged: (v) => refresh(() => patientId = v)),
+        AppSelectField<String>(label: 'Related patient (optional)', value: patientId ?? '', items: ['', ...store.patients.map((p) => p.id)], itemLabel: (id) => id.isEmpty ? 'No patient' : store.patientById(id)?.name ?? 'Patient', onChanged: (v) => refresh(() => patientId = v.isEmpty ? null : v)),
         const SizedBox(height: 10),
         TextField(controller: notes, maxLines: 2, decoration: const InputDecoration(labelText: 'Notes')),
         const SizedBox(height: AppSpacing.md),
