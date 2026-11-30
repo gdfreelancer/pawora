@@ -111,6 +111,13 @@ class DoctorStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  void updatePrescriptionTemplate(DoctorPrescriptionTemplate value) {
+    final index = _prescriptionTemplates.indexWhere((item) => item.id == value.id);
+    if (index < 0) return;
+    _prescriptionTemplates[index] = value;
+    notifyListeners();
+  }
+
   void removePrescriptionTemplate(String id) {
     _prescriptionTemplates.removeWhere((item) => item.id == id);
     notifyListeners();
