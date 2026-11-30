@@ -15,10 +15,12 @@ class RoleManager {
     };
   }
 
-  static Future<void> saveRole(AppRole role) => _storage.write(
-    key: _roleKey,
-    value: role == AppRole.owner ? 'owner' : 'doctor',
-  );
-
-  static Future<void> clearRole() => _storage.delete(key: _roleKey);
+  // The first selected role is permanent for this installation.
+  static Future<void> saveRole(AppRole role) async {
+    if (await readRole() != null) return;
+    await _storage.write(
+      key: _roleKey,
+      value: role == AppRole.owner ? 'owner' : 'doctor',
+    );
+  }
 }
