@@ -26,7 +26,16 @@ class _DoctorToolsScreenState extends State<DoctorToolsScreen> {
       final store = DoctorStore.instance;
       final reminders = [...store.reminders]..sort((a,b) => a.dueAt.compareTo(b.dueAt));
       final pending = reminders.where((r) => !r.isCompleted).toList();
-      return ListView(padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 100), children: [
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: AppBar(
+          title: const Text('Reminders & reports'),
+          backgroundColor: AppColors.background,
+          surfaceTintColor: Colors.transparent,
+        ),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 100),
+          children: [
         Text('Doctor tools', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
         const SizedBox(height: 4),
         const Text('Reminders, follow-ups and practice reports.', style: TextStyle(color: AppColors.textMuted)),
@@ -68,7 +77,9 @@ class _DoctorToolsScreenState extends State<DoctorToolsScreen> {
           const SizedBox(height: AppSpacing.sm),
           const Text('Report figures are calculated from records currently held in this app. They are not audited accounting statements.', style: TextStyle(color: AppColors.textMuted, fontSize: 11, height: 1.4)),
         ],
-      ]);
+          ],
+        ),
+      );
     },
   );
 
