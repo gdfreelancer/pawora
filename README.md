@@ -15,7 +15,7 @@ Pawora is a multi-role pet care and veterinary practice app with one shared, lig
 - Separate Owner and Veterinarian role entry points.
 
 ### Phase 1 — Pet Owner core experience
-- Owner dashboard with Home, My Pets, Health, Visits, Profile and More destinations.
+- Owner dashboard with Home, My Pets, Health, Visits and More destinations (five bottom navigation items).
 - Multiple pet profiles; add, edit, view and delete.
 - Dog, Cat and Horse species, pet photo gallery selection and local SVG fallbacks.
 - Name, breed, gender, date of birth, calculated age, weight, color, microchip and notes.
@@ -64,7 +64,7 @@ Google Fonts may need a first-run internet connection unless font files are bund
 - Add, edit and remove patient records; removing a patient also removes its locally stored appointments.
 - Appointment creation and editing with patient selection, visit type, reason, date/time, duration and internal notes.
 - Daily schedule view with date navigation, appointment status, and actions to edit, complete, cancel or delete visits.
-- Practice profile placeholder and role switching, using the same Pawora light theme as the Pet Owner experience.
+- Practice profile and clinic settings, using the same Pawora light theme as the Pet Owner experience.
 
 ### Current scope and limitations
 - Veterinarian patient and appointment data is stored separately from Pet Owner data and exists only in memory. There is no patient sharing or booking synchronization between devices or roles.
@@ -110,7 +110,7 @@ Google Fonts may need a first-run internet connection unless font files are bund
 - Overdue reminder highlighting and pending/completed summary counts.
 - Practice reports with patient, appointment, clinical, vaccination, laboratory and billing summaries.
 - Shareable PDF practice report with clinic identity and billing totals.
-- New Doctor Tools navigation destination; uses existing shared Pawora light theme and bottom-sheet reminder forms.
+- Doctor Tools and Practice workspaces are grouped under the single More destination; uses existing shared Pawora light theme and bottom-sheet reminder forms.
 - Patient-linked reminders are removed when the patient is deleted.
 
 ### Phase 8 scope notes
@@ -140,3 +140,8 @@ Google Fonts may need a first-run internet connection unless font files are bund
 5. Open the completed run and download the `pawora-android-release-apk` artifact.
 
 The workflow is triggered only by `workflow_dispatch`. It does not run on pushes, commits, pull requests or releases. The build uses `flutter build apk --release --no-tree-shake-icons` and uploads `app-release.apk` as a downloadable artifact. The `--no-tree-shake-icons` option is intentional: it prevents Flutter's release icon-font subsetting from dropping Lucide variable-font glyphs, which can otherwise appear as missing rectangular boxes. For local release builds, use the same command.
+
+
+### Navigation and role selection
+- Both Pet Owner and Veterinarian dashboards have a maximum of five bottom navigation destinations. Secondary workspaces and profile settings are grouped under More.
+- The first role selected is saved locally and cannot be changed from within the app. The role-selection screen redirects to the already selected role if opened again.
