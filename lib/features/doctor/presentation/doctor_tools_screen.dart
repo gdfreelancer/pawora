@@ -36,9 +36,10 @@ class _DoctorToolsScreenState extends State<DoctorToolsScreen> {
         body: ListView(
           padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 100),
           children: [
-        Text('Doctor tools', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
-        const SizedBox(height: 4),
-        const Text('Reminders, follow-ups and practice reports.', style: TextStyle(color: AppColors.textMuted)),
+        const Text(
+          'Reminders, follow-ups and practice reports.',
+          style: TextStyle(color: AppColors.textMuted, fontSize: 13),
+        ),
         const SizedBox(height: AppSpacing.md),
         SegmentedButton<int>(segments: const [
           ButtonSegment(value: 0, label: Text('Reminders'), icon: Icon(LucideIcons.bell)),
