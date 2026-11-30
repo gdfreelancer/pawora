@@ -14,10 +14,13 @@ class DailyCareStore extends ChangeNotifier {
   List<GroomingEntry> get grooming => List.unmodifiable(_grooming);
 
   void addMeal(MealEntry value) { _meals.add(value); notifyListeners(); }
+  void updateMeal(MealEntry value) { final i = _meals.indexWhere((item) => item.id == value.id); if (i < 0) return; _meals[i] = value; notifyListeners(); }
   void removeMeal(String id) { _meals.removeWhere((item) => item.id == id); notifyListeners(); }
   void addActivity(ActivityEntry value) { _activities.add(value); notifyListeners(); }
+  void updateActivity(ActivityEntry value) { final i = _activities.indexWhere((item) => item.id == value.id); if (i < 0) return; _activities[i] = value; notifyListeners(); }
   void removeActivity(String id) { _activities.removeWhere((item) => item.id == id); notifyListeners(); }
   void addGrooming(GroomingEntry value) { _grooming.add(value); notifyListeners(); }
+  void updateGrooming(GroomingEntry value) { final i = _grooming.indexWhere((item) => item.id == value.id); if (i < 0) return; _grooming[i] = value; notifyListeners(); }
   void removeGrooming(String id) { _grooming.removeWhere((item) => item.id == id); notifyListeners(); }
 
   /// Removes all daily-care history belonging to a deleted pet.
