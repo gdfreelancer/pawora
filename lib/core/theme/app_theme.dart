@@ -13,8 +13,12 @@ abstract final class AppTheme {
         brightness: Brightness.light,
         primary: AppColors.primary,
         onPrimary: Colors.white,
-        secondary: AppColors.secondary,
-        onSecondary: AppColors.text,
+        // Keep Material selection states aligned with Pawora's warm primary
+        // accent instead of using the green secondary palette.
+        secondary: AppColors.primary,
+        onSecondary: Colors.white,
+        secondaryContainer: AppColors.primarySoft,
+        onSecondaryContainer: AppColors.text,
         error: AppColors.error,
         onError: Colors.white,
         surface: AppColors.surface,
@@ -37,6 +41,46 @@ abstract final class AppTheme {
         titleTextStyle: GoogleFonts.nunito(
           color: AppColors.text, fontSize: 20, fontWeight: FontWeight.w800,
         ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: AppColors.surface,
+        indicatorColor: AppColors.primarySoft,
+        iconTheme: WidgetStateProperty.resolveWith<IconThemeData?>((states) {
+          return IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? AppColors.primary
+                : AppColors.textMuted,
+          );
+        }),
+        labelTextStyle: WidgetStateProperty.resolveWith<TextStyle?>((states) {
+          return GoogleFonts.nunito(
+            color: states.contains(WidgetState.selected)
+                ? AppColors.primary
+                : AppColors.textMuted,
+            fontWeight: states.contains(WidgetState.selected)
+                ? FontWeight.w800
+                : FontWeight.w600,
+            fontSize: 11,
+          );
+        }),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith((states) =>
+            states.contains(WidgetState.selected)
+                ? AppColors.primary
+                : Colors.transparent),
+        checkColor: WidgetStateProperty.all(Colors.white),
+      ),
+      radioTheme: RadioThemeData(
+        fillColor: WidgetStateProperty.resolveWith((states) =>
+            states.contains(WidgetState.selected)
+                ? AppColors.primary
+                : AppColors.textMuted),
+      ),
+      chipTheme: base.chipTheme.copyWith(
+        selectedColor: AppColors.primarySoft,
+        checkmarkColor: AppColors.primary,
+        secondarySelectedColor: AppColors.primarySoft,
       ),
       cardTheme: CardThemeData(
         color: AppColors.surface,
