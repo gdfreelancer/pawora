@@ -4,6 +4,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_bottom_sheet.dart';
 import '../../../core/widgets/primary_button.dart';
+import '../../../core/widgets/app_select_field.dart';
+import '../../../core/widgets/app_date_field.dart';
 import '../domain/doctor_models.dart';
 
 class PatientFormSheet extends StatefulWidget {
@@ -116,22 +118,12 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
           style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
         const SizedBox(height: AppSpacing.md),
         _field(_name, 'Pet name', required: true),
-        DropdownButtonFormField<PatientSpecies>(
-          value: _species, decoration: _decoration('Species'),
-          items: PatientSpecies.values.map((s) => DropdownMenuItem(value: s, child: Text(s.label))).toList(),
-          onChanged: (v) { if (v != null) setState(() => _species = v); },
-        ),
+        AppSelectField<PatientSpecies>(label: 'Species', value: _species, items: PatientSpecies.values, itemLabel: (s) => s.label, onChanged: (v) => setState(() => _species = v)),
         const SizedBox(height: AppSpacing.sm),
         _field(_breed, 'Breed'),
-        DropdownButtonFormField<String>(
-          value: _gender, decoration: _decoration('Gender'),
-          items: const ['Not specified', 'Male', 'Female'].map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
-          onChanged: (v) { if (v != null) setState(() => _gender = v); },
-        ),
+        AppSelectField<String>(label: 'Gender', value: _gender, items: const ['Not specified', 'Male', 'Female'], itemLabel: (v) => v, onChanged: (v) => setState(() => _gender = v)),
         const SizedBox(height: AppSpacing.sm),
-        OutlinedButton.icon(onPressed: _pickDob,
-          icon: const Icon(LucideIcons.calendarDays, size: 18),
-          label: Text(_dob == null ? 'Add date of birth' : 'Born: ${_dob!.day}/${_dob!.month}/${_dob!.year}')),
+        AppDateField(label: 'Date of birth', value: _dob, firstDate: DateTime(1980), lastDate: DateTime.now(), onChanged: (v) => setState(() => _dob = v)),
         _field(_weight, 'Weight (kg)', keyboard: const TextInputType.numberWithOptions(decimal: true)),
         _field(_microchip, 'Microchip / patient reference'),
         const Divider(height: AppSpacing.xl),
