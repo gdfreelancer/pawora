@@ -117,9 +117,6 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
       MediaQuery.viewInsetsOf(context).bottom + AppSpacing.lg),
     child: Form(key: _formKey, child: SingleChildScrollView(child: Column(
       crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-        Center(child: Container(width: 38, height: 4, decoration: BoxDecoration(
-          color: AppColors.border, borderRadius: BorderRadius.circular(9)))),
-        const SizedBox(height: AppSpacing.md),
         Text(widget.patient == null ? 'Add patient' : 'Edit patient',
           style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
         const SizedBox(height: AppSpacing.md),
