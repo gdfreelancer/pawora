@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pawora_card.dart';
+import '../../../../core/widgets/app_record_actions.dart';
 import '../../pets/data/pet_store.dart';
 import '../../pets/domain/pet.dart';
 import '../../health/presentation/health_ui.dart';
@@ -69,7 +70,7 @@ class _Empty extends StatelessWidget {const _Empty(this.title,this.message);fina
 class _Record extends StatelessWidget {
  const _Record({required this.icon,required this.title,required this.subtitle,required this.details,required this.onEdit,required this.onDelete});
  final IconData icon;final String title,subtitle;final List<String> details;final VoidCallback onEdit,onDelete;
- @override Widget build(BuildContext c)=>Padding(padding:const EdgeInsets.only(bottom:9),child:PaworaCard(child:Row(crossAxisAlignment:CrossAxisAlignment.start,children:[Container(width:40,height:40,decoration:const BoxDecoration(color:AppColors.primarySoft,shape:BoxShape.circle),child:Icon(icon,color:AppColors.primary,size:20)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),Text(subtitle,style:const TextStyle(fontSize:11,color:AppColors.textMuted)),for(final d in details)Padding(padding:const EdgeInsets.only(top:4),child:Text(d,style:const TextStyle(fontSize:12,color:AppColors.text)))])),Column(children:[IconButton(tooltip:'Edit record',onPressed:onEdit,icon:const Icon(LucideIcons.pencil,color:AppColors.primary,size:18)),IconButton(tooltip:'Delete record',onPressed:onDelete,icon:const Icon(LucideIcons.trash2,color:AppColors.error,size:18))])])));
+ @override Widget build(BuildContext c)=>Padding(padding:const EdgeInsets.only(bottom:9),child:PaworaCard(child:Row(crossAxisAlignment:CrossAxisAlignment.start,children:[Container(width:40,height:40,decoration:const BoxDecoration(color:AppColors.primarySoft,shape:BoxShape.circle),child:Icon(icon,color:AppColors.primary,size:20)),const SizedBox(width:11),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),Text(subtitle,style:const TextStyle(fontSize:11,color:AppColors.textMuted)),for(final d in details)Padding(padding:const EdgeInsets.only(top:4),child:Text(d,style:const TextStyle(fontSize:12,color:AppColors.text)))])),AppRecordActions(onEdit:onEdit,onDelete:onDelete)])));
  }
 class _CareForm extends StatefulWidget {const _CareForm({required this.pets,required this.tab,this.existing});final List<Pet> pets;final int tab;final Object? existing;@override State<_CareForm> createState()=>_CareFormState();}
 class _CareFormState extends State<_CareForm> {
