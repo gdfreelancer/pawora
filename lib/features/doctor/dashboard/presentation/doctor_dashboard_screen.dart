@@ -326,8 +326,9 @@ class _AppointmentTile extends StatelessWidget {
 }
 
 class _StatusPill extends StatelessWidget {
-  const _StatusPill({required this.status});
+  const _StatusPill({required this.status, this.label});
   final DoctorAppointmentStatus status;
+  final String? label;
   @override
   Widget build(BuildContext context) {
     final color = status == DoctorAppointmentStatus.completed ? AppColors.success :
