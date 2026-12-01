@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../data/status_catalog_store.dart';
+import 'pet_attribute_settings_screen.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../widgets/pawora_card.dart';
@@ -12,7 +13,7 @@ class StatusSettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Settings')),
     body: ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
-      const Text('Manage the status options used in appointments and treatment records.',
+      const Text('Manage appointment, treatment and pet profile options.',
         style: TextStyle(color: AppColors.textMuted)),
       const SizedBox(height: AppSpacing.md),
       _StatusSettingTile(title: 'Appointment statuses', description: 'Add, rename or remove appointment status options.',
@@ -20,6 +21,17 @@ class StatusSettingsScreen extends StatelessWidget {
       const SizedBox(height: AppSpacing.sm),
       _StatusSettingTile(title: 'Treatment statuses', description: 'Manage treatment plan progress statuses.',
         icon: LucideIcons.heartPulse, treatment: true),
+      const SizedBox(height: AppSpacing.sm),
+      InkWell(borderRadius: BorderRadius.circular(18), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PetAttributeSettingsScreen())),
+        child: PaworaCard(child: Row(children: [
+          Container(width: 44, height: 44, decoration: const BoxDecoration(color: AppColors.primarySoft, shape: BoxShape.circle), child: const Icon(LucideIcons.pawPrint, color: AppColors.primary)),
+          const SizedBox(width: AppSpacing.md),
+          const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Pet profile options', style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
+            SizedBox(height: 3), Text('Manage species, breed, color and sex lists', style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
+          ])),
+          const Icon(LucideIcons.chevronRight, color: AppColors.textMuted),
+        ]))),
     ]),
   );
 }
