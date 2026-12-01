@@ -16,10 +16,10 @@ class AppDateField extends StatelessWidget {
         colorScheme: Theme.of(context).colorScheme.copyWith(primary: AppColors.primary, onPrimary: Colors.white)), child: child!));
     if (picked != null) onChanged(picked);
   }
-  @override Widget build(BuildContext context) => InkWell(onTap: () => _pick(context), borderRadius: BorderRadius.circular(AppRadius.sm), child: Container(
+  @override Widget build(BuildContext context) => Semantics(label: label, button: true, child: InkWell(onTap: () => _pick(context), borderRadius: BorderRadius.circular(AppRadius.sm), child: Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10), decoration: BoxDecoration(color: AppColors.surfaceSoft, borderRadius: BorderRadius.circular(AppRadius.sm), border: Border.all(color: AppColors.border)),
     child: Row(children: [const Icon(LucideIcons.calendarDays, color: AppColors.primary, size: 19), const SizedBox(width: AppSpacing.sm), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(value == null ? 'Choose date' : _format(value!), style: TextStyle(color: value == null ? AppColors.textMuted : AppColors.text, fontSize: 14, fontWeight: FontWeight.w700)),
     ])), const Icon(LucideIcons.chevronRight, color: AppColors.textMuted, size: 18)]),
-  ));
+  )));
 }
