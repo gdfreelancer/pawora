@@ -49,9 +49,9 @@ class _AttributeTile extends StatelessWidget {
 
   IconData get _icon => switch (kind) {
     PetAttributeKind.species => LucideIcons.pawPrint,
-    PetAttributeKind.breed => LucideIcons.dog,
+    PetAttributeKind.breed => LucideIcons.pawPrint,
     PetAttributeKind.color => LucideIcons.palette,
-    PetAttributeKind.sex => LucideIcons.venusAndMars,
+    PetAttributeKind.sex => LucideIcons.userRound,
   };
 }
 
