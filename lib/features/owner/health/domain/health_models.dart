@@ -1,4 +1,4 @@
-enum CareStatus { upcoming, active, completed, cancelled, missed }
+enum CareStatus { upcoming, confirmed, checkedIn, inProgress, completed, cancelled, missed, rescheduled }
 class Appointment {
  Appointment({required this.id,required this.petId,required this.type,required this.dateTime,required this.reason,this.clinic='',this.vetName='',this.fee,this.notes='',this.status=CareStatus.upcoming});
  final String id,petId,type,reason,clinic,vetName,notes; final DateTime dateTime; final double? fee; final CareStatus status;
