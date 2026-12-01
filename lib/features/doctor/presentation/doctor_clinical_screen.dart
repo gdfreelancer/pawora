@@ -125,9 +125,9 @@ class _DoctorClinicalScreenState extends State<DoctorClinicalScreen> {
         body: ListView(
           padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 110),
           children: [
-            Text('Clinical care', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
+            Text(_kind == ClinicalEntryKind.treatment ? 'Treatments' : 'Clinical care', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
             const SizedBox(height: 4),
-            const Text('Treatment plans, medical history and prescriptions for your patients.',
+            Text(_kind == ClinicalEntryKind.treatment ? 'Manage treatment plans and progress for your patients.' : 'Treatment plans, medical history and prescriptions for your patients.',
               style: TextStyle(color: AppColors.textMuted)),
             const SizedBox(height: AppSpacing.md),
             if (patients.isNotEmpty)
