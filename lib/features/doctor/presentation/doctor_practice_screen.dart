@@ -190,8 +190,6 @@ class _DoctorPracticeScreenState extends State<DoctorPracticeScreen> {
     final saved = await showModalBottomSheet<bool>(context: context, isScrollControlled: true, backgroundColor: AppColors.surface, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))), builder: (ctx) => StatefulBuilder(builder: (ctx, refresh) => Padding(
       padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, MediaQuery.of(ctx).viewInsets.bottom + AppSpacing.lg),
       child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Center(child: Container(width: 38, height: 4, decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(5)))),
-        const SizedBox(height: AppSpacing.md),
         Text(record == null ? 'Add ${kind.label.toLowerCase()}' : 'Edit ${kind.label.toLowerCase()}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.text)),
         const SizedBox(height: AppSpacing.md),
         AppSelectField<String>(label: 'Patient', value: patientId, items: store.patients.map((p) => p.id).toList(), itemLabel: (id) => store.patientById(id)?.name ?? 'Patient', onChanged: (v) => refresh(() => patientId = v)),
