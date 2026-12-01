@@ -3,7 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pawora_card.dart';
-import '../../../core/widgets/app_record_actions.dart';
+import '../../../../core/widgets/app_record_actions.dart';
 import '../../../../core/widgets/section_title.dart';
 import '../../data/doctor_store.dart';
 import '../../domain/doctor_models.dart';
@@ -299,11 +299,11 @@ class _AppointmentTile extends StatelessWidget {
       if (showActions) ...[
         const Divider(height: AppSpacing.lg),
         Wrap(spacing: 4, children: [
-          TextButton(onPressed: () async {
+          AppRecordActions(onEdit: () async {
             final updated = await AppointmentFormSheet.show(context,
               patients: store.patients, appointment: appointment);
             if (updated != null) store.updateAppointment(updated);
-          }, child: const Text('Edit')),
+          }),
           if (appointment.status == DoctorAppointmentStatus.scheduled)
             TextButton(onPressed: () => store.updateAppointment(DoctorAppointment(
               id: appointment.id, patientId: appointment.patientId, title: appointment.title,
@@ -316,8 +316,7 @@ class _AppointmentTile extends StatelessWidget {
               dateTime: appointment.dateTime, durationMinutes: appointment.durationMinutes,
               reason: appointment.reason, notes: appointment.notes,
               status: DoctorAppointmentStatus.cancelled)), child: const Text('Cancel')),
-          TextButton(onPressed: () => store.removeAppointment(appointment.id),
-            style: TextButton.styleFrom(foregroundColor: AppColors.error), child: const Text('Delete')),
+          AppRecordActions(onDelete: () => store.removeAppointment(appointment.id)),
         ]),
       ],
     ]));
