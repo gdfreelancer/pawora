@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pawora_card.dart';
+import '../../../../core/widgets/app_record_actions.dart';
 import '../domain/pet.dart';
 import 'pet_form_screen.dart';
 
@@ -76,30 +77,14 @@ class _PetDetailScreenState extends State<PetDetailScreen> {
   );
 
   Future<void> _confirmDelete(BuildContext context) async {
-    final confirmed = await showModalBottomSheet<bool>(
-      context: context,
-      backgroundColor: AppColors.surface,
-      showDragHandle: true,
-      builder: (context) => SafeArea(child: Padding(
-        padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.xl),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Text('Delete pet profile?', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: AppColors.text)),
-          const SizedBox(height: AppSpacing.sm),
-          Text('This will remove ${pet.name} from the current in-memory list.',
-            textAlign: TextAlign.center, style: const TextStyle(color: AppColors.textMuted)),
-          const SizedBox(height: AppSpacing.lg),
-          Row(children: [
-            Expanded(child: OutlinedButton(onPressed: () => Navigator.pop(context, false), child: const Text('Keep pet'))),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(child: ElevatedButton(onPressed: () => Navigator.pop(context, true),
-              style: ElevatedButton.styleFrom(backgroundColor: AppColors.error), child: const Text('Delete'))),
-          ]),
-        ]),
-      )),
+    final confirmed = await AppDeleteConfirmation.show(
+      context,
+      title: 'Delete pet profile?',
+      message: 'This will remove ${pet.name} and all locally stored records linked to this pet.',
     );
-    if (confirmed == true) {
+    if (confirmed && context.mounted) {
       widget.onDeleted();
-      if (context.mounted) Navigator.pop(context);
+      Navigator.pop(context);
     }
   }
 }
