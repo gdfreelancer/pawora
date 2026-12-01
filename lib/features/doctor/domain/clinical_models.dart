@@ -38,6 +38,7 @@ class DoctorClinicalEntry {
     this.prescriber = '',
     this.refills = '',
     this.status = 'Active',
+    this.notes = '',
   });
 
   final String id;
@@ -61,6 +62,7 @@ class DoctorClinicalEntry {
   String prescriber;
   String refills;
   String status;
+  String notes;
 
   DoctorClinicalEntry copyWith({
     String? id,
@@ -84,6 +86,7 @@ class DoctorClinicalEntry {
     String? prescriber,
     String? refills,
     String? status,
+    String? notes,
   }) => DoctorClinicalEntry(
     id: id ?? this.id,
     patientId: patientId ?? this.patientId,
@@ -106,6 +109,7 @@ class DoctorClinicalEntry {
     prescriber: prescriber ?? this.prescriber,
     refills: refills ?? this.refills,
     status: status ?? this.status,
+    notes: notes ?? this.notes,
   );
 }
 
