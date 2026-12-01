@@ -115,7 +115,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
       const SizedBox(height:AppSpacing.md),
       if(pets.isEmpty)const _InfoCard('Add a pet first','Training progress is linked to a pet profile.'),
       ...guides.map((g){
-        final applicable=pets.where((p)=>g.$4=='All pets'||p.species.label==g.$4).toList();
+        final applicable=pets.where((p)=>g.$4=='All pets'||p.speciesLabel==g.$4).toList();
         final guidePet=applicable.isEmpty?null:applicable.first;
         final progress=guidePet==null?null:s.training.where((x)=>x.petId==guidePet.id&&x.topic==g.$1).firstOrNull;
         final count=progress?.completedSteps??0;
