@@ -1,0 +1,169 @@
+import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/widgets/pawora_card.dart';
+import '../data/doctor_store.dart';
+import '../domain/doctor_models.dart';
+import '../domain/clinical_models.dart';
+import 'patient_detail_screen.dart';
+import 'patient_form_sheet.dart';
+import 'appointment_form_sheet.dart';
+import 'clinical_entry_form_sheet.dart';
+
+class DoctorAppointmentDetailScreen extends StatelessWidget {
+  const DoctorAppointmentDetailScreen({super.key, required this.appointmentId});
+  final String appointmentId;
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: DoctorStore.instance,
+    builder: (context, _) {
+      final store = DoctorStore.instance;
+      final appointment = store.appointments.where((a) => a.id == appointmentId).firstOrNull;
+      if (appointment == null) return const Scaffold(body: Center(child: Text('Appointment not found')));
+      final patient = store.patientById(appointment.patientId);
+      final treatments = store.clinicalEntries.where((e) => e.patientId == appointment.patientId && e.kind == ClinicalEntryKind.treatment).toList()
+        ..sort((a,b) => b.date.compareTo(a.date));
+      return Scaffold(
+        appBar: AppBar(title: const Text('Appointment details'), actions: [
+          IconButton(tooltip: 'Edit appointment', onPressed: patient == null ? null : () async {
+            final value = await AppointmentFormSheet.show(context, patients: store.patients, appointment: appointment);
+            if (value != null) store.updateAppointment(value);
+          }, icon: const Icon(LucideIcons.pencil, color: AppColors.primary)),
+        ]),
+        body: ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
+          _DetailCard(title: appointment.title, subtitle: _dateTime(context, appointment.dateTime), rows: [
+            _DetailRow('Status', appointment.statusName ?? appointment.status.label),
+            _DetailRow('Duration', '${appointment.durationMinutes} minutes'),
+            _DetailRow('Reason / concern', _value(appointment.reason)),
+            _DetailRow('Notes', _value(appointment.notes)),
+          ]),
+          const SizedBox(height: AppSpacing.lg),
+          _Section(title: 'Patient', count: patient == null ? 'Unavailable' : patient.name),
+          const SizedBox(height: AppSpacing.sm),
+          if (patient == null) const Text('This patient profile is no longer available.', style: TextStyle(color: AppColors.textMuted))
+          else _LinkedCard(title: patient.name, subtitle: '${patient.speciesLabel} • ${patient.ownerName}', onTap: () => _openPatient(context, patient.id)),
+          const SizedBox(height: AppSpacing.lg),
+          _Section(title: 'Patient treatment plans', count: '${treatments.length}'),
+          const SizedBox(height: AppSpacing.sm),
+          if (treatments.isEmpty) const Text('No treatment plans linked to this patient yet.', style: TextStyle(color: AppColors.textMuted))
+          else ...treatments.map((entry) => Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: _LinkedCard(title: entry.title, subtitle: '${entry.medicine} • ${entry.status}', onTap: () => _openTreatment(context, entry.id)),
+          )),
+        ]),
+      );
+    },
+  );
+}
+
+class DoctorTreatmentDetailScreen extends StatelessWidget {
+  const DoctorTreatmentDetailScreen({super.key, required this.entryId});
+  final String entryId;
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: DoctorStore.instance,
+    builder: (context, _) {
+      final store = DoctorStore.instance;
+      final entry = store.clinicalEntries.where((e) => e.id == entryId && e.kind == ClinicalEntryKind.treatment).firstOrNull;
+      if (entry == null) return const Scaffold(body: Center(child: Text('Treatment plan not found')));
+      final patient = store.patientById(entry.patientId);
+      final appointments = store.appointments.where((a) => a.patientId == entry.patientId).toList()
+        ..sort((a,b) => b.dateTime.compareTo(a.dateTime));
+      return Scaffold(
+        appBar: AppBar(title: const Text('Treatment plan details'), actions: [
+          IconButton(tooltip: 'Edit treatment plan', onPressed: () async {
+            final value = await ClinicalEntryFormSheet.show(context, kind: ClinicalEntryKind.treatment, patients: store.patients, entry: entry);
+            if (value != null) store.updateClinicalEntry(value);
+          }, icon: const Icon(LucideIcons.pencil, color: AppColors.primary)),
+        ]),
+        body: ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
+          _DetailCard(title: entry.title, subtitle: '${entry.date.day}/${entry.date.month}/${entry.date.year}', rows: [
+            _DetailRow('Status', entry.status),
+            _DetailRow('Diagnosis', _value(entry.diagnosis)),
+            _DetailRow('Medicine / treatment', _value(entry.medicine)),
+            _DetailRow('Dosage', _value(entry.dosage)),
+            _DetailRow('Frequency', _value(entry.frequency)),
+            _DetailRow('Duration', _value(entry.duration)),
+            _DetailRow('Instructions', _value(entry.instructions)),
+            _DetailRow('Side effects', _value(entry.sideEffects)),
+            _DetailRow('Milestones', _value(entry.milestones)),
+            _DetailRow('Follow-up', entry.followUpDate == null ? 'Not scheduled' : '${entry.followUpDate!.day}/${entry.followUpDate!.month}/${entry.followUpDate!.year}'),
+            _DetailRow('Notes', _value(entry.notes)),
+          ]),
+          const SizedBox(height: AppSpacing.lg),
+          _Section(title: 'Patient', count: patient == null ? 'Unavailable' : patient.name),
+          const SizedBox(height: AppSpacing.sm),
+          if (patient == null) const Text('This patient profile is no longer available.', style: TextStyle(color: AppColors.textMuted))
+          else _LinkedCard(title: patient.name, subtitle: '${patient.speciesLabel} • ${patient.ownerName}', onTap: () => _openPatient(context, patient.id)),
+          const SizedBox(height: AppSpacing.lg),
+          _Section(title: 'Related appointments', count: '${appointments.length}'),
+          const SizedBox(height: AppSpacing.sm),
+          if (appointments.isEmpty) const Text('No appointments linked to this patient yet.', style: TextStyle(color: AppColors.textMuted))
+          else ...appointments.map((a) => Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: _LinkedCard(title: a.title, subtitle: _dateTime(context, a.dateTime), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DoctorAppointmentDetailScreen(appointmentId: a.id)))),
+          )),
+        ]),
+      );
+    },
+  );
+}
+
+class _DetailCard extends StatelessWidget {
+  const _DetailCard({required this.title, required this.subtitle, required this.rows});
+  final String title, subtitle;
+  final List<_DetailRow> rows;
+  @override
+  Widget build(BuildContext context) => PaworaCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    Text(title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: AppColors.text)),
+    const SizedBox(height: 4),
+    Text(subtitle, style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
+    const Divider(height: AppSpacing.lg),
+    ...rows.map((row) => Padding(padding: const EdgeInsets.only(bottom: AppSpacing.sm), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(row.label, style: const TextStyle(fontSize: 11, color: AppColors.textMuted, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 3),
+      Text(row.value, style: const TextStyle(color: AppColors.text, height: 1.35)),
+    ]))),
+  ]));
+}
+
+class _DetailRow {
+  const _DetailRow(this.label, this.value);
+  final String label, value;
+}
+
+class _Section extends StatelessWidget {
+  const _Section({required this.title, required this.count});
+  final String title, count;
+  @override
+  Widget build(BuildContext context) => Row(children: [
+    Expanded(child: Text(title, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900))),
+    Text(count, style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
+  ]);
+}
+
+class _LinkedCard extends StatelessWidget {
+  const _LinkedCard({required this.title, required this.subtitle, required this.onTap});
+  final String title, subtitle;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => InkWell(onTap: onTap, borderRadius: BorderRadius.circular(16), child: PaworaCard(child: Row(children: [
+    const Icon(LucideIcons.link, color: AppColors.primary),
+    const SizedBox(width: AppSpacing.sm),
+    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(title, style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)),
+      Text(subtitle, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+    ])),
+    const Icon(LucideIcons.chevronRight, color: AppColors.textMuted),
+  ])));
+}
+
+String _value(String value) => value.trim().isEmpty ? 'Not added' : value;
+String _dateTime(BuildContext context, DateTime value) => '${value.day}/${value.month}/${value.year} • ${TimeOfDay.fromDateTime(value).format(context)}';
+
+void _openPatient(BuildContext context, String id) {
+  Navigator.of(context).push(MaterialPageRoute(builder: (_) => PatientDetailScreen(patientId: id)));
+}
