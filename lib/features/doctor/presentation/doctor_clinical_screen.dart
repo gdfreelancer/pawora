@@ -279,7 +279,7 @@ class _ClinicalEntryCard extends StatelessWidget {
             style: const TextStyle(color: AppColors.textMuted, fontSize: 11)),
         ])),
         if (entry.kind == ClinicalEntryKind.treatment)
-          _StatusLabel(entry.status),
+          _StatusLabel(StatusCatalogStore.instance.treatmentStatuses.contains(entry.status) ? entry.status : StatusCatalogStore.instance.treatmentStatuses.first),
       ]),
       const SizedBox(height: AppSpacing.sm),
       Text('Recorded ${entry.date.day}/${entry.date.month}/${entry.date.year}',
