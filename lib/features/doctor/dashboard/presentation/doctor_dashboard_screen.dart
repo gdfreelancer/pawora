@@ -98,11 +98,11 @@ class _OverviewTab extends StatelessWidget {
     final today = DateTime.now();
     final todayAppointments = store.appointments.where((a) =>
       a.dateTime.year == today.year && a.dateTime.month == today.month &&
-      a.dateTime.day == today.day && a.status == DoctorAppointmentStatus.scheduled).toList()
+      a.dateTime.day == today.day && const [DoctorAppointmentStatus.scheduled, DoctorAppointmentStatus.confirmed, DoctorAppointmentStatus.checkedIn, DoctorAppointmentStatus.inProgress].contains(a.status)).toList()
       ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
     final upcoming = store.appointments.where((a) =>
       a.dateTime.isAfter(today.subtract(const Duration(minutes: 1))) &&
-      a.status == DoctorAppointmentStatus.scheduled).toList()
+      const [DoctorAppointmentStatus.scheduled, DoctorAppointmentStatus.confirmed, DoctorAppointmentStatus.rescheduled].contains(a.status)).toList()
       ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
     return ListView(padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 100), children: [
       Text('Good day, Doctor!', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
@@ -213,7 +213,7 @@ class _ScheduleTab extends StatelessWidget {
       a.dateTime.year == date.year && a.dateTime.month == date.month && a.dateTime.day == date.day)
       .toList()..sort((a, b) => a.dateTime.compareTo(b.dateTime));
     final upcoming = store.appointments.where((a) => a.dateTime.isAfter(DateTime.now()) &&
-      a.status == DoctorAppointmentStatus.scheduled).toList()
+      const [DoctorAppointmentStatus.scheduled, DoctorAppointmentStatus.confirmed, DoctorAppointmentStatus.rescheduled].contains(a.status)).toList()
       ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
     return ListView(padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 100), children: [
       Text('Schedule', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
@@ -329,7 +329,8 @@ class _StatusPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = status == DoctorAppointmentStatus.completed ? AppColors.success :
-      status == DoctorAppointmentStatus.cancelled ? AppColors.error : AppColors.primary;
+      (status == DoctorAppointmentStatus.cancelled || status == DoctorAppointmentStatus.noShow) ? AppColors.error :
+      status == DoctorAppointmentStatus.scheduled ? AppColors.warning : AppColors.primary;
     return Container(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
       decoration: BoxDecoration(color: color.withValues(alpha: .13), borderRadius: BorderRadius.circular(20)),
       child: Text(status.label, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: color)));
