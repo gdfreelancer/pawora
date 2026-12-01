@@ -35,6 +35,7 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
   late final TextEditingController _microchip;
   late final TextEditingController _allergies;
   late final TextEditingController _notes;
+  late final TextEditingController _generalNotes;
   late final TextEditingController _emergencyName;
   late final TextEditingController _emergencyPhone;
   PatientSpecies _species = PatientSpecies.dog;
@@ -57,6 +58,7 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
     _microchip = TextEditingController(text: p?.microchip ?? '');
     _allergies = TextEditingController(text: p?.allergies ?? '');
     _notes = TextEditingController(text: p?.medicalNotes ?? '');
+    _generalNotes = TextEditingController(text: p?.notes ?? '');
     _emergencyName = TextEditingController(text: p?.emergencyContact ?? '');
     _emergencyPhone = TextEditingController(text: p?.emergencyPhone ?? '');
     _species = p?.species ?? PatientSpecies.dog;
@@ -71,7 +73,7 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
   void dispose() {
     PetAttributeCatalogStore.instance.removeListener(_refreshOptions);
     for (final c in [_name, _breed, _color, _owner, _phone, _email, _weight, _microchip,
-      _allergies, _notes, _emergencyName, _emergencyPhone]) {
+      _allergies, _notes, _generalNotes, _emergencyName, _emergencyPhone]) {
       c.dispose();
     }
     super.dispose();
@@ -117,7 +119,7 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
       name: _name.text.trim(), species: _species, speciesName: _speciesName, breed: _breed.text.trim(), color: _color.text.trim(),
       gender: _gender, dateOfBirth: _dob,
       weightKg: double.tryParse(_weight.text.trim()), microchip: _microchip.text.trim(),
-      allergies: _allergies.text.trim(), medicalNotes: _notes.text.trim(),
+      allergies: _allergies.text.trim(), medicalNotes: _notes.text.trim(), notes: _generalNotes.text.trim(),
       ownerName: _owner.text.trim(), ownerPhone: _phone.text.trim(),
       ownerEmail: _email.text.trim(), emergencyContact: _emergencyName.text.trim(),
       emergencyPhone: _emergencyPhone.text.trim(),
@@ -159,6 +161,7 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
         const SizedBox(height: AppSpacing.sm),
         _field(_allergies, 'Known allergies / sensitivities', lines: 2),
         _field(_notes, 'Medical notes', lines: 3),
+        _field(_generalNotes, 'Notes', lines: 3),
         PrimaryButton(label: widget.patient == null ? 'Save patient' : 'Save changes',
           leading: const Icon(LucideIcons.check, size: 18), onPressed: _save),
       ],
