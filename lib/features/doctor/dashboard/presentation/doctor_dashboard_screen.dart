@@ -306,15 +306,15 @@ class _AppointmentTile extends StatelessWidget {
               patients: store.patients, appointment: appointment);
             if (updated != null) store.updateAppointment(updated);
           }),
-          SizedBox(width: 170, child: AppSelectField<DoctorAppointmentStatus>(
+          SizedBox(width: 180, child: AppSelectField<String>(
             label: 'Update status',
-            value: appointment.status,
-            items: DoctorAppointmentStatus.values,
-            itemLabel: (status) => status.label,
+            value: StatusCatalogStore.instance.appointmentStatuses.contains(appointment.statusName ?? appointment.status.label) ? (appointment.statusName ?? appointment.status.label) : StatusCatalogStore.instance.appointmentStatuses.first,
+            items: StatusCatalogStore.instance.appointmentStatuses,
+            itemLabel: (status) => status,
             onChanged: (status) => store.updateAppointment(DoctorAppointment(
               id: appointment.id, patientId: appointment.patientId, title: appointment.title,
               dateTime: appointment.dateTime, durationMinutes: appointment.durationMinutes,
-              reason: appointment.reason, notes: appointment.notes, status: status,
+              reason: appointment.reason, notes: appointment.notes, status: appointment.status, statusName: status,
             )),
           )),
           AppRecordActions(onDelete: () => store.removeAppointment(appointment.id)),
