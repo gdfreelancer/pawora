@@ -44,11 +44,10 @@ class AppSelectField<T> extends StatelessWidget {
   }
 
   @override Widget build(BuildContext context) => Semantics(button: true, label: '$label: ${itemLabel(value)}', child: InkWell(
-    onTap: enabled ? () => _open(context) : null, borderRadius: BorderRadius.circular(AppRadius.lg),
-    child: AnimatedContainer(duration: const Duration(milliseconds: 180), curve: Curves.easeOut, padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-      decoration: BoxDecoration(color: enabled ? AppColors.surfaceSoft : AppColors.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: AppColors.border)),
+    onTap: enabled ? () => _open(context) : null, borderRadius: BorderRadius.circular(AppRadius.sm),
+    child: AnimatedContainer(duration: const Duration(milliseconds: 180), curve: Curves.easeOut, padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(color: enabled ? AppColors.surfaceSoft : AppColors.surface, borderRadius: BorderRadius.circular(AppRadius.sm), border: Border.all(color: AppColors.border)),
       child: Row(children: [if (leading != null) ...[leading!, const SizedBox(width: AppSpacing.sm)], Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(label, style: const TextStyle(color: AppColors.textMuted, fontSize: 11, fontWeight: FontWeight.w700)), const SizedBox(height: 3),
         Text(itemLabel(value), style: const TextStyle(color: AppColors.text, fontSize: 14, fontWeight: FontWeight.w700)),
       ])), const Icon(LucideIcons.chevronDown, color: AppColors.primary, size: 23)]),
     ),
