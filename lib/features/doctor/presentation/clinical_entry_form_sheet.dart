@@ -65,6 +65,7 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
   late final TextEditingController _attachment;
   late final TextEditingController _prescriber;
   late final TextEditingController _refills;
+  late final TextEditingController _notes;
 
   bool get _isTreatment => widget.kind == ClinicalEntryKind.treatment;
   bool get _isRecord => widget.kind == ClinicalEntryKind.medicalRecord;
@@ -94,13 +95,14 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
     _attachment = TextEditingController(text: e?.attachmentReference ?? '');
     _prescriber = TextEditingController(text: e?.prescriber ?? '');
     _refills = TextEditingController(text: e?.refills ?? '');
+    _notes = TextEditingController(text: e?.notes ?? '');
   }
 
   @override
   void dispose() {
     for (final c in [_title, _diagnosis, _symptoms, _medicine, _dosage, _frequency,
       _duration, _instructions, _sideEffects, _milestones, _findings, _plan,
-      _attachment, _prescriber, _refills]) {
+      _attachment, _prescriber, _refills, _notes]) {
       c.dispose();
     }
     super.dispose();
@@ -172,6 +174,7 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
       prescriber: _prescriber.text.trim(),
       refills: _refills.text.trim(),
       status: _status,
+      notes: _notes.text.trim(),
     ));
   }
 
@@ -230,6 +233,7 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
           if (_isTreatment) ...[
             _field(_sideEffects, 'Possible / observed side effects', lines: 2),
             _field(_milestones, 'Treatment milestones and progress', lines: 3),
+            _field(_notes, 'Notes', lines: 3),
             AppSelectField<String>(label: 'Treatment status', value: _status, items: const ['Active', 'On hold', 'Completed', 'Discontinued'], itemLabel: (v) => v, onChanged: (v) => setState(() => _status = v)),
             const SizedBox(height: AppSpacing.sm),
           ],
