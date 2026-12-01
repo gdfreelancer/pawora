@@ -1,17 +1,26 @@
-enum PetSpecies { dog, cat, horse }
+enum PetSpecies { dog, cat, horse, other }
 
 extension PetSpeciesLabel on PetSpecies {
   String get label => switch (this) {
     PetSpecies.dog => 'Dog',
     PetSpecies.cat => 'Cat',
     PetSpecies.horse => 'Horse',
+    PetSpecies.other => 'Other',
   };
   String get asset => switch (this) {
     PetSpecies.dog => 'assets/images/pets/dog.svg',
     PetSpecies.cat => 'assets/images/pets/cat.svg',
     PetSpecies.horse => 'assets/images/pets/horse.svg',
+    PetSpecies.other => 'assets/images/pets/dog.svg',
   };
 }
+
+PetSpecies petSpeciesFromLabel(String label) => switch (label.toLowerCase()) {
+  'dog' => PetSpecies.dog,
+  'cat' => PetSpecies.cat,
+  'horse' => PetSpecies.horse,
+  _ => PetSpecies.other,
+};
 
 class Pet {
   Pet({
@@ -26,11 +35,14 @@ class Pet {
     this.microchip = '',
     this.notes = '',
     this.imagePath,
+    this.speciesName,
   });
 
   final String id;
   String name;
   PetSpecies species;
+  String? speciesName;
+  String get speciesLabel => speciesName ?? species.label;
   String breed;
   String gender;
   DateTime? dateOfBirth;
