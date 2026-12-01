@@ -40,13 +40,17 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
     return Scaffold(appBar:AppBar(title:const Text('More care tools')),body:ListView(padding:const EdgeInsets.all(AppSpacing.lg),children:[
       const Text('Helpful tools for everyday life with your pet.',style:TextStyle(color:AppColors.textMuted)),
       const SizedBox(height:AppSpacing.md),
-      SegmentedButton<int>(segments:const[
-        ButtonSegment(value:0,label:Text('Reminders'),icon:Icon(LucideIcons.bell)),
-        ButtonSegment(value:1,label:Text('Training'),icon:Icon(LucideIcons.graduationCap)),
-        ButtonSegment(value:2,label:Text('Shop'),icon:Icon(LucideIcons.shoppingBag)),
-        ButtonSegment(value:3,label:Text('Emergency'),icon:Icon(LucideIcons.heartPulse)),
-        ButtonSegment(value:4,label:Text('Profile'),icon:Icon(LucideIcons.userRound)),
-      ],selected:{tab},showSelectedIcon:false,onSelectionChanged:(v)=>setState(()=>tab=v.first)),
+      AppTabSelector(
+         items: const [
+           AppTabItem(label: 'Reminders', icon: LucideIcons.bell),
+           AppTabItem(label: 'Training', icon: LucideIcons.graduationCap),
+           AppTabItem(label: 'Shop', icon: LucideIcons.shoppingBag),
+           AppTabItem(label: 'Emergency', icon: LucideIcons.heartPulse),
+           AppTabItem(label: 'Profile', icon: LucideIcons.userRound),
+         ],
+         selectedIndex: tab,
+         onChanged: (index) => setState(() => tab = index),
+       ),
       const SizedBox(height:AppSpacing.md),
       if(tab==0)_reminders(context,store) else if(tab==1)_training(context,store) else if(tab==2)_shop(context,store) else if(tab==3)_emergency(context,store) else _profile(),
     ]));
