@@ -9,6 +9,13 @@ extension PatientSpeciesLabel on PatientSpecies {
   };
 }
 
+PatientSpecies patientSpeciesFromLabel(String label) => switch (label.toLowerCase()) {
+  'dog' => PatientSpecies.dog,
+  'cat' => PatientSpecies.cat,
+  'horse' => PatientSpecies.horse,
+  _ => PatientSpecies.other,
+};
+
 enum DoctorAppointmentStatus { scheduled, confirmed, checkedIn, inProgress, completed, cancelled, noShow, rescheduled }
 
 extension DoctorAppointmentStatusLabel on DoctorAppointmentStatus {
