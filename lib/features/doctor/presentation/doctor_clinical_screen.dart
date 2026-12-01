@@ -10,7 +10,7 @@ import '../../../core/widgets/section_title.dart';
 import '../data/doctor_store.dart';
 import '../domain/clinical_models.dart';
 import '../domain/doctor_models.dart';
-import 'clinical_entry_form_sheet.dart';
+import 'clinical_entry_form_sheet.dart';\nimport '../../../core/data/status_catalog_store.dart';\nimport '../../../core/widgets/app_select_field.dart';
 
 class DoctorClinicalScreen extends StatefulWidget {
   const DoctorClinicalScreen({super.key, this.initialPatientId});
@@ -21,13 +21,13 @@ class DoctorClinicalScreen extends StatefulWidget {
 }
 
 class _DoctorClinicalScreenState extends State<DoctorClinicalScreen> {
-  ClinicalEntryKind _kind = ClinicalEntryKind.treatment;
+  late ClinicalEntryKind _kind;
   String? _patientId;
 
   @override
   void initState() {
     super.initState();
-    _patientId = widget.initialPatientId;
+    _patientId = widget.initialPatientId;\n    _kind = widget.initialKind;
   }
 
   Future<void> _addEntry() async {
@@ -299,7 +299,7 @@ class _ClinicalEntryCard extends StatelessWidget {
           TextButton.icon(onPressed: onDuplicate, icon: const Icon(LucideIcons.copy, size: 15), label: const Text('Duplicate')),
         if (onSaveTemplate != null)
           TextButton.icon(onPressed: onSaveTemplate, icon: const Icon(LucideIcons.bookmark, size: 15), label: const Text('Save template')),
-        AppRecordActions(onEdit: onEdit, onDelete: onDelete),
+        if (entry.kind == ClinicalEntryKind.treatment) SizedBox(width: 175, child: AppSelectField<String>(label: 'Update status', value: StatusCatalogStore.instance.treatmentStatuses.contains(entry.status) ? entry.status : StatusCatalogStore.instance.treatmentStatuses.first, items: StatusCatalogStore.instance.treatmentStatuses, itemLabel: (value) => value, onChanged: (value) => DoctorStore.instance.updateClinicalEntry(entry.copyWith(status: value)))),\n        AppRecordActions(onEdit: onEdit, onDelete: onDelete),
       ]),
     ]));
   }
