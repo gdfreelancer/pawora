@@ -183,7 +183,7 @@ class _SelectedPetCard extends StatelessWidget {
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(selected.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.text)),
             const SizedBox(height: 3),
-            Text('${selected.breed.isEmpty ? selected.species.label : selected.breed} • ${selected.ageLabel}',
+            Text('${selected.breed.isEmpty ? selected.speciesLabel : selected.breed} • ${selected.ageLabel}',
               style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
             const SizedBox(height: 8),
             const Text('View pet profile', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w800, fontSize: 12)),
