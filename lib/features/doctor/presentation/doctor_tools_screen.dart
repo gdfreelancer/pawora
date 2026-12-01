@@ -43,10 +43,14 @@ class _DoctorToolsScreenState extends State<DoctorToolsScreen> {
           style: TextStyle(color: AppColors.textMuted, fontSize: 13),
         ),
         const SizedBox(height: AppSpacing.md),
-        SegmentedButton<int>(segments: const [
-          ButtonSegment(value: 0, label: Text('Reminders'), icon: Icon(LucideIcons.bell)),
-          ButtonSegment(value: 1, label: Text('Reports'), icon: Icon(LucideIcons.chartNoAxesCombined)),
-        ], selected: {_tab}, onSelectionChanged: (v) => setState(() => _tab = v.first)),
+        AppTabSelector(
+          items: const [
+            AppTabItem(label: 'Reminders', icon: LucideIcons.bell),
+            AppTabItem(label: 'Reports', icon: LucideIcons.chartNoAxesCombined),
+          ],
+          selectedIndex: _tab,
+          onChanged: (index) => setState(() => _tab = index),
+        ),
         const SizedBox(height: AppSpacing.md),
         if (_tab == 0) ...[
           Row(children: [
