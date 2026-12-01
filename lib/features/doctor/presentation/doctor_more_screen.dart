@@ -4,7 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/pawora_card.dart';
 import 'doctor_practice_screen.dart';
-import 'doctor_tools_screen.dart';
+import 'doctor_tools_screen.dart';\nimport 'doctor_clinical_screen.dart';\nimport '../domain/clinical_models.dart';\nimport '../../../core/presentation/status_settings_screen.dart';
 
 class DoctorMoreScreen extends StatelessWidget {
   const DoctorMoreScreen({super.key});
