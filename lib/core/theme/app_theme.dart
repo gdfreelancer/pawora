@@ -95,12 +95,12 @@ abstract final class AppTheme {
         filled: true,
         fillColor: AppColors.surfaceSoft,
         floatingLabelBehavior: FloatingLabelBehavior.never,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         hintStyle: GoogleFonts.nunito(color: AppColors.textMuted, fontSize: 13),
         labelStyle: GoogleFonts.nunito(color: AppColors.textMuted, fontSize: 13),
         errorStyle: GoogleFonts.nunito(color: AppColors.error, fontSize: 11),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
           borderSide: const BorderSide(color: AppColors.border, width: 1),
         ),
         enabledBorder: OutlineInputBorder(
@@ -124,7 +124,7 @@ abstract final class AppTheme {
         backgroundColor: AppColors.surface,
         headerBackgroundColor: AppColors.primarySoft,
         headerForegroundColor: AppColors.text,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
         todayForegroundColor: const WidgetStatePropertyAll(AppColors.primary),
         todayBorder: const BorderSide(color: AppColors.primary),
         dayForegroundColor: const WidgetStatePropertyAll(AppColors.text),
@@ -136,7 +136,7 @@ abstract final class AppTheme {
           backgroundColor: WidgetStatePropertyAll(AppColors.surface),
           elevation: const WidgetStatePropertyAll(4),
           shape: WidgetStatePropertyAll(RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.lg),
+            borderRadius: BorderRadius.circular(AppRadius.md),
           )),
         ),
       ),
