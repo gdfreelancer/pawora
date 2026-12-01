@@ -10,7 +10,8 @@ import '../../health/presentation/health_ui.dart';
 import '../data/owner_additional_store.dart';
 import '../domain/owner_additional_models.dart';
 import '../../../../core/widgets/app_select_field.dart';
-import '../../../../core/widgets/app_tab_selector.dart';\nimport '../../../../core/presentation/status_settings_screen.dart';
+import '../../../../core/widgets/app_tab_selector.dart';
+import '../../../../core/presentation/status_settings_screen.dart';
 
 class OwnerAdditionalScreen extends StatefulWidget {
   const OwnerAdditionalScreen({super.key});
@@ -47,7 +48,8 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
            AppTabItem(label: 'Training', icon: LucideIcons.graduationCap),
            AppTabItem(label: 'Shop', icon: LucideIcons.shoppingBag),
            AppTabItem(label: 'Emergency', icon: LucideIcons.heartPulse),
-           AppTabItem(label: 'Profile', icon: LucideIcons.userRound),\n           AppTabItem(label: 'Settings', icon: LucideIcons.settings),
+           AppTabItem(label: 'Profile', icon: LucideIcons.userRound),
+           AppTabItem(label: 'Settings', icon: LucideIcons.settings),
          ],
          selectedIndex: tab,
          onChanged: (index) => setState(() => tab = index),
@@ -57,7 +59,13 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
     ]));
   });
 
-  Widget _settings(BuildContext context) => Column(crossAxisAlignment:CrossAxisAlignment.start,children:[\n    Text('Settings',style:Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight:FontWeight.w900)),\n    const SizedBox(height:AppSpacing.md),\n    PaworaCard(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(LucideIcons.listChecks,color:AppColors.primary),title:const Text('Appointment & treatment statuses',style:TextStyle(fontWeight:FontWeight.w800,color:AppColors.text)),subtitle:const Text('Add, edit or remove status options',style:TextStyle(color:AppColors.textMuted,fontSize:12)),trailing:const Icon(LucideIcons.chevronRight),onTap:()=>Navigator.of(context).push(MaterialPageRoute(builder:(_)=>const StatusSettingsScreen())))),\n  ]);\n\n  Widget _profile() => Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+  Widget _settings(BuildContext context) => Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+    Text('Settings',style:Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight:FontWeight.w900)),
+    const SizedBox(height:AppSpacing.md),
+    PaworaCard(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(LucideIcons.listChecks,color:AppColors.primary),title:const Text('Appointment & treatment statuses',style:TextStyle(fontWeight:FontWeight.w800,color:AppColors.text)),subtitle:const Text('Add, edit or remove status options',style:TextStyle(color:AppColors.textMuted,fontSize:12)),trailing:const Icon(LucideIcons.chevronRight),onTap:()=>Navigator.of(context).push(MaterialPageRoute(builder:(_)=>const StatusSettingsScreen())))),
+  ]);
+
+  Widget _profile() => Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Text('Your profile',style:Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight:FontWeight.w900)),
     const SizedBox(height:AppSpacing.md),
     const PaworaCard(child:Row(children:[
