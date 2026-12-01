@@ -34,6 +34,7 @@ class DoctorPatient {
     this.dateOfBirth,
     this.weightKg,
     this.color = '',
+    this.speciesName,
     this.microchip = '',
     this.allergies = '',
     this.medicalNotes = '',
@@ -47,6 +48,8 @@ class DoctorPatient {
   final String id;
   String name;
   PatientSpecies species;
+  String? speciesName;
+  String get speciesLabel => speciesName ?? species.label;
   String breed;
   String gender;
   DateTime? dateOfBirth;
