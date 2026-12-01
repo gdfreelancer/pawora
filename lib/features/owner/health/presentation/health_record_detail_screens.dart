@@ -1,0 +1,154 @@
+import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/pawora_card.dart';
+import '../../pets/data/pet_store.dart';
+import '../../pets/domain/pet.dart';
+import '../../pets/presentation/pet_detail_screen.dart';
+import '../data/health_store.dart';
+import '../domain/health_models.dart';
+
+class OwnerAppointmentDetailScreen extends StatelessWidget {
+  const OwnerAppointmentDetailScreen({super.key, required this.appointmentId});
+  final String appointmentId;
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: Listenable.merge([HealthStore.instance, PetStore.instance]),
+    builder: (context, _) {
+      final appointment = HealthStore.instance.appointments.where((a) => a.id == appointmentId).firstOrNull;
+      if (appointment == null) return const Scaffold(body: Center(child: Text('Appointment not found')));
+      final pet = PetStore.instance.pets.where((p) => p.id == appointment.petId).firstOrNull;
+      final treatments = HealthStore.instance.treatments.where((t) => t.petId == appointment.petId).toList()
+        ..sort((a,b) => b.startDate.compareTo(a.startDate));
+      return Scaffold(
+        appBar: AppBar(title: const Text('Appointment details')),
+        body: ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
+          _OwnerInfoCard(title: appointment.type, subtitle: _dateTime(context, appointment.dateTime), rows: [
+            _OwnerInfoRow('Status', appointment.statusName ?? appointment.status.name),
+            _OwnerInfoRow('Reason / symptoms', _value(appointment.reason)),
+            _OwnerInfoRow('Clinic', _value(appointment.clinic)),
+            _OwnerInfoRow('Veterinarian', _value(appointment.vetName)),
+            _OwnerInfoRow('Estimated fee', appointment.fee == null ? 'Not added' : appointment.fee!.toStringAsFixed(2)),
+            _OwnerInfoRow('Notes', _value(appointment.notes)),
+          ]),
+          const SizedBox(height: AppSpacing.lg),
+          _OwnerSection(title: 'Pet', count: pet?.name ?? 'Unavailable'),
+          const SizedBox(height: AppSpacing.sm),
+          if (pet == null) const Text('This pet profile is no longer available.', style: TextStyle(color: AppColors.textMuted))
+          else _OwnerLinkCard(title: pet.name, subtitle: '${pet.speciesLabel} • ${pet.breed}', onTap: () => _openPet(context, pet)),
+          const SizedBox(height: AppSpacing.lg),
+          _OwnerSection(title: 'Related treatment plans', count: '${treatments.length}'),
+          const SizedBox(height: AppSpacing.sm),
+          if (treatments.isEmpty) const Text('No treatment plans for this pet yet.', style: TextStyle(color: AppColors.textMuted))
+          else ...treatments.map((t) => Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: _OwnerLinkCard(title: t.name, subtitle: '${t.dosage} • ${t.frequency}', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => OwnerTreatmentDetailScreen(treatmentId: t.id)))),
+          )),
+        ]),
+      );
+    },
+  );
+}
+
+class OwnerTreatmentDetailScreen extends StatelessWidget {
+  const OwnerTreatmentDetailScreen({super.key, required this.treatmentId});
+  final String treatmentId;
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: Listenable.merge([HealthStore.instance, PetStore.instance]),
+    builder: (context, _) {
+      final treatment = HealthStore.instance.treatments.where((t) => t.id == treatmentId).firstOrNull;
+      if (treatment == null) return const Scaffold(body: Center(child: Text('Treatment plan not found')));
+      final pet = PetStore.instance.pets.where((p) => p.id == treatment.petId).firstOrNull;
+      final appointments = HealthStore.instance.appointments.where((a) => a.petId == treatment.petId).toList()
+        ..sort((a,b) => b.dateTime.compareTo(a.dateTime));
+      return Scaffold(
+        appBar: AppBar(title: const Text('Treatment plan details')),
+        body: ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
+          _OwnerInfoCard(title: treatment.name, subtitle: '${_date(treatment.startDate)} – ${_date(treatment.endDate)}', rows: [
+            _OwnerInfoRow('Status', treatment.statusName ?? treatment.status.name),
+            _OwnerInfoRow('Dosage', _value(treatment.dosage)),
+            _OwnerInfoRow('Frequency', _value(treatment.frequency)),
+            _OwnerInfoRow('Diagnosis / reason', _value(treatment.diagnosis)),
+            _OwnerInfoRow('Instructions', _value(treatment.instructions)),
+            _OwnerInfoRow('Notes / side effects', _value(treatment.notes)),
+            _OwnerInfoRow('Doses logged', '${treatment.takenDays.length}'),
+            _OwnerInfoRow('Missed doses', '${treatment.missedDays.length}'),
+          ]),
+          const SizedBox(height: AppSpacing.lg),
+          _OwnerSection(title: 'Pet', count: pet?.name ?? 'Unavailable'),
+          const SizedBox(height: AppSpacing.sm),
+          if (pet == null) const Text('This pet profile is no longer available.', style: TextStyle(color: AppColors.textMuted))
+          else _OwnerLinkCard(title: pet.name, subtitle: '${pet.speciesLabel} • ${pet.breed}', onTap: () => _openPet(context, pet)),
+          const SizedBox(height: AppSpacing.lg),
+          _OwnerSection(title: 'Related appointments', count: '${appointments.length}'),
+          const SizedBox(height: AppSpacing.sm),
+          if (appointments.isEmpty) const Text('No appointments for this pet yet.', style: TextStyle(color: AppColors.textMuted))
+          else ...appointments.map((a) => Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: _OwnerLinkCard(title: a.type, subtitle: _dateTime(context, a.dateTime), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => OwnerAppointmentDetailScreen(appointmentId: a.id)))),
+          )),
+        ]),
+      );
+    },
+  );
+}
+
+class _OwnerInfoCard extends StatelessWidget {
+  const _OwnerInfoCard({required this.title, required this.subtitle, required this.rows});
+  final String title, subtitle;
+  final List<_OwnerInfoRow> rows;
+  @override
+  Widget build(BuildContext context) => PaworaCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    Text(title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: AppColors.text)),
+    const SizedBox(height: 4),
+    Text(subtitle, style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
+    const Divider(height: AppSpacing.lg),
+    ...rows.map((row) => Padding(padding: const EdgeInsets.only(bottom: AppSpacing.sm), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(row.label, style: const TextStyle(fontSize: 11, color: AppColors.textMuted, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 3),
+      Text(row.value, style: const TextStyle(color: AppColors.text, height: 1.35)),
+    ]))),
+  ]));
+}
+class _OwnerInfoRow {
+  const _OwnerInfoRow(this.label, this.value);
+  final String label, value;
+}
+class _OwnerSection extends StatelessWidget {
+  const _OwnerSection({required this.title, required this.count});
+  final String title, count;
+  @override
+  Widget build(BuildContext context) => Row(children: [
+    Expanded(child: Text(title, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900))),
+    Text(count, style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
+  ]);
+}
+class _OwnerLinkCard extends StatelessWidget {
+  const _OwnerLinkCard({required this.title, required this.subtitle, required this.onTap});
+  final String title, subtitle;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => InkWell(onTap: onTap, borderRadius: BorderRadius.circular(16), child: PaworaCard(child: Row(children: [
+    const Icon(LucideIcons.link, color: AppColors.primary), const SizedBox(width: AppSpacing.sm),
+    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(title, style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)),
+      Text(subtitle, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+    ])),
+    const Icon(LucideIcons.chevronRight, color: AppColors.textMuted),
+  ])));
+}
+String _value(String value) => value.trim().isEmpty ? 'Not added' : value;
+String _date(DateTime d) => '${d.day}/${d.month}/${d.year}';
+String _dateTime(BuildContext context, DateTime value) => '${_date(value)} • ${TimeOfDay.fromDateTime(value).format(context)}';
+
+void _openPet(BuildContext context, Pet pet) {
+  Navigator.of(context).push(MaterialPageRoute(builder: (_) => PetDetailScreen(
+    pet: pet,
+    onUpdated: PetStore.instance.update,
+    onDeleted: () => PetStore.instance.remove(pet.id),
+  )));
+}
