@@ -9,6 +9,7 @@ import '../../../core/data/status_catalog_store.dart';
 import '../../../core/widgets/section_title.dart';
 import '../data/doctor_store.dart';
 import '../domain/doctor_models.dart';
+import '../domain/clinical_models.dart';
 import 'patient_form_sheet.dart';
 import 'appointment_form_sheet.dart';
 import 'doctor_clinical_screen.dart';
