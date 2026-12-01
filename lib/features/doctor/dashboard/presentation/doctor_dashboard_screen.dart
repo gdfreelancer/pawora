@@ -44,7 +44,7 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-    animation: DoctorStore.instance,
+    animation: Listenable.merge([DoctorStore.instance, StatusCatalogStore.instance]),
     builder: (context, _) => Scaffold(
       appBar: AppBar(
         title: Row(children: [
