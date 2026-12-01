@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pawora_card.dart';
+import '../../../core/widgets/app_record_actions.dart';
 import '../../../../core/widgets/section_title.dart';
 import '../../data/doctor_store.dart';
 import '../../domain/doctor_models.dart';
