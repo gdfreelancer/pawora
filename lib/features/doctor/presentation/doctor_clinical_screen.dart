@@ -5,6 +5,7 @@ import 'package:printing/printing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/pawora_card.dart';
+import '../../../core/widgets/app_record_actions.dart';
 import '../../../core/widgets/section_title.dart';
 import '../data/doctor_store.dart';
 import '../domain/clinical_models.dart';
@@ -215,8 +216,7 @@ class _DoctorClinicalScreenState extends State<DoctorClinicalScreen> {
                     Text(template.name, style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
                     Text('${template.medicine} • ${template.dosage}', style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
                   ])),
-                  IconButton(tooltip: 'Edit template', onPressed: () => _editTemplate(template), icon: const Icon(LucideIcons.pencil, color: AppColors.primary, size: 18)),
-                  IconButton(tooltip: 'Delete template', onPressed: () => store.removePrescriptionTemplate(template.id), icon: const Icon(LucideIcons.trash2, color: AppColors.error, size: 18)),
+                  AppRecordActions(onEdit: () => _editTemplate(template), onDelete: () => store.removePrescriptionTemplate(template.id)),
                 ])),
               )),
             ],
@@ -293,16 +293,13 @@ class _ClinicalEntryCard extends StatelessWidget {
       ],
       const Divider(height: AppSpacing.lg),
       Wrap(spacing: 2, children: [
-        TextButton.icon(onPressed: onEdit, icon: const Icon(LucideIcons.pencil, size: 15), label: const Text('Edit')),
         if (onPreview != null)
           TextButton.icon(onPressed: onPreview, icon: const Icon(LucideIcons.fileText, size: 15), label: const Text('Preview')),
         if (onDuplicate != null)
           TextButton.icon(onPressed: onDuplicate, icon: const Icon(LucideIcons.copy, size: 15), label: const Text('Duplicate')),
         if (onSaveTemplate != null)
           TextButton.icon(onPressed: onSaveTemplate, icon: const Icon(LucideIcons.bookmark, size: 15), label: const Text('Save template')),
-        TextButton.icon(onPressed: onDelete,
-          style: TextButton.styleFrom(foregroundColor: AppColors.error),
-          icon: const Icon(LucideIcons.trash2, size: 15), label: const Text('Delete')),
+        AppRecordActions(onEdit: onEdit, onDelete: onDelete),
       ]),
     ]));
   }
