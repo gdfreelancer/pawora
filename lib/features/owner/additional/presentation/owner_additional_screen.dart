@@ -9,6 +9,7 @@ import '../../health/presentation/health_ui.dart';
 import '../data/owner_additional_store.dart';
 import '../domain/owner_additional_models.dart';
 import '../../../../core/widgets/app_select_field.dart';
+import '../../../../core/widgets/app_tab_selector.dart';
 
 class OwnerAdditionalScreen extends StatefulWidget {
   const OwnerAdditionalScreen({super.key});
