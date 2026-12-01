@@ -373,7 +373,7 @@ class PrescriptionPreviewScreen extends StatelessWidget {
           pw.SizedBox(height: 8),
           pw.Divider(),
           _pdfLine('Patient', patient?.name ?? '—'),
-          _pdfLine('Species', patient?.species.label ?? '—'),
+          _pdfLine('Species', patient?.speciesLabel ?? '—'),
           _pdfLine('Guardian', patient?.ownerName ?? '—'),
           _pdfLine('Date', _date),
           _pdfLine('Diagnosis', entry.diagnosis.isEmpty ? '—' : entry.diagnosis),
