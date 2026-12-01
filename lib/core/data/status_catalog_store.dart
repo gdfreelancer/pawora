@@ -7,15 +7,17 @@ class StatusCatalogStore extends ChangeNotifier {
 
   final List<String> _appointment = ['Scheduled', 'Confirmed', 'Completed'];
   final List<String> _treatment = ['Active', 'In progress', 'Completed'];
+  int _mutationVersion = 0;
 
   Future<void> _load() async {
+    final versionAtStart = _mutationVersion;
     final preferences = await SharedPreferences.getInstance();
     final appointments = preferences.getStringList('pawora_appointment_statuses');
     final treatments = preferences.getStringList('pawora_treatment_statuses');
-    if (appointments != null && appointments.isNotEmpty) {
+    if (_mutationVersion == versionAtStart && appointments != null && appointments.isNotEmpty) {
       _appointment..clear()..addAll(appointments);
     }
-    if (treatments != null && treatments.isNotEmpty) {
+    if (_mutationVersion == versionAtStart && treatments != null && treatments.isNotEmpty) {
       _treatment..clear()..addAll(treatments);
     }
     notifyListeners();
@@ -47,6 +49,7 @@ class StatusCatalogStore extends ChangeNotifier {
       if (index < 0) return false;
       list[index] = name;
     }
+    _mutationVersion++;
     notifyListeners();
     _persist();
     return true;
@@ -56,6 +59,7 @@ class StatusCatalogStore extends ChangeNotifier {
     final list = treatment ? _treatment : _appointment;
     if (list.length <= 1) return;
     list.remove(value);
+    _mutationVersion++;
     notifyListeners();
     _persist();
   }
