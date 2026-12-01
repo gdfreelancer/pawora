@@ -8,6 +8,7 @@ import '../../pets/domain/pet.dart';
 import '../../pets/presentation/pet_detail_screen.dart';
 import '../data/health_store.dart';
 import '../domain/health_models.dart';
+import 'health_ui.dart';
 
 class OwnerAppointmentDetailScreen extends StatelessWidget {
   const OwnerAppointmentDetailScreen({super.key, required this.appointmentId});
@@ -26,7 +27,7 @@ class OwnerAppointmentDetailScreen extends StatelessWidget {
         appBar: AppBar(title: const Text('Appointment details')),
         body: ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
           _OwnerInfoCard(title: appointment.type, subtitle: _dateTime(context, appointment.dateTime), rows: [
-            _OwnerInfoRow('Status', appointment.statusName ?? appointment.status.name),
+            _OwnerInfoRow('Status', appointment.statusName ?? statusLabel(appointment.status)),
             _OwnerInfoRow('Reason / symptoms', _value(appointment.reason)),
             _OwnerInfoRow('Clinic', _value(appointment.clinic)),
             _OwnerInfoRow('Veterinarian', _value(appointment.vetName)),
@@ -69,7 +70,7 @@ class OwnerTreatmentDetailScreen extends StatelessWidget {
         appBar: AppBar(title: const Text('Treatment plan details')),
         body: ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
           _OwnerInfoCard(title: treatment.name, subtitle: '${_date(treatment.startDate)} – ${_date(treatment.endDate)}', rows: [
-            _OwnerInfoRow('Status', treatment.statusName ?? treatment.status.name),
+            _OwnerInfoRow('Status', treatment.statusName ?? (treatment.status == CareStatus.active ? 'Active' : statusLabel(treatment.status))),
             _OwnerInfoRow('Dosage', _value(treatment.dosage)),
             _OwnerInfoRow('Frequency', _value(treatment.frequency)),
             _OwnerInfoRow('Diagnosis / reason', _value(treatment.diagnosis)),
