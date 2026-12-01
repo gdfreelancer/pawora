@@ -167,3 +167,7 @@ String _dateTime(BuildContext context, DateTime value) => '${value.day}/${value.
 void _openPatient(BuildContext context, String id) {
   Navigator.of(context).push(MaterialPageRoute(builder: (_) => PatientDetailScreen(patientId: id)));
 }
+
+void _openTreatment(BuildContext context, String id) {
+  Navigator.of(context).push(MaterialPageRoute(builder: (_) => DoctorTreatmentDetailScreen(entryId: id)));
+}
