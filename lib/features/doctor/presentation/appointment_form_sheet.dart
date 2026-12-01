@@ -77,9 +77,6 @@ class _AppointmentFormSheetState extends State<AppointmentFormSheet> {
       MediaQuery.viewInsetsOf(context).bottom + AppSpacing.lg),
     child: Form(key: _formKey, child: SingleChildScrollView(child: Column(
       crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-        Center(child: Container(width: 38, height: 4, decoration: BoxDecoration(
-          color: AppColors.border, borderRadius: BorderRadius.circular(9)))),
-        const SizedBox(height: AppSpacing.md),
         Text(widget.appointment == null ? 'New appointment' : 'Edit appointment',
           style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
         const SizedBox(height: AppSpacing.md),
