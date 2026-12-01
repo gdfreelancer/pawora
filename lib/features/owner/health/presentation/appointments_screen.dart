@@ -10,7 +10,8 @@ import '../data/health_store.dart';
 import '../domain/health_models.dart';
 import 'health_ui.dart';
 import '../../../../core/widgets/app_select_field.dart';
-import '../../../../core/widgets/app_date_field.dart';\nimport '../../../../core/data/status_catalog_store.dart';
+import '../../../../core/widgets/app_date_field.dart';
+import '../../../../core/data/status_catalog_store.dart';
 
 class AppointmentsScreen extends StatefulWidget{const AppointmentsScreen({super.key});@override State<AppointmentsScreen> createState()=>_AppointmentsScreenState();}
 class _AppointmentsScreenState extends State<AppointmentsScreen>{
