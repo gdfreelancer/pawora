@@ -7,6 +7,7 @@ import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/app_select_field.dart';
 import '../../../core/widgets/app_date_field.dart';
 import '../domain/doctor_models.dart';
+import '../../../core/data/pet_attribute_catalog_store.dart';
 
 class PatientFormSheet extends StatefulWidget {
   const PatientFormSheet({super.key, this.patient});
@@ -26,6 +27,7 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _name;
   late final TextEditingController _breed;
+  late final TextEditingController _color;
   late final TextEditingController _owner;
   late final TextEditingController _phone;
   late final TextEditingController _email;
@@ -36,6 +38,7 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
   late final TextEditingController _emergencyName;
   late final TextEditingController _emergencyPhone;
   PatientSpecies _species = PatientSpecies.dog;
+  String _speciesName = 'Dog';
   String _gender = 'Not specified';
   DateTime? _dob;
 
@@ -45,6 +48,7 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
     final p = widget.patient;
     _name = TextEditingController(text: p?.name ?? '');
     _breed = TextEditingController(text: p?.breed ?? '');
+    _color = TextEditingController(text: p?.color ?? '');
     _owner = TextEditingController(text: p?.ownerName ?? '');
     _phone = TextEditingController(text: p?.ownerPhone ?? '');
     _email = TextEditingController(text: p?.ownerEmail ?? '');
@@ -55,17 +59,23 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
     _emergencyName = TextEditingController(text: p?.emergencyContact ?? '');
     _emergencyPhone = TextEditingController(text: p?.emergencyPhone ?? '');
     _species = p?.species ?? PatientSpecies.dog;
+    _speciesName = p?.speciesName ?? p?.species.label ?? 'Dog';
     _gender = p?.gender.isNotEmpty == true ? p!.gender : 'Not specified';
     _dob = p?.dateOfBirth;
   }
 
   @override
   void dispose() {
-    for (final c in [_name, _breed, _owner, _phone, _email, _weight, _microchip,
+    for (final c in [_name, _breed, _color, _owner, _phone, _email, _weight, _microchip,
       _allergies, _notes, _emergencyName, _emergencyPhone]) {
       c.dispose();
     }
     super.dispose();
+  }
+
+  List<String> _options(PetAttributeKind kind, String current) {
+    final values = PetAttributeCatalogStore.instance.options(kind);
+    return current.isNotEmpty && !values.contains(current) ? [...values, current] : values;
   }
 
   InputDecoration _decoration(String label, {String? hint}) => InputDecoration(
@@ -100,7 +110,7 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
     final old = widget.patient;
     final patient = DoctorPatient(
       id: old?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
-      name: _name.text.trim(), species: _species, breed: _breed.text.trim(),
+      name: _name.text.trim(), species: _species, speciesName: _speciesName, breed: _breed.text.trim(), color: _color.text.trim(),
       gender: _gender, dateOfBirth: _dob,
       weightKg: double.tryParse(_weight.text.trim()), microchip: _microchip.text.trim(),
       allergies: _allergies.text.trim(), medicalNotes: _notes.text.trim(),
@@ -121,12 +131,15 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
           style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
         const SizedBox(height: AppSpacing.md),
         _field(_name, 'Pet name', required: true),
-        AppSelectField<PatientSpecies>(label: 'Species', value: _species, items: PatientSpecies.values, itemLabel: (s) => s.label, onChanged: (v) => setState(() => _species = v)),
+        AppSelectField<String>(label: 'Species', value: _speciesName, items: _options(PetAttributeKind.species, _speciesName), itemLabel: (v) => v, onChanged: (v) => setState(() { _speciesName = v; _species = patientSpeciesFromLabel(v); })),
         const SizedBox(height: AppSpacing.sm),
-        _field(_breed, 'Breed'),
-        AppSelectField<String>(label: 'Gender', value: _gender, items: const ['Not specified', 'Male', 'Female'], itemLabel: (v) => v, onChanged: (v) => setState(() => _gender = v)),
+        AppSelectField<String>(label: 'Breed', value: _breed.text.isEmpty ? null : _breed.text, items: _options(PetAttributeKind.breed, _breed.text), itemLabel: (v) => v, onChanged: (v) => setState(() => _breed.text = v)),
+        const SizedBox(height: AppSpacing.sm),
+        AppSelectField<String>(label: 'Sex', value: _gender, items: _options(PetAttributeKind.sex, _gender), itemLabel: (v) => v, onChanged: (v) => setState(() => _gender = v)),
         const SizedBox(height: AppSpacing.sm),
         AppDateField(label: 'Date of birth', value: _dob, firstDate: DateTime(1980), lastDate: DateTime.now(), onChanged: (v) => setState(() => _dob = v)),
+        AppSelectField<String>(label: 'Color', value: _color.text.isEmpty ? null : _color.text, items: _options(PetAttributeKind.color, _color.text), itemLabel: (v) => v, onChanged: (v) => setState(() => _color.text = v)),
+        const SizedBox(height: AppSpacing.sm),
         _field(_weight, 'Weight (kg)', keyboard: const TextInputType.numberWithOptions(decimal: true)),
         _field(_microchip, 'Microchip / patient reference'),
         const Divider(height: AppSpacing.xl),
