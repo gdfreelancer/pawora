@@ -32,7 +32,6 @@ class _DoctorClinicalScreenState extends State<DoctorClinicalScreen> {
     super.initState();
     _patientId = widget.initialPatientId;
     _kind = widget.initialKind;
-    _kind = widget.initialKind;
   }
 
   Future<void> _addEntry() async {
