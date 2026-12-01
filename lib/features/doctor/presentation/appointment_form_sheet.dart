@@ -67,7 +67,7 @@ class _AppointmentFormSheetState extends State<AppointmentFormSheet> {
       id: old?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
       patientId: _patientId, title: _title.text.trim(), dateTime: _dateTime,
       durationMinutes: _duration, reason: _reason.text.trim(), notes: _notes.text.trim(),
-      status: old?.status ?? DoctorAppointmentStatus.scheduled,
+      status: old?.status ?? DoctorAppointmentStatus.scheduled,\n      statusName: old?.statusName,
     ));
   }
 
