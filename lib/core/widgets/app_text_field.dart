@@ -27,16 +27,16 @@ class AppTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: AppSpacing.md),
+    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(left: 2, bottom: AppSpacing.xs),
+          padding: const EdgeInsets.only(left: 2, bottom: 5),
           child: Text(label, style: const TextStyle(
             color: AppColors.text,
-            fontSize: 13,
-            fontWeight: FontWeight.w800,
+            fontSize: 12.5,
+            fontWeight: FontWeight.w700,
           )),
         ),
         TextFormField(
