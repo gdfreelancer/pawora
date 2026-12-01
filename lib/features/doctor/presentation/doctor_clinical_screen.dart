@@ -11,6 +11,7 @@ import '../data/doctor_store.dart';
 import '../domain/clinical_models.dart';
 import '../domain/doctor_models.dart';
 import 'clinical_entry_form_sheet.dart';
+import 'doctor_record_detail_screens.dart';
 import '../../../core/data/status_catalog_store.dart';
 import '../../../core/widgets/app_select_field.dart';
 
@@ -185,6 +186,7 @@ class _DoctorClinicalScreenState extends State<DoctorClinicalScreen> {
                 child: _ClinicalEntryCard(
                   entry: entry,
                   patient: store.patientById(entry.patientId),
+                  onOpen: entry.kind == ClinicalEntryKind.treatment ? () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DoctorTreatmentDetailScreen(entryId: entry.id))) : null,
                   onEdit: () => _editEntry(entry),
                   onDelete: () => store.removeClinicalEntry(entry.id),
                   onSaveTemplate: entry.kind == ClinicalEntryKind.prescription
@@ -249,6 +251,7 @@ class _ClinicalEntryCard extends StatelessWidget {
     required this.patient,
     required this.onEdit,
     required this.onDelete,
+    this.onOpen,
     this.onDuplicate,
     this.onPreview,
     this.onSaveTemplate,
@@ -257,6 +260,7 @@ class _ClinicalEntryCard extends StatelessWidget {
   final DoctorPatient? patient;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
+  final VoidCallback? onOpen;
   final VoidCallback? onDuplicate;
   final VoidCallback? onPreview;
   final VoidCallback? onSaveTemplate;
@@ -266,7 +270,7 @@ class _ClinicalEntryCard extends StatelessWidget {
     final subtitle = entry.kind == ClinicalEntryKind.prescription
       ? '${entry.medicine} • ${entry.dosage}'
       : entry.diagnosis.isNotEmpty ? entry.diagnosis : entry.kind.singular;
-    return PaworaCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return InkWell(onTap: onOpen, borderRadius: BorderRadius.circular(16), child: PaworaCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
         Container(width: 40, height: 40, decoration: const BoxDecoration(
           color: AppColors.primarySoft, shape: BoxShape.circle),
@@ -287,6 +291,8 @@ class _ClinicalEntryCard extends StatelessWidget {
       if (entry.followUpDate != null)
         Text('Follow-up: ${entry.followUpDate!.day}/${entry.followUpDate!.month}/${entry.followUpDate!.year}',
           style: const TextStyle(color: AppColors.primary, fontSize: 11, fontWeight: FontWeight.w700)),
+      if (entry.kind == ClinicalEntryKind.treatment && entry.notes.isNotEmpty)
+        Padding(padding: const EdgeInsets.only(top: AppSpacing.xs), child: Text('Notes: ${entry.notes}', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.textMuted, fontSize: 12))),
       if (entry.kind == ClinicalEntryKind.treatment && entry.milestones.isNotEmpty)
         Padding(padding: const EdgeInsets.only(top: AppSpacing.xs),
           child: Text('Milestones: ${entry.milestones}', maxLines: 2, overflow: TextOverflow.ellipsis,
@@ -306,7 +312,7 @@ class _ClinicalEntryCard extends StatelessWidget {
         if (entry.kind == ClinicalEntryKind.treatment) SizedBox(width: 175, child: AppSelectField<String>(label: 'Update status', value: StatusCatalogStore.instance.treatmentStatuses.contains(entry.status) ? entry.status : StatusCatalogStore.instance.treatmentStatuses.first, items: StatusCatalogStore.instance.treatmentStatuses, itemLabel: (value) => value, onChanged: (value) => DoctorStore.instance.updateClinicalEntry(entry.copyWith(status: value)))),
         AppRecordActions(onEdit: onEdit, onDelete: onDelete),
       ]),
-    ]));
+    ])));
   }
 
   IconData get _icon => switch (entry.kind) {
