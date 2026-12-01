@@ -96,7 +96,7 @@ class _PetTile extends StatelessWidget {
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(pet.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.text)),
         const SizedBox(height: 3),
-        Text('${pet.breed.isEmpty ? pet.species.label : pet.breed} • ${pet.gender}',
+        Text('${pet.breed.isEmpty ? pet.speciesLabel : pet.breed} • ${pet.gender}',
           style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
         const SizedBox(height: 7),
         Text(pet.ageLabel, style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.w800)),
