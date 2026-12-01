@@ -45,6 +45,7 @@ class DoctorPatient {
     this.microchip = '',
     this.allergies = '',
     this.medicalNotes = '',
+    this.notes = '',
     required this.ownerName,
     this.ownerPhone = '',
     this.ownerEmail = '',
@@ -65,6 +66,7 @@ class DoctorPatient {
   String microchip;
   String allergies;
   String medicalNotes;
+  String notes;
   String ownerName;
   String ownerPhone;
   String ownerEmail;
