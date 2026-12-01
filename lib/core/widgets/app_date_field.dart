@@ -12,14 +12,13 @@ class AppDateField extends StatelessWidget {
     final now = DateTime.now();
     final picked = await showDatePicker(context: context, initialDate: value ?? now, firstDate: firstDate ?? DateTime(1980), lastDate: lastDate ?? DateTime(now.year + 15),
       builder: (context, child) => Theme(data: Theme.of(context).copyWith(
-        datePickerTheme: DatePickerThemeData(backgroundColor: AppColors.surface, headerBackgroundColor: AppColors.primarySoft, headerForegroundColor: AppColors.text, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)), todayForegroundColor: const WidgetStatePropertyAll(AppColors.primary), todayBorder: const BorderSide(color: AppColors.primary), dayForegroundColor: const WidgetStatePropertyAll(AppColors.text), yearForegroundColor: const WidgetStatePropertyAll(AppColors.text)),
+        datePickerTheme: DatePickerThemeData(backgroundColor: AppColors.surface, headerBackgroundColor: AppColors.primarySoft, headerForegroundColor: AppColors.text, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)), todayForegroundColor: const WidgetStatePropertyAll(AppColors.primary), todayBorder: const BorderSide(color: AppColors.primary), dayForegroundColor: const WidgetStatePropertyAll(AppColors.text), yearForegroundColor: const WidgetStatePropertyAll(AppColors.text)),
         colorScheme: Theme.of(context).colorScheme.copyWith(primary: AppColors.primary, onPrimary: Colors.white)), child: child!));
     if (picked != null) onChanged(picked);
   }
-  @override Widget build(BuildContext context) => InkWell(onTap: () => _pick(context), borderRadius: BorderRadius.circular(AppRadius.lg), child: Container(
-    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13), decoration: BoxDecoration(color: AppColors.surfaceSoft, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: AppColors.border)),
+  @override Widget build(BuildContext context) => InkWell(onTap: () => _pick(context), borderRadius: BorderRadius.circular(AppRadius.sm), child: Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10), decoration: BoxDecoration(color: AppColors.surfaceSoft, borderRadius: BorderRadius.circular(AppRadius.sm), border: Border.all(color: AppColors.border)),
     child: Row(children: [const Icon(LucideIcons.calendarDays, color: AppColors.primary, size: 19), const SizedBox(width: AppSpacing.sm), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(label, style: const TextStyle(color: AppColors.textMuted, fontSize: 11, fontWeight: FontWeight.w700)), const SizedBox(height: 3),
       Text(value == null ? 'Choose date' : _format(value!), style: TextStyle(color: value == null ? AppColors.textMuted : AppColors.text, fontSize: 14, fontWeight: FontWeight.w700)),
     ])), const Icon(LucideIcons.chevronRight, color: AppColors.textMuted, size: 18)]),
   ));
