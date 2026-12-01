@@ -8,6 +8,9 @@ import '../../../../core/widgets/pawora_card.dart';
 import '../../../../core/widgets/app_record_actions.dart';
 import '../domain/pet.dart';
 import 'pet_form_screen.dart';
+import '../../health/data/health_store.dart';
+import '../../health/domain/health_models.dart';
+import '../../health/presentation/health_record_detail_screens.dart';
 
 class PetDetailScreen extends StatefulWidget {
   const PetDetailScreen({super.key, required this.pet, required this.onUpdated, required this.onDeleted});
@@ -69,10 +72,29 @@ class _PetDetailScreenState extends State<PetDetailScreen> {
         _InfoRow(label: 'Notes', value: pet.notes.isEmpty ? 'No notes yet' : pet.notes, last: true),
       ])),
       const SizedBox(height: AppSpacing.lg),
-      Text('Health and care', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
+      Text('Appointments', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
       const SizedBox(height: AppSpacing.sm),
-      const PaworaCard(child: Text('Health records, vaccinations, treatments and daily care tracking will be available in the upcoming owner phases.',
-        style: TextStyle(color: AppColors.textMuted, height: 1.5))),
+      ...HealthStore.instance.appointments.where((a) => a.petId == pet.id).map((a) => Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+        child: InkWell(onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => OwnerAppointmentDetailScreen(appointmentId: a.id))),
+          child: PaworaCard(child: Row(children: [const Icon(LucideIcons.calendarClock, color: AppColors.primary), const SizedBox(width: AppSpacing.sm),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(a.type, style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)), Text('${a.dateTime.day}/${a.dateTime.month}/${a.dateTime.year} • ${a.statusName ?? a.status.name}', style: const TextStyle(fontSize: 12, color: AppColors.textMuted))])),
+            const Icon(LucideIcons.chevronRight, color: AppColors.textMuted),
+          ]))),
+      )),
+      if (!HealthStore.instance.appointments.any((a) => a.petId == pet.id)) const Text('No appointments yet.', style: TextStyle(color: AppColors.textMuted)),
+      const SizedBox(height: AppSpacing.lg),
+      Text('Treatment plans', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
+      const SizedBox(height: AppSpacing.sm),
+      ...HealthStore.instance.treatments.where((t) => t.petId == pet.id).map((t) => Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+        child: InkWell(onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => OwnerTreatmentDetailScreen(treatmentId: t.id))),
+          child: PaworaCard(child: Row(children: [const Icon(LucideIcons.heartPulse, color: AppColors.primary), const SizedBox(width: AppSpacing.sm),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(t.name, style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)), Text('${t.dosage} • ${t.frequency} • ${t.statusName ?? t.status.name}', style: const TextStyle(fontSize: 12, color: AppColors.textMuted))])),
+            const Icon(LucideIcons.chevronRight, color: AppColors.textMuted),
+          ]))),
+      )),
+      if (!HealthStore.instance.treatments.any((t) => t.petId == pet.id)) const Text('No treatment plans yet.', style: TextStyle(color: AppColors.textMuted)),
     ]),
   );
 
