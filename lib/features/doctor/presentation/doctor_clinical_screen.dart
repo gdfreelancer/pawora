@@ -13,8 +13,9 @@ import '../domain/doctor_models.dart';
 import 'clinical_entry_form_sheet.dart';\nimport '../../../core/data/status_catalog_store.dart';\nimport '../../../core/widgets/app_select_field.dart';
 
 class DoctorClinicalScreen extends StatefulWidget {
-  const DoctorClinicalScreen({super.key, this.initialPatientId});
+  const DoctorClinicalScreen({super.key, this.initialPatientId, this.initialKind = ClinicalEntryKind.treatment});
   final String? initialPatientId;
+  final ClinicalEntryKind initialKind;
 
   @override
   State<DoctorClinicalScreen> createState() => _DoctorClinicalScreenState();
@@ -27,7 +28,8 @@ class _DoctorClinicalScreenState extends State<DoctorClinicalScreen> {
   @override
   void initState() {
     super.initState();
-    _patientId = widget.initialPatientId;\n    _kind = widget.initialKind;
+    _patientId = widget.initialPatientId;
+    _kind = widget.initialKind;\n    _kind = widget.initialKind;
   }
 
   Future<void> _addEntry() async {
