@@ -185,9 +185,6 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Center(child: Container(width: 38, height: 4, decoration: BoxDecoration(
-            color: AppColors.border, borderRadius: BorderRadius.circular(9)))),
-          const SizedBox(height: AppSpacing.md),
           Text(widget.entry == null ? 'Add ${widget.kind.singular}' : 'Edit ${widget.kind.singular}',
             style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
           const SizedBox(height: AppSpacing.md),
