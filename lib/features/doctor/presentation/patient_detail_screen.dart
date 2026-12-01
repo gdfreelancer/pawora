@@ -5,6 +5,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/pawora_card.dart';
 import '../../../core/widgets/app_record_actions.dart';
 import '../../../core/widgets/app_bottom_sheet.dart';
+import '../../../core/widgets/app_select_field.dart';
 import '../../../core/widgets/section_title.dart';
 import '../data/doctor_store.dart';
 import '../domain/doctor_models.dart';
@@ -78,7 +79,16 @@ class _PatientDetailScreenState extends State<PatientDetailScreen> {
               const SizedBox(height: 4),
               Text('${a.dateTime.day}/${a.dateTime.month}/${a.dateTime.year} • ${TimeOfDay.fromDateTime(a.dateTime).format(context)}',
                 style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
-              Text(a.status.label, style: const TextStyle(color: AppColors.primary, fontSize: 12, fontWeight: FontWeight.w700)),
+              SizedBox(width: 190, child: AppSelectField<DoctorAppointmentStatus>(
+                label: 'Update status',
+                value: a.status,
+                items: DoctorAppointmentStatus.values,
+                itemLabel: (status) => status.label,
+                onChanged: (status) => DoctorStore.instance.updateAppointment(DoctorAppointment(
+                  id: a.id, patientId: a.patientId, title: a.title, dateTime: a.dateTime,
+                  durationMinutes: a.durationMinutes, reason: a.reason, notes: a.notes, status: status,
+                )),
+              )),
             ])))),
           const SizedBox(height: AppSpacing.lg),
           SizedBox(width: double.infinity, child: ElevatedButton.icon(
