@@ -296,7 +296,7 @@ class _AppointmentTile extends StatelessWidget {
           Text('${appointment.dateTime.day}/${appointment.dateTime.month}/${appointment.dateTime.year} • ${TimeOfDay.fromDateTime(appointment.dateTime).format(context)}',
             style: const TextStyle(color: AppColors.textMuted, fontSize: 11)),
         ])),
-        _StatusPill(status: appointment.status, label: appointment.statusName),
+        _StatusPill(status: appointment.status, label: StatusCatalogStore.instance.appointmentStatuses.contains(appointment.statusName) ? appointment.statusName : null),
       ]),
       if (showActions) ...[
         const Divider(height: AppSpacing.lg),
