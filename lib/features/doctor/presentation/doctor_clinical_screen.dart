@@ -113,7 +113,7 @@ class _DoctorClinicalScreenState extends State<DoctorClinicalScreen> {
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-    animation: DoctorStore.instance,
+    animation: Listenable.merge([DoctorStore.instance, StatusCatalogStore.instance]),
     builder: (context, _) {
       final store = DoctorStore.instance;
       final patients = store.patients;
