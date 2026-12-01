@@ -26,6 +26,20 @@ class DoctorMoreScreen extends StatelessWidget {
           style: TextStyle(color: AppColors.textMuted)),
         const SizedBox(height: AppSpacing.md),
         _MoreItem(
+          icon: LucideIcons.heartPulse,
+          title: 'Treatments',
+          description: 'Create, update and review patient treatment plans.',
+          onTap: () => _open(context, const DoctorClinicalScreen(initialKind: ClinicalEntryKind.treatment)),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        _MoreItem(
+          icon: LucideIcons.listChecks,
+          title: 'Settings',
+          description: 'Manage appointment and treatment status options.',
+          onTap: () => _open(context, const StatusSettingsScreen()),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        _MoreItem(
           icon: LucideIcons.activity,
           title: 'Healthcare & practice',
           description: 'Vitals, vaccines, laboratory, preventive care and billing.',
