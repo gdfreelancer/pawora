@@ -19,7 +19,7 @@ class AppSelectField<T> extends StatelessWidget {
     final selected = await showModalBottomSheet<T>(
       context: context, useSafeArea: true, isScrollControlled: true,
       backgroundColor: AppColors.surface, barrierColor: AppColors.text.withValues(alpha: .18),
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl))),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg))),
       builder: (sheetContext) => SafeArea(child: Padding(
         padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, AppSpacing.lg),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
