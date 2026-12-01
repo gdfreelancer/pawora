@@ -165,7 +165,7 @@ class _PatientsTab extends StatelessWidget {
     final patients = DoctorStore.instance.patients.where((p) {
       final q = query.toLowerCase();
       return p.name.toLowerCase().contains(q) || p.ownerName.toLowerCase().contains(q) ||
-        p.breed.toLowerCase().contains(q) || p.species.label.toLowerCase().contains(q);
+        p.breed.toLowerCase().contains(q) || p.speciesLabel.toLowerCase().contains(q);
     }).toList();
     return ListView(padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 100), children: [
       Text('Patients', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
@@ -383,7 +383,7 @@ class _PatientTile extends StatelessWidget {
       const SizedBox(width: AppSpacing.sm),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(patient.name, style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)),
-        Text('${patient.species.label} • ${patient.breed.isEmpty ? 'Breed not added' : patient.breed}',
+        Text('${patient.speciesLabel} • ${patient.breed.isEmpty ? 'Breed not added' : patient.breed}',
           style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
         Text('Guardian: ${patient.ownerName}', style: const TextStyle(color: AppColors.textMuted, fontSize: 11)),
       ])),
