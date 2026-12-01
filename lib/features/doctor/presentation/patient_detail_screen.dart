@@ -79,14 +79,14 @@ class _PatientDetailScreenState extends State<PatientDetailScreen> {
               const SizedBox(height: 4),
               Text('${a.dateTime.day}/${a.dateTime.month}/${a.dateTime.year} • ${TimeOfDay.fromDateTime(a.dateTime).format(context)}',
                 style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
-              SizedBox(width: 190, child: AppSelectField<DoctorAppointmentStatus>(
+              SizedBox(width: 190, child: AppSelectField<String>(
                 label: 'Update status',
-                value: a.status,
-                items: DoctorAppointmentStatus.values,
-                itemLabel: (status) => status.label,
+                value: StatusCatalogStore.instance.appointmentStatuses.contains(a.statusName ?? a.status.label) ? (a.statusName ?? a.status.label) : StatusCatalogStore.instance.appointmentStatuses.first,
+                items: StatusCatalogStore.instance.appointmentStatuses,
+                itemLabel: (status) => status,
                 onChanged: (status) => DoctorStore.instance.updateAppointment(DoctorAppointment(
                   id: a.id, patientId: a.patientId, title: a.title, dateTime: a.dateTime,
-                  durationMinutes: a.durationMinutes, reason: a.reason, notes: a.notes, status: status,
+                  durationMinutes: a.durationMinutes, reason: a.reason, notes: a.notes, status: a.status, statusName: status,
                 )),
               )),
             ])))),
