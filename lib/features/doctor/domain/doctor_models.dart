@@ -82,7 +82,7 @@ class DoctorAppointment {
     this.durationMinutes = 30,
     this.reason = '',
     this.notes = '',
-    this.status = DoctorAppointmentStatus.scheduled,
+    this.status = DoctorAppointmentStatus.scheduled,\n    this.statusName,
   });
 
   final String id;
@@ -92,5 +92,5 @@ class DoctorAppointment {
   int durationMinutes;
   String reason;
   String notes;
-  DoctorAppointmentStatus status;
+  DoctorAppointmentStatus status;\n  String? statusName;
 }
