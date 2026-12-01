@@ -13,11 +13,11 @@ class PaworaCard extends StatelessWidget {
     padding: padding,
     decoration: BoxDecoration(
       color: AppColors.surface,
-      borderRadius: BorderRadius.circular(AppRadius.lg),
+      borderRadius: BorderRadius.circular(AppRadius.md),
       border: Border.all(color: AppColors.border),
       boxShadow: [BoxShadow(
         color: const Color(0xFFE9CDBB).withValues(alpha: .12),
-        blurRadius: 18, offset: const Offset(0, 6),
+        blurRadius: 12, offset: const Offset(0, 3),
       )],
     ),
     child: child,
