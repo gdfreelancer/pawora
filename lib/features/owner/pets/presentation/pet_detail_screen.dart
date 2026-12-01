@@ -61,7 +61,7 @@ class _PetDetailScreenState extends State<PetDetailScreen> {
       Text('Pet information', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
       const SizedBox(height: AppSpacing.sm),
       PaworaCard(child: Column(children: [
-        _InfoRow(label: 'Species', value: pet.species.label),
+        _InfoRow(label: 'Species', value: pet.speciesLabel),
         _InfoRow(label: 'Breed', value: pet.breed.isEmpty ? 'Not added' : pet.breed),
         _InfoRow(label: 'Date of birth', value: pet.dateOfBirth == null ? 'Not added' : '${pet.dateOfBirth!.day}/${pet.dateOfBirth!.month}/${pet.dateOfBirth!.year}'),
         _InfoRow(label: 'Color', value: pet.color.isEmpty ? 'Not added' : pet.color),
