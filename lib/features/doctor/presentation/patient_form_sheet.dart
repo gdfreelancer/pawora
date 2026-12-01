@@ -45,6 +45,7 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
   @override
   void initState() {
     super.initState();
+    PetAttributeCatalogStore.instance.addListener(_refreshOptions);
     final p = widget.patient;
     _name = TextEditingController(text: p?.name ?? '');
     _breed = TextEditingController(text: p?.breed ?? '');
@@ -64,8 +65,11 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
     _dob = p?.dateOfBirth;
   }
 
+  void _refreshOptions() { if (mounted) setState(() {}); }
+
   @override
   void dispose() {
+    PetAttributeCatalogStore.instance.removeListener(_refreshOptions);
     for (final c in [_name, _breed, _color, _owner, _phone, _email, _weight, _microchip,
       _allergies, _notes, _emergencyName, _emergencyPhone]) {
       c.dispose();
