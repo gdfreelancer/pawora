@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/pawora_card.dart';
+import '../../../core/widgets/app_record_actions.dart';
 import '../../../core/widgets/section_title.dart';
 import '../data/doctor_store.dart';
 import '../domain/doctor_models.dart';
@@ -146,8 +147,7 @@ class _DoctorPracticeScreenState extends State<DoctorPracticeScreen> {
           TextButton.icon(onPressed: () => store.updatePracticeRecord(record.copyWith(status: 'Paid')), icon: const Icon(LucideIcons.check, size: 15), label: const Text('Mark paid')),
         if (record.kind == PracticeRecordKind.invoice && record.status == 'Paid')
           TextButton.icon(onPressed: () => store.updatePracticeRecord(record.copyWith(status: 'Unpaid')), icon: const Icon(LucideIcons.undo2, size: 15), label: const Text('Mark unpaid')),
-        TextButton.icon(onPressed: () => _editRecord(record), icon: const Icon(LucideIcons.pencil, size: 15), label: const Text('Edit')),
-        TextButton.icon(onPressed: () => store.removePracticeRecord(record.id), style: TextButton.styleFrom(foregroundColor: AppColors.error), icon: const Icon(LucideIcons.trash2, size: 15), label: const Text('Delete')),
+        AppRecordActions(onEdit: () => _editRecord(record), onDelete: () => store.removePracticeRecord(record.id)),
       ]),
     ]));
   }
