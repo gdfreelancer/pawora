@@ -5,7 +5,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pawora_card.dart';
 import '../../../../core/widgets/app_record_actions.dart';
 import '../../../../core/widgets/app_select_field.dart';
-import '../../../../core/widgets/section_title.dart';
+import '../../../../core/widgets/section_title.dart';\nimport '../../../../core/data/status_catalog_store.dart';
 import '../../data/doctor_store.dart';
 import '../../domain/doctor_models.dart';
 import '../../presentation/doctor_clinical_screen.dart';
@@ -295,7 +295,7 @@ class _AppointmentTile extends StatelessWidget {
           Text('${appointment.dateTime.day}/${appointment.dateTime.month}/${appointment.dateTime.year} • ${TimeOfDay.fromDateTime(appointment.dateTime).format(context)}',
             style: const TextStyle(color: AppColors.textMuted, fontSize: 11)),
         ])),
-        _StatusPill(status: appointment.status),
+        _StatusPill(status: appointment.status, label: appointment.statusName),
       ]),
       if (showActions) ...[
         const Divider(height: AppSpacing.lg),
@@ -333,7 +333,7 @@ class _StatusPill extends StatelessWidget {
       status == DoctorAppointmentStatus.scheduled ? AppColors.warning : AppColors.primary;
     return Container(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
       decoration: BoxDecoration(color: color.withValues(alpha: .13), borderRadius: BorderRadius.circular(20)),
-      child: Text(status.label, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: color)));
+      child: Text(label ?? status.label, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: color)));
   }
 }
 
