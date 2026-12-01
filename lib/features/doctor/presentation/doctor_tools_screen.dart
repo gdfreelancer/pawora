@@ -10,6 +10,7 @@ import '../data/doctor_store.dart';
 import '../domain/doctor_models.dart';
 import '../domain/doctor_reminder.dart';
 import '../../../core/widgets/app_select_field.dart';
+import '../../../core/widgets/app_tab_selector.dart';
 
 class DoctorToolsScreen extends StatefulWidget {
   const DoctorToolsScreen({super.key});
