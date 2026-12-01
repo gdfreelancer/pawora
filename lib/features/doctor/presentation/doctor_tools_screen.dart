@@ -5,6 +5,7 @@ import 'package:printing/printing.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/pawora_card.dart';
+import '../../../core/widgets/app_record_actions.dart';
 import '../../../core/widgets/section_title.dart';
 import '../data/doctor_store.dart';
 import '../domain/doctor_models.dart';
@@ -111,8 +112,7 @@ class _DoctorToolsScreenState extends State<DoctorToolsScreen> {
         if (r.notes.isNotEmpty) Text(r.notes, style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
         Wrap(spacing: 2, children: [
           TextButton(onPressed: () => DoctorStore.instance.updateReminder(r.copyWith(isCompleted: !r.isCompleted)), child: Text(r.isCompleted ? 'Reopen' : 'Complete')),
-          TextButton(onPressed: () => _editReminder(r), child: const Text('Edit')),
-          TextButton(onPressed: () => DoctorStore.instance.removeReminder(r.id), style: TextButton.styleFrom(foregroundColor: AppColors.error), child: const Text('Delete')),
+          AppRecordActions(onEdit: () => _editReminder(r), onDelete: () => DoctorStore.instance.removeReminder(r.id)),
         ]),
       ])),
     ]));
