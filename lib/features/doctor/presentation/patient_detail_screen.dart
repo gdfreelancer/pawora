@@ -45,7 +45,7 @@ class _PatientDetailScreenState extends State<PatientDetailScreen> {
             const SizedBox(width: AppSpacing.md),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(patient.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: AppColors.text)),
-              Text('${patient.species.label} • ${patient.breed.isEmpty ? 'Breed not added' : patient.breed}',
+              Text('${patient.speciesLabel} • ${patient.breed.isEmpty ? 'Breed not added' : patient.breed}',
                 style: const TextStyle(color: AppColors.textMuted)),
               Text('${patient.gender} • ${patient.ageLabel}', style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
             ])),
@@ -64,6 +64,7 @@ class _PatientDetailScreenState extends State<PatientDetailScreen> {
           const SectionTitle(title: 'Patient details'),
           const SizedBox(height: AppSpacing.sm),
           PaworaCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            _InfoLine(icon: LucideIcons.palette, label: patient.color.isEmpty ? 'Color not added' : patient.color),
             _InfoLine(icon: LucideIcons.scale, label: patient.weightKg == null ? 'Weight not added' : '${patient.weightKg} kg'),
             _InfoLine(icon: LucideIcons.fingerprint, label: patient.microchip.isEmpty ? 'Microchip not added' : patient.microchip),
             _InfoLine(icon: LucideIcons.alertCircle, label: patient.allergies.isEmpty ? 'No allergies recorded' : patient.allergies),
