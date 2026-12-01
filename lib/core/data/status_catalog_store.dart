@@ -1,11 +1,31 @@
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class StatusCatalogStore extends ChangeNotifier {
-  StatusCatalogStore._();
+  StatusCatalogStore._() { _load(); }
   static final instance = StatusCatalogStore._();
 
   final List<String> _appointment = ['Scheduled', 'Confirmed', 'Completed'];
   final List<String> _treatment = ['Active', 'In progress', 'Completed'];
+
+  Future<void> _load() async {
+    final preferences = await SharedPreferences.getInstance();
+    final appointments = preferences.getStringList('pawora_appointment_statuses');
+    final treatments = preferences.getStringList('pawora_treatment_statuses');
+    if (appointments != null && appointments.isNotEmpty) {
+      _appointment..clear()..addAll(appointments);
+    }
+    if (treatments != null && treatments.isNotEmpty) {
+      _treatment..clear()..addAll(treatments);
+    }
+    notifyListeners();
+  }
+
+  Future<void> _persist() async {
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setStringList('pawora_appointment_statuses', _appointment);
+    await preferences.setStringList('pawora_treatment_statuses', _treatment);
+  }
 
   List<String> get appointmentStatuses => List.unmodifiable(_appointment);
   List<String> get treatmentStatuses => List.unmodifiable(_treatment);
@@ -28,6 +48,7 @@ class StatusCatalogStore extends ChangeNotifier {
       list[index] = name;
     }
     notifyListeners();
+    _persist();
     return true;
   }
 
@@ -36,5 +57,6 @@ class StatusCatalogStore extends ChangeNotifier {
     if (list.length <= 1) return;
     list.remove(value);
     notifyListeners();
+    _persist();
   }
 }
