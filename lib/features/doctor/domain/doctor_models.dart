@@ -9,13 +9,18 @@ extension PatientSpeciesLabel on PatientSpecies {
   };
 }
 
-enum DoctorAppointmentStatus { scheduled, completed, cancelled }
+enum DoctorAppointmentStatus { scheduled, confirmed, checkedIn, inProgress, completed, cancelled, noShow, rescheduled }
 
 extension DoctorAppointmentStatusLabel on DoctorAppointmentStatus {
   String get label => switch (this) {
     DoctorAppointmentStatus.scheduled => 'Scheduled',
+    DoctorAppointmentStatus.confirmed => 'Confirmed',
+    DoctorAppointmentStatus.checkedIn => 'Checked in',
+    DoctorAppointmentStatus.inProgress => 'In progress',
     DoctorAppointmentStatus.completed => 'Completed',
     DoctorAppointmentStatus.cancelled => 'Cancelled',
+    DoctorAppointmentStatus.noShow => 'No show',
+    DoctorAppointmentStatus.rescheduled => 'Rescheduled',
   };
 }
 
