@@ -4,7 +4,6 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/pawora_card.dart';
 import '../../../core/widgets/app_record_actions.dart';
-import '../../../core/widgets/app_bottom_sheet.dart';
 import '../../../core/widgets/app_select_field.dart';
 import '../../../core/widgets/section_title.dart';
 import '../data/doctor_store.dart';
@@ -101,27 +100,11 @@ class _PatientDetailScreenState extends State<PatientDetailScreen> {
           const SizedBox(height: AppSpacing.xl),
           OutlinedButton.icon(
             onPressed: () async {
-              final confirmed = await AppBottomSheet.show<bool>(
-                context: context,
-                isScrollControlled: false,
-                builder: (sheetContext) => Padding(
-                  padding: const EdgeInsets.all(AppSpacing.lg),
-                  child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('Remove patient?', style: Theme.of(sheetContext).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
-                    const SizedBox(height: AppSpacing.sm),
-                    const Text('This also removes this patient’s locally stored appointments.',
-                      style: TextStyle(color: AppColors.textMuted, height: 1.4)),
-                    const SizedBox(height: AppSpacing.lg),
-                    Row(children: [
-                      Expanded(child: OutlinedButton(onPressed: () => Navigator.pop(sheetContext, false),
-                        child: const Text('Keep patient'))),
-                      const SizedBox(width: AppSpacing.sm),
-                      Expanded(child: ElevatedButton(onPressed: () => Navigator.pop(sheetContext, true),
-                        style: ElevatedButton.styleFrom(backgroundColor: AppColors.error, foregroundColor: Colors.white),
-                        child: const Text('Remove'))),
-                    ]),
-                  ]),
-                ),
+              final confirmed = await AppDeleteConfirmation.show(
+                context,
+                title: 'Remove patient?',
+                message: 'This also removes this patient’s locally stored appointments and clinical records.',
+                confirmLabel: 'Remove',
               );
               if (confirmed == true && mounted) {
                 DoctorStore.instance.removePatient(patient.id);
