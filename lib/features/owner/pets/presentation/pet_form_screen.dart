@@ -31,6 +31,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
   @override
   void initState() {
     super.initState();
+    PetAttributeCatalogStore.instance.addListener(_refreshOptions);
     final pet = widget.pet;
     _name = TextEditingController(text: pet?.name ?? '');
     _breed = TextEditingController(text: pet?.breed ?? '');
@@ -45,8 +46,11 @@ class _PetFormScreenState extends State<PetFormScreen> {
     _imagePath = pet?.imagePath;
   }
 
+  void _refreshOptions() { if (mounted) setState(() {}); }
+
   @override
   void dispose() {
+    PetAttributeCatalogStore.instance.removeListener(_refreshOptions);
     _name.dispose(); _breed.dispose(); _weight.dispose();
     _color.dispose(); _microchip.dispose(); _notes.dispose();
     super.dispose();
