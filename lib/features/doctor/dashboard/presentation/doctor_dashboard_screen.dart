@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pawora_card.dart';
 import '../../../../core/widgets/app_record_actions.dart';
+import '../../../../core/widgets/app_select_field.dart';
 import '../../../../core/widgets/section_title.dart';
 import '../../data/doctor_store.dart';
 import '../../domain/doctor_models.dart';
@@ -298,24 +299,23 @@ class _AppointmentTile extends StatelessWidget {
       ]),
       if (showActions) ...[
         const Divider(height: AppSpacing.lg),
-        Wrap(spacing: 4, children: [
+        Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
           AppRecordActions(onEdit: () async {
             final updated = await AppointmentFormSheet.show(context,
               patients: store.patients, appointment: appointment);
             if (updated != null) store.updateAppointment(updated);
           }),
-          if (appointment.status == DoctorAppointmentStatus.scheduled)
-            TextButton(onPressed: () => store.updateAppointment(DoctorAppointment(
+          SizedBox(width: 170, child: AppSelectField<DoctorAppointmentStatus>(
+            label: 'Update status',
+            value: appointment.status,
+            items: DoctorAppointmentStatus.values,
+            itemLabel: (status) => status.label,
+            onChanged: (status) => store.updateAppointment(DoctorAppointment(
               id: appointment.id, patientId: appointment.patientId, title: appointment.title,
               dateTime: appointment.dateTime, durationMinutes: appointment.durationMinutes,
-              reason: appointment.reason, notes: appointment.notes,
-              status: DoctorAppointmentStatus.completed)), child: const Text('Complete')),
-          if (appointment.status == DoctorAppointmentStatus.scheduled)
-            TextButton(onPressed: () => store.updateAppointment(DoctorAppointment(
-              id: appointment.id, patientId: appointment.patientId, title: appointment.title,
-              dateTime: appointment.dateTime, durationMinutes: appointment.durationMinutes,
-              reason: appointment.reason, notes: appointment.notes,
-              status: DoctorAppointmentStatus.cancelled)), child: const Text('Cancel')),
+              reason: appointment.reason, notes: appointment.notes, status: status,
+            )),
+          )),
           AppRecordActions(onDelete: () => store.removeAppointment(appointment.id)),
         ]),
       ],
