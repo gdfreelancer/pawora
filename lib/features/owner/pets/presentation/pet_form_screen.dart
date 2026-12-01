@@ -9,6 +9,7 @@ import '../../../../core/widgets/primary_button.dart';
 import '../../../../core/widgets/app_select_field.dart';
 import '../../../../core/widgets/app_date_field.dart';
 import '../domain/pet.dart';
+import '../../../../core/data/pet_attribute_catalog_store.dart';
 
 class PetFormScreen extends StatefulWidget {
   const PetFormScreen({super.key, this.pet});
@@ -21,6 +22,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _name, _breed, _weight, _color, _microchip, _notes;
   late PetSpecies _species;
+  late String _speciesName;
   late String _gender;
   DateTime? _dob;
   String? _imagePath;
@@ -37,6 +39,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
     _microchip = TextEditingController(text: pet?.microchip ?? '');
     _notes = TextEditingController(text: pet?.notes ?? '');
     _species = pet?.species ?? PetSpecies.dog;
+    _speciesName = pet?.speciesName ?? pet?.species.label ?? 'Dog';
     _gender = pet?.gender ?? 'Not specified';
     _dob = pet?.dateOfBirth;
     _imagePath = pet?.imagePath;
@@ -47,6 +50,11 @@ class _PetFormScreenState extends State<PetFormScreen> {
     _name.dispose(); _breed.dispose(); _weight.dispose();
     _color.dispose(); _microchip.dispose(); _notes.dispose();
     super.dispose();
+  }
+
+  List<String> _options(PetAttributeKind kind, String current) {
+    final values = PetAttributeCatalogStore.instance.options(kind);
+    return values.contains(current) ? values : [...values, current];
   }
 
   Future<void> _pickPhoto() async {
@@ -66,7 +74,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
     setState(() => _saving = true);
     Navigator.of(context).pop(Pet(
       id: widget.pet?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
-      name: _name.text.trim(), species: _species, breed: _breed.text.trim(),
+      name: _name.text.trim(), species: _species, speciesName: _speciesName, breed: _breed.text.trim(),
       gender: _gender, dateOfBirth: _dob, weightKg: double.tryParse(_weight.text.trim()),
       color: _color.text.trim(), microchip: _microchip.text.trim(),
       notes: _notes.text.trim(), imagePath: _imagePath,
@@ -101,14 +109,13 @@ class _PetFormScreenState extends State<PetFormScreen> {
           decoration: const InputDecoration(hintText: 'e.g. Bella')),
         const SizedBox(height: AppSpacing.md),
         _label('Species'),
-        AppSelectField<PetSpecies>(label: 'Species', value: _species, items: PetSpecies.values, itemLabel: (v) => v.label, onChanged: (v) => setState(() => _species = v)),
+        AppSelectField<String>(label: 'Species', value: _speciesName, items: _options(PetAttributeKind.species, _speciesName), itemLabel: (v) => v, onChanged: (v) => setState(() { _speciesName = v; _species = petSpeciesFromLabel(v); })),
         const SizedBox(height: AppSpacing.md),
         _label('Breed'),
-        TextFormField(controller: _breed, textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(hintText: 'Enter breed')),
+        AppSelectField<String>(label: 'Breed', value: _breed.text.isEmpty ? _options(PetAttributeKind.breed, '').first : _breed.text, items: _options(PetAttributeKind.breed, _breed.text), itemLabel: (v) => v, onChanged: (v) => setState(() => _breed.text = v)),
         const SizedBox(height: AppSpacing.md),
         _label('Gender'),
-        AppSelectField<String>(label: 'Gender', value: _gender, items: const ['Not specified', 'Male', 'Female'], itemLabel: (v) => v, onChanged: (v) => setState(() => _gender = v)),
+        AppSelectField<String>(label: 'Sex', value: _gender, items: _options(PetAttributeKind.sex, _gender), itemLabel: (v) => v, onChanged: (v) => setState(() => _gender = v)),
         const SizedBox(height: AppSpacing.md),
         _label('Date of birth'),
         AppDateField(label: 'Date of birth', value: _dob, firstDate: DateTime(DateTime.now().year - 35), lastDate: DateTime.now(), onChanged: (v) => setState(() => _dob = v)),
@@ -119,7 +126,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
           decoration: const InputDecoration(hintText: 'e.g. 8.5')),
         const SizedBox(height: AppSpacing.md),
         _label('Color'),
-        TextFormField(controller: _color, decoration: const InputDecoration(hintText: 'e.g. Golden')),
+        AppSelectField<String>(label: 'Color', value: _color.text.isEmpty ? _options(PetAttributeKind.color, '').first : _color.text, items: _options(PetAttributeKind.color, _color.text), itemLabel: (v) => v, onChanged: (v) => setState(() => _color.text = v)),
         const SizedBox(height: AppSpacing.md),
         _label('Microchip number'),
         TextFormField(controller: _microchip, decoration: const InputDecoration(hintText: 'Optional')),
