@@ -14,6 +14,7 @@ import '../../presentation/doctor_more_screen.dart';
 import '../../presentation/appointment_form_sheet.dart';
 import '../../presentation/patient_detail_screen.dart';
 import '../../presentation/patient_form_sheet.dart';
+import '../../presentation/doctor_record_detail_screens.dart';
 
 class DoctorDashboardScreen extends StatefulWidget {
   const DoctorDashboardScreen({super.key});
