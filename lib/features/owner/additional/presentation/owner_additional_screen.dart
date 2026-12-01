@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pawora_card.dart';
+import '../../../../core/widgets/app_record_actions.dart';
 import '../../pets/data/pet_store.dart';
 import '../../pets/domain/pet.dart';
 import '../../health/presentation/health_ui.dart';
@@ -92,7 +93,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
           if(e.notes.isNotEmpty)Text(e.notes,style:const TextStyle(fontSize:12,color:AppColors.textMuted)),
           if(overdue)const Text('Overdue',style:TextStyle(color:AppColors.error,fontWeight:FontWeight.w800,fontSize:11)),
         ])),
-        Column(children:[IconButton(tooltip:'Edit reminder',onPressed:()=>_showForm(c,_ReminderForm(pets:pets,existing:e),existing:e),icon:const Icon(LucideIcons.pencil,size:18,color:AppColors.primary)),IconButton(tooltip:'Delete reminder',onPressed:()=>s.removeReminder(e.id),icon:const Icon(LucideIcons.trash2,size:18,color:AppColors.error))]),
+        AppRecordActions(onEdit:()=>_showForm(c,_ReminderForm(pets:pets,existing:e),existing:e),onDelete:()=>s.removeReminder(e.id)),
       ])));}),
       const SizedBox(height:8),const Text('These are in-app checklist reminders only. Scheduled notifications will require a later notification integration.',style:TextStyle(fontSize:12,color:AppColors.textMuted)),
     ]);
@@ -157,7 +158,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
       ...s.contacts.map((e)=>Padding(padding:const EdgeInsets.only(bottom:8),child:PaworaCard(child:Row(children:[
         const CircleAvatar(backgroundColor:AppColors.primarySoft,child:Icon(LucideIcons.phone,color:AppColors.primary)),
         const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(e.name,style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),Text(e.type+' • '+e.phone,style:const TextStyle(fontSize:12,color:AppColors.textMuted)),if(e.address.isNotEmpty)Text(e.address,style:const TextStyle(fontSize:12,color:AppColors.textMuted)),if(e.notes.isNotEmpty)Text(e.notes,style:const TextStyle(fontSize:12,color:AppColors.textMuted))])),
-        Column(children:[IconButton(tooltip:'Edit contact',onPressed:()=>_showForm(c,_ContactForm(existing:e),existing:e),icon:const Icon(LucideIcons.pencil,size:18,color:AppColors.primary)),IconButton(tooltip:'Delete contact',onPressed:()=>s.removeContact(e.id),icon:const Icon(LucideIcons.trash2,size:18,color:AppColors.error))]),
+        AppRecordActions(onEdit:()=>_showForm(c,_ContactForm(existing:e),existing:e),onDelete:()=>s.removeContact(e.id)),
       ])))),
       const SizedBox(height:AppSpacing.md),const Text('First-aid quick guidance',style:TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),
       const SizedBox(height:8),
