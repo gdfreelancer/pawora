@@ -12,6 +12,7 @@ import '../domain/doctor_models.dart';
 import 'patient_form_sheet.dart';
 import 'appointment_form_sheet.dart';
 import 'doctor_clinical_screen.dart';
+import 'doctor_record_detail_screens.dart';
 
 class PatientDetailScreen extends StatefulWidget {
   const PatientDetailScreen({super.key, required this.patientId});
@@ -69,13 +70,14 @@ class _PatientDetailScreenState extends State<PatientDetailScreen> {
             _InfoLine(icon: LucideIcons.fingerprint, label: patient.microchip.isEmpty ? 'Microchip not added' : patient.microchip),
             _InfoLine(icon: LucideIcons.alertCircle, label: patient.allergies.isEmpty ? 'No allergies recorded' : patient.allergies),
             _InfoLine(icon: LucideIcons.notebookText, label: patient.medicalNotes.isEmpty ? 'No clinical notes' : patient.medicalNotes),
+            _InfoLine(icon: LucideIcons.stickyNote, label: patient.notes.isEmpty ? 'No additional notes' : patient.notes),
           ])),
           const SizedBox(height: AppSpacing.lg),
           SectionTitle(title: 'Appointment history', actionLabel: '${appointments.length}'),
           const SizedBox(height: AppSpacing.sm),
           if (appointments.isEmpty) const Text('No appointments recorded yet.', style: TextStyle(color: AppColors.textMuted))
           else ...appointments.map((a) => Padding(padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: PaworaCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child: InkWell(onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DoctorAppointmentDetailScreen(appointmentId: a.id))), child: PaworaCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children:[Expanded(child:Text(a.title,style:const TextStyle(fontWeight:FontWeight.w800,color:AppColors.text))),AppRecordActions(onEdit:() async {final updated=await AppointmentFormSheet.show(context,patients:DoctorStore.instance.patients,appointment:a);if(updated!=null)DoctorStore.instance.updateAppointment(updated);},onDelete:()=>DoctorStore.instance.removeAppointment(a.id))]),
               const SizedBox(height: 4),
               Text('${a.dateTime.day}/${a.dateTime.month}/${a.dateTime.year} • ${TimeOfDay.fromDateTime(a.dateTime).format(context)}',
@@ -90,7 +92,21 @@ class _PatientDetailScreenState extends State<PatientDetailScreen> {
                   durationMinutes: a.durationMinutes, reason: a.reason, notes: a.notes, status: a.status, statusName: status,
                 )),
               )),
-            ])))),
+            ]))))),
+          const SizedBox(height: AppSpacing.lg),
+          SectionTitle(title: 'Treatment plans', actionLabel: '${DoctorStore.instance.clinicalEntries.where((e) => e.patientId == patient.id && e.kind == ClinicalEntryKind.treatment).length}'),
+          const SizedBox(height: AppSpacing.sm),
+          ...DoctorStore.instance.clinicalEntries.where((e) => e.patientId == patient.id && e.kind == ClinicalEntryKind.treatment).map((entry) => Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: InkWell(onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DoctorTreatmentDetailScreen(entryId: entry.id))),
+              child: PaworaCard(child: Row(children: [
+                const Icon(LucideIcons.heartPulse, color: AppColors.primary), const SizedBox(width: AppSpacing.sm),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(entry.title, style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)),
+                  Text('${entry.medicine} • ${entry.status}', style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+                ])), const Icon(LucideIcons.chevronRight, color: AppColors.textMuted),
+              ]))),
+          )),
           const SizedBox(height: AppSpacing.lg),
           SizedBox(width: double.infinity, child: ElevatedButton.icon(
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(
