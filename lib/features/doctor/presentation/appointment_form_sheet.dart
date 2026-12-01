@@ -103,7 +103,7 @@ class _AppointmentFormSheetState extends State<AppointmentFormSheet> {
           onChanged: (v) => setState(() => _duration = v),
         ),
         const SizedBox(height: AppSpacing.sm),
-        TextFormField(controller: _notes, decoration: _dec('Internal notes'), maxLines: 2),
+        TextFormField(controller: _notes, decoration: _dec('Notes'), maxLines: 2),
         const SizedBox(height: AppSpacing.md),
         PrimaryButton(label: widget.appointment == null ? 'Create appointment' : 'Save changes',
           leading: const Icon(LucideIcons.check, size: 18), onPressed: _save),
