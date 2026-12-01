@@ -284,7 +284,7 @@ class _AppointmentTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = DoctorStore.instance;
-    return PaworaCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return InkWell(onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DoctorAppointmentDetailScreen(appointmentId: appointment.id))), borderRadius: BorderRadius.circular(16), child: PaworaCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
         Container(width: 42, height: 42, decoration: const BoxDecoration(
           color: AppColors.primarySoft, shape: BoxShape.circle),
@@ -320,7 +320,7 @@ class _AppointmentTile extends StatelessWidget {
           AppRecordActions(onDelete: () => store.removeAppointment(appointment.id)),
         ]),
       ],
-    ]));
+    ])));
   }
 }
 
