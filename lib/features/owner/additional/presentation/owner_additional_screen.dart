@@ -61,8 +61,6 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
         Text('Your owner profile settings will be available here.',style:TextStyle(color:AppColors.textMuted,fontSize:12)),
       ])),
     ])),
-    const SizedBox(height:AppSpacing.md),
-    const PaworaCard(child:Text('Your selected app role is fixed for this installation.',style:TextStyle(color:AppColors.textMuted))),
   ]);
 
   Widget _reminders(BuildContext c,OwnerAdditionalStore s){
