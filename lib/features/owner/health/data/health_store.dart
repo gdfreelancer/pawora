@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
+import '../../../../core/notifications/reminder_notification_service.dart';
 import '../domain/health_models.dart';
 
 class HealthStore extends ChangeNotifier {
@@ -19,20 +21,22 @@ class HealthStore extends ChangeNotifier {
   List<Vaccination> get vaccinations => List.unmodifiable(_vaccinations);
   List<MedicalRecord> get records => List.unmodifiable(_records);
 
-  void addAppointment(Appointment value) { _appointments.add(value); notifyListeners(); }
-  void removeAppointment(String id) { _appointments.removeWhere((item) => item.id == id); notifyListeners(); }
+  void addAppointment(Appointment value) { _appointments.add(value); _syncAppointmentReminder(value); notifyListeners(); }
+  void removeAppointment(String id) { _appointments.removeWhere((item) => item.id == id); unawaited(ReminderNotificationService.instance.cancel('owner-appointment-$id')); notifyListeners(); }
   void updateAppointment(Appointment value) {
     final index = _appointments.indexWhere((item) => item.id == value.id);
     if (index < 0) return;
     _appointments[index] = value;
+    _syncAppointmentReminder(value);
     notifyListeners();
   }
-  void addTreatment(Treatment value) { _treatments.add(value); notifyListeners(); }
-  void removeTreatment(String id) { _treatments.removeWhere((item) => item.id == id); notifyListeners(); }
+  void addTreatment(Treatment value) { _treatments.add(value); _syncTreatmentReminder(value); notifyListeners(); }
+  void removeTreatment(String id) { _treatments.removeWhere((item) => item.id == id); unawaited(ReminderNotificationService.instance.cancel('owner-treatment-$id')); notifyListeners(); }
   void updateTreatment(Treatment value) {
     final index = _treatments.indexWhere((item) => item.id == value.id);
     if (index < 0) return;
     _treatments[index] = value;
+    _syncTreatmentReminder(value);
     notifyListeners();
   }
   void addWeight(WeightEntry value) { _weights.add(value); notifyListeners(); }
@@ -48,10 +52,24 @@ class HealthStore extends ChangeNotifier {
   void updateRecord(MedicalRecord value) { final i = _records.indexWhere((item) => item.id == value.id); if (i < 0) return; _records[i] = value; notifyListeners(); }
   void removeRecord(String id) { _records.removeWhere((item) => item.id == id); notifyListeners(); }
 
+
+  void _syncAppointmentReminder(Appointment value) {
+    final scheduledAt = value.reminderCustomAt ?? value.dateTime.subtract(Duration(minutes: value.reminderLeadMinutes));
+    unawaited(ReminderNotificationService.instance.schedule(id: 'owner-appointment-${value.id}', title: 'Appointment reminder: ${value.type}', body: 'Your pet appointment is coming up.', scheduledAt: scheduledAt, enabled: value.reminderEnabled));
+  }
+
+  void _syncTreatmentReminder(Treatment value) {
+    final target = DateTime(value.startDate.year, value.startDate.month, value.startDate.day, 9);
+    final scheduledAt = value.reminderCustomAt ?? target.subtract(Duration(minutes: value.reminderLeadMinutes));
+    unawaited(ReminderNotificationService.instance.schedule(id: 'owner-treatment-${value.id}', title: 'Treatment plan reminder: ${value.name}', body: 'Your pet treatment plan is scheduled to start.', scheduledAt: scheduledAt, enabled: value.reminderEnabled));
+  }
+
   /// Removes every health record belonging to a deleted pet.
   void removePetRecords(String petId) {
     final before = _appointments.length + _treatments.length + _weights.length +
         _vitals.length + _vaccinations.length + _records.length;
+    for (final item in _appointments.where((item) => item.petId == petId)) { unawaited(ReminderNotificationService.instance.cancel('owner-appointment-${item.id}')); }
+    for (final item in _treatments.where((item) => item.petId == petId)) { unawaited(ReminderNotificationService.instance.cancel('owner-treatment-${item.id}')); }
     _appointments.removeWhere((item) => item.petId == petId);
     _treatments.removeWhere((item) => item.petId == petId);
     _weights.removeWhere((item) => item.petId == petId);
