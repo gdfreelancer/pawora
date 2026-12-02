@@ -106,6 +106,7 @@ class DoctorAppointment {
   String title;
   DateTime dateTime;
   int durationMinutes;
+  DateTime get endDateTime => dateTime.add(Duration(minutes: durationMinutes));
   String reason;
   String notes;
   DoctorAppointmentStatus status;
