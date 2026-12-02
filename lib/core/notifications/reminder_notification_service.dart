@@ -41,7 +41,7 @@ class ReminderNotificationService {
     required bool enabled,
   }) async {
     await initialize();
-    final notificationId = id.hashCode & 0x7fffffff;
+    final notificationId = _notificationId(id);
     await _plugin.cancel(notificationId);
     if (!enabled || !scheduledAt.isAfter(DateTime.now())) return;
     if (!await _requestPermission()) return;
@@ -67,8 +67,16 @@ class ReminderNotificationService {
     );
   }
 
+  int _notificationId(String value) {
+    var hash = 0x811c9dc5;
+    for (final unit in value.codeUnits) {
+      hash = ((hash ^ unit) * 0x01000193) & 0x7fffffff;
+    }
+    return hash;
+  }
+
   Future<void> cancel(String id) async {
     await initialize();
-    await _plugin.cancel(id.hashCode & 0x7fffffff);
+    await _plugin.cancel(_notificationId(id));
   }
 }
