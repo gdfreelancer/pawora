@@ -83,7 +83,9 @@ class OwnerTreatmentDetailScreen extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(title: const Text('Treatment plan details')),
         body: ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
-          _OwnerInfoCard(title: treatment.name, subtitle: '${_date(treatment.startDate)} – ${_date(treatment.endDate)}', rows: [
+          _OwnerInfoCard(title: treatment.name, subtitle: '${_dateTime(context, treatment.startDate)} – ${_dateTime(context, treatment.endDate)}', rows: [
+            _OwnerInfoRow('Start', _dateTime(context, treatment.startDate)),
+            _OwnerInfoRow('End', _dateTime(context, treatment.endDate)),
             _OwnerInfoRow('Status', treatment.statusName ?? (treatment.status == CareStatus.active ? 'Active' : statusLabel(treatment.status))),
             _OwnerInfoRow('Dosage', _value(treatment.dosage)),
             _OwnerInfoRow('Frequency', _value(treatment.frequency)),
