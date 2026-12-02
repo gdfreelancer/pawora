@@ -129,7 +129,7 @@ class _OwnerHomeTab extends StatelessWidget {
           const SizedBox(width: AppSpacing.md),
           const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('More care tools', style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
-            SizedBox(height: 3), Text('Reminders, training guides, pet shop and emergency support.', style: TextStyle(color: AppColors.textMuted, height: 1.4)),
+            SizedBox(height: 3), Text('Reminders, training guides, expense tracking and emergency support.', style: TextStyle(color: AppColors.textMuted, height: 1.4)),
           ])),
           const Icon(LucideIcons.chevronRight, color: AppColors.textMuted),
         ]))),
