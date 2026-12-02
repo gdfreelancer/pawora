@@ -19,18 +19,36 @@ enum _CalendarEventType { appointment, treatment, followUp }
 class _CalendarEvent {
   const _CalendarEvent({
     required this.id,
-    required this.date,
+    required this.start,
+    required this.end,
     required this.title,
     required this.subtitle,
     required this.type,
     required this.onOpen,
   });
+
   final String id;
-  final DateTime date;
+  final DateTime start;
+  final DateTime end;
   final String title;
   final String subtitle;
   final _CalendarEventType type;
   final VoidCallback onOpen;
+
+  bool occursOn(DateTime date) {
+    final dayStart = DateTime(date.year, date.month, date.day);
+    final nextDay = dayStart.add(const Duration(days: 1));
+    return start.isBefore(nextDay) && end.isAfter(dayStart);
+  }
+
+  bool startsOn(DateTime date) =>
+      start.year == date.year && start.month == date.month && start.day == date.day;
+
+  bool endsOn(DateTime date) =>
+      end.year == date.year && end.month == date.month && end.day == date.day;
+
+  bool get spansMultipleDays =>
+      start.year != end.year || start.month != end.month || start.day != end.day;
 }
 
 class CalendarScreen extends StatefulWidget {
@@ -46,6 +64,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   _CalendarView _view = _CalendarView.month;
 
   DateTime _dateOnly(DateTime value) => DateTime(value.year, value.month, value.day);
+
   bool _sameDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
 
@@ -85,9 +104,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
         final patient = store.patientById(appointment.patientId);
         events.add(_CalendarEvent(
           id: appointment.id,
-          date: appointment.dateTime,
+          start: appointment.dateTime,
+          end: appointment.endDateTime,
           title: appointment.title,
-          subtitle: '${patient?.name ?? 'Patient'} • ${TimeOfDay.fromDateTime(appointment.dateTime).format(context)}–${TimeOfDay.fromDateTime(appointment.endDateTime).format(context)} • ${appointment.status.label}',
+          subtitle: '${patient?.name ?? 'Patient'} • ${appointment.status.label}',
           type: _CalendarEventType.appointment,
           onOpen: () => Navigator.of(context).push(MaterialPageRoute(
             builder: (_) => DoctorAppointmentDetailScreen(appointmentId: appointment.id))),
@@ -97,17 +117,20 @@ class _CalendarScreenState extends State<CalendarScreen> {
         final patient = store.patientById(entry.patientId);
         events.add(_CalendarEvent(
           id: entry.id,
-          date: entry.date,
+          start: entry.date,
+          end: entry.endDateTime,
           title: entry.title,
-          subtitle: '${patient?.name ?? 'Patient'} • ${TimeOfDay.fromDateTime(entry.date).format(context)}–${TimeOfDay.fromDateTime(entry.endDateTime).format(context)} • Treatment plan',
+          subtitle: '${patient?.name ?? 'Patient'} • Treatment plan',
           type: _CalendarEventType.treatment,
           onOpen: () => Navigator.of(context).push(MaterialPageRoute(
             builder: (_) => DoctorTreatmentDetailScreen(entryId: entry.id))),
         ));
         if (entry.followUpDate != null) {
+          final followUp = entry.followUpDate!;
           events.add(_CalendarEvent(
             id: '${entry.id}-follow-up',
-            date: entry.followUpDate!,
+            start: followUp,
+            end: followUp.add(const Duration(minutes: 1)),
             title: 'Follow-up: ${entry.title}',
             subtitle: '${patient?.name ?? 'Patient'} • Treatment follow-up',
             type: _CalendarEventType.followUp,
@@ -122,9 +145,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
         final pet = PetStore.instance.pets.where((p) => p.id == appointment.petId).firstOrNull;
         events.add(_CalendarEvent(
           id: appointment.id,
-          date: appointment.dateTime,
+          start: appointment.dateTime,
+          end: appointment.endDateTime,
           title: appointment.type,
-          subtitle: '${pet?.name ?? 'Pet'} • ${TimeOfDay.fromDateTime(appointment.dateTime).format(context)}–${TimeOfDay.fromDateTime(appointment.endDateTime).format(context)} • ${appointment.statusName ?? appointment.status.name}',
+          subtitle: '${pet?.name ?? 'Pet'} • ${appointment.statusName ?? appointment.status.name}',
           type: _CalendarEventType.appointment,
           onOpen: () => Navigator.of(context).push(MaterialPageRoute(
             builder: (_) => OwnerAppointmentDetailScreen(appointmentId: appointment.id))),
@@ -134,16 +158,17 @@ class _CalendarScreenState extends State<CalendarScreen> {
         final pet = PetStore.instance.pets.where((p) => p.id == treatment.petId).firstOrNull;
         events.add(_CalendarEvent(
           id: treatment.id,
-          date: treatment.startDate,
+          start: treatment.startDate,
+          end: treatment.endDate,
           title: treatment.name,
-          subtitle: '${pet?.name ?? 'Pet'} • ${TimeOfDay.fromDateTime(treatment.startDate).format(context)}–${TimeOfDay.fromDateTime(treatment.endDate).format(context)} • Treatment plan',
+          subtitle: '${pet?.name ?? 'Pet'} • Treatment plan',
           type: _CalendarEventType.treatment,
           onOpen: () => Navigator.of(context).push(MaterialPageRoute(
             builder: (_) => OwnerTreatmentDetailScreen(treatmentId: treatment.id))),
         ));
       }
     }
-    events.sort((a, b) => a.date.compareTo(b.date));
+    events.sort((a, b) => a.start.compareTo(b.start));
     return events;
   }
 
@@ -153,9 +178,25 @@ class _CalendarScreenState extends State<CalendarScreen> {
   ][month - 1];
 
   String _dateLabel(DateTime date) => '${_monthName(date.month)} ${date.day}, ${date.year}';
+
+  String _shortDate(DateTime date) => '${_weekday(date)}, ${date.day} ${_monthName(date.month)}';
+
   String _weekday(DateTime date) => const [
     'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun',
   ][date.weekday - 1];
+
+  String _timeLabel(BuildContext context, DateTime value) =>
+      TimeOfDay.fromDateTime(value).format(context);
+
+  String _eventTimeLabel(BuildContext context, _CalendarEvent event, DateTime day) {
+    if (!event.startsOn(day)) {
+      return event.endsOn(day) ? 'Continues • Ends ${_timeLabel(context, event.end)}' : 'Continues all day';
+    }
+    if (event.spansMultipleDays) {
+      return 'Starts ${_timeLabel(context, event.start)} • Continues';
+    }
+    return '${_timeLabel(context, event.start)} – ${_timeLabel(context, event.end)}';
+  }
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
@@ -164,16 +205,16 @@ class _CalendarScreenState extends State<CalendarScreen> {
     ]),
     builder: (context, _) {
       final events = _events(context);
-      final selectedEvents = events.where((e) => _sameDay(e.date, _selectedDate)).toList();
+      final selectedEvents = events.where((e) => e.occursOn(_selectedDate)).toList();
       final weekStart = _weekStart(_selectedDate);
-      final weekEnd = weekStart.add(const Duration(days: 7));
-      final weekEvents = events.where((e) =>
-        !_dateOnly(e.date).isBefore(weekStart) && _dateOnly(e.date).isBefore(weekEnd)).toList();
-      final visibleEvents = switch (_view) {
-        _CalendarView.day => selectedEvents,
-        _CalendarView.week => weekEvents,
-        _CalendarView.month => selectedEvents,
-      };
+      final weekDays = List.generate(7, (i) => weekStart.add(Duration(days: i)));
+      final weekEvents = events.where((e) => weekDays.any(e.occursOn)).toList();
+      final monthEvents = events.where((e) =>
+        e.start.year == _selectedDate.year && e.start.month == _selectedDate.month ||
+        e.end.year == _selectedDate.year && e.end.month == _selectedDate.month ||
+        e.start.isBefore(DateTime(_selectedDate.year, _selectedDate.month, 1)) &&
+          e.end.isAfter(DateTime(_selectedDate.year, _selectedDate.month, 1))).toList();
+
       return Scaffold(
         appBar: AppBar(
           title: const Text('Calendar'),
@@ -210,39 +251,45 @@ class _CalendarScreenState extends State<CalendarScreen> {
             const SizedBox(height: AppSpacing.md),
             _dateNavigation(),
             const SizedBox(height: AppSpacing.md),
-            if (_view == _CalendarView.month)
-              _monthGrid(events)
-            else if (_view == _CalendarView.week)
-              _weekStrip(events),
-            const SizedBox(height: AppSpacing.lg),
-            Row(children: [
-              Expanded(child: Text(
-                _view == _CalendarView.week
-                  ? '${_dateLabel(weekStart)} – ${_dateLabel(weekEnd.subtract(const Duration(days: 1)))}'
-                  : _dateLabel(_selectedDate),
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900))),
-              if (_view == _CalendarView.month)
-                Text('${selectedEvents.length} scheduled',
-                  style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
-            ]),
-            const SizedBox(height: AppSpacing.sm),
-            if (visibleEvents.isEmpty)
-              PaworaCard(child: Column(children: [
-                const Icon(LucideIcons.calendarDays, color: AppColors.primary, size: 28),
-                const SizedBox(height: AppSpacing.sm),
-                Text(_view == _CalendarView.week ? 'No items this week' : 'Nothing scheduled for this day',
-                  style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)),
-                const SizedBox(height: 3),
-                const Text('Appointments and treatment plans will appear here.',
-                  textAlign: TextAlign.center, style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
-              ]))
-            else
-              ...visibleEvents.map((event) => _eventTile(event)),
+            if (_view == _CalendarView.month) ...[
+              _monthGrid(monthEvents),
+              const SizedBox(height: AppSpacing.lg),
+              _sectionHeading(_dateLabel(_selectedDate), selectedEvents.length),
+              const SizedBox(height: AppSpacing.sm),
+              if (selectedEvents.isEmpty)
+                _emptyState('Nothing scheduled for this day')
+              else
+                ...selectedEvents.map((event) => _eventTile(event, _selectedDate)),
+            ] else if (_view == _CalendarView.day) ...[
+              _sectionHeading(_dateLabel(_selectedDate), selectedEvents.length),
+              const SizedBox(height: AppSpacing.sm),
+              _dayTimeline(selectedEvents, _selectedDate),
+            ] else ...[
+              _weekStrip(weekEvents),
+              const SizedBox(height: AppSpacing.md),
+              _sectionHeading(
+                '${_dateLabel(weekStart)} – ${_dateLabel(weekStart.add(const Duration(days: 6)))}',
+                weekEvents.length,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              ...weekDays.map((day) {
+                final dayEvents = weekEvents.where((event) => event.occursOn(day)).toList();
+                return _weekDayAgenda(day, dayEvents);
+              }),
+            ],
+            const SizedBox(height: AppSpacing.xl),
+            _legend(),
           ],
         ),
       );
     },
   );
+
+  Widget _sectionHeading(String label, int count) => Row(children: [
+    Expanded(child: Text(label,
+      style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900))),
+    Text('$count scheduled', style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
+  ]);
 
   Widget _viewSelector() => Row(children: [
     for (final item in _CalendarView.values)
@@ -259,12 +306,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
               borderRadius: BorderRadius.circular(13),
               border: Border.all(color: _view == item ? AppColors.primary : AppColors.border),
             ),
-            child: Text(
-              item.name[0].toUpperCase() + item.name.substring(1),
+            child: Text(item.name[0].toUpperCase() + item.name.substring(1),
               textAlign: TextAlign.center,
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13,
-                color: _view == item ? AppColors.primary : AppColors.textMuted),
-            ),
+                color: _view == item ? AppColors.primary : AppColors.textMuted)),
           ),
         ),
       )),
@@ -278,10 +323,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
     };
     return PaworaCard(padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 5),
       child: Row(children: [
-        IconButton(onPressed: () => _move(-1), icon: const Icon(LucideIcons.chevronLeft)),
+        IconButton(tooltip: 'Previous', onPressed: () => _move(-1), icon: const Icon(LucideIcons.chevronLeft)),
         Expanded(child: Text(label, textAlign: TextAlign.center,
           style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.text))),
-        IconButton(onPressed: () => _move(1), icon: const Icon(LucideIcons.chevronRight)),
+        IconButton(tooltip: 'Next', onPressed: () => _move(1), icon: const Icon(LucideIcons.chevronRight)),
       ]));
   }
 
@@ -306,16 +351,16 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }
 
   Widget _monthDayCell(int day, int totalDays, List<_CalendarEvent> events) {
-    if (day < 1 || day > totalDays) return const SizedBox(height: 43);
+    if (day < 1 || day > totalDays) return const SizedBox(height: 48);
     final date = DateTime(_selectedDate.year, _selectedDate.month, day);
-    final hasEvents = events.any((e) => _sameDay(e.date, date));
+    final dayEvents = events.where((event) => event.occursOn(date)).toList();
     final isSelected = _sameDay(date, _selectedDate);
     final isToday = _sameDay(date, DateTime.now());
     return InkWell(
       borderRadius: BorderRadius.circular(12),
       onTap: () => setState(() => _selectedDate = date),
       child: Container(
-        height: 43,
+        height: 48,
         margin: const EdgeInsets.all(1),
         decoration: BoxDecoration(
           color: isSelected ? AppColors.primary : isToday ? AppColors.primarySoft : Colors.transparent,
@@ -325,9 +370,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
           Text('$day', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800,
             color: isSelected ? Colors.white : AppColors.text)),
           const SizedBox(height: 3),
-          Container(width: 5, height: 5, decoration: BoxDecoration(
-            color: hasEvents ? (isSelected ? Colors.white : AppColors.primary) : Colors.transparent,
-            shape: BoxShape.circle)),
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            for (final event in dayEvents.take(3))
+              Container(width: 4, height: 4, margin: const EdgeInsets.symmetric(horizontal: 1),
+                decoration: BoxDecoration(color: isSelected ? Colors.white : _eventColor(event.type), shape: BoxShape.circle)),
+            if (dayEvents.length > 3)
+              Text('+', style: TextStyle(fontSize: 8, color: isSelected ? Colors.white : AppColors.primary)),
+          ]),
         ]),
       ),
     );
@@ -343,7 +392,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
   Widget _weekDayCell(DateTime date, List<_CalendarEvent> events) {
     final selected = _sameDay(date, _selectedDate);
-    final count = events.where((e) => _sameDay(e.date, date)).length;
+    final count = events.where((event) => event.occursOn(date)).length;
     return InkWell(
       borderRadius: BorderRadius.circular(12),
       onTap: () => setState(() => _selectedDate = date),
@@ -360,46 +409,142 @@ class _CalendarScreenState extends State<CalendarScreen> {
           Text('${date.day}', style: TextStyle(fontWeight: FontWeight.w900,
             color: selected ? AppColors.primary : AppColors.text)),
           const SizedBox(height: 5),
-          Container(width: 5, height: 5, decoration: BoxDecoration(
-            color: count > 0 ? AppColors.primary : Colors.transparent, shape: BoxShape.circle)),
+          Text(count == 0 ? ' ' : '$count',
+            style: const TextStyle(fontSize: 9, color: AppColors.primary, fontWeight: FontWeight.w800)),
         ]),
       ),
     );
   }
 
-  Widget _eventTile(_CalendarEvent event) {
-    final color = event.type == _CalendarEventType.appointment
-      ? AppColors.primary : event.type == _CalendarEventType.followUp
-        ? AppColors.secondary : const Color(0xFF8B78C6);
+  Widget _dayTimeline(List<_CalendarEvent> events, DateTime day) {
+    final continuing = events.where((event) => !event.startsOn(day)).toList();
+    final byHour = <int, List<_CalendarEvent>>{};
+    for (final event in events.where((event) => event.startsOn(day))) {
+      byHour.putIfAbsent(event.start.hour, () => []).add(event);
+    }
+    if (events.isEmpty) return _emptyState('Nothing scheduled for this day');
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      if (continuing.isNotEmpty) ...[
+        _timelineGroupLabel('Continuing / all-day'),
+        ...continuing.map((event) => _eventTile(event, day)),
+        const SizedBox(height: AppSpacing.sm),
+      ],
+      for (var hour = 0; hour < 24; hour++)
+        _hourRow(hour, byHour[hour] ?? const <_CalendarEvent>[], day),
+    ]);
+  }
+
+  Widget _hourRow(int hour, List<_CalendarEvent> events, DateTime day) {
+    final time = TimeOfDay(hour: hour, minute: 0).format(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        SizedBox(width: 66, child: Padding(
+          padding: const EdgeInsets.only(top: 9),
+          child: Text(time, style: const TextStyle(fontSize: 11, color: AppColors.textMuted, fontWeight: FontWeight.w700)),
+        )),
+        Expanded(child: Column(children: [
+          if (events.isEmpty)
+            Container(height: 1, margin: const EdgeInsets.only(top: 17), color: AppColors.border)
+          else
+            ...events.map((event) => _eventTile(event, day)),
+        ])),
+      ]),
+    );
+  }
+
+  Widget _weekDayAgenda(DateTime day, List<_CalendarEvent> events) {
+    final isToday = _sameDay(day, DateTime.now());
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        InkWell(
+          onTap: () => setState(() { _selectedDate = day; _view = _CalendarView.day; }),
+          borderRadius: BorderRadius.circular(10),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 7),
+            child: Row(children: [
+              Expanded(child: Text('${_weekday(day)}, ${_dateLabel(day)}',
+                style: TextStyle(fontWeight: FontWeight.w900, color: isToday ? AppColors.primary : AppColors.text))),
+              Text('${events.length} events', style: const TextStyle(fontSize: 11, color: AppColors.textMuted)),
+              const Icon(LucideIcons.chevronRight, size: 16, color: AppColors.textMuted),
+            ]),
+          ),
+        ),
+        if (events.isEmpty)
+          Padding(padding: const EdgeInsets.only(left: AppSpacing.sm, bottom: AppSpacing.xs),
+            child: Text('No events', style: TextStyle(fontSize: 11, color: AppColors.textMuted)))
+        else
+          ...events.map((event) => _eventTile(event, day)),
+        const Divider(height: 1, color: AppColors.border),
+      ]),
+    );
+  }
+
+  Widget _eventTile(_CalendarEvent event, DateTime day) {
+    final color = _eventColor(event.type);
     final icon = event.type == _CalendarEventType.appointment
       ? LucideIcons.calendarCheck : event.type == _CalendarEventType.followUp
         ? LucideIcons.calendarClock : LucideIcons.clipboardList;
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
       child: InkWell(
         onTap: event.onOpen,
-        borderRadius: BorderRadius.circular(16),
-        child: PaworaCard(child: Row(children: [
+        borderRadius: BorderRadius.circular(14),
+        child: PaworaCard(padding: const EdgeInsets.all(AppSpacing.sm), child: Row(children: [
           Container(width: 4, height: 48, decoration: BoxDecoration(
             color: color, borderRadius: BorderRadius.circular(5))),
           const SizedBox(width: AppSpacing.sm),
-          Container(width: 38, height: 38, decoration: BoxDecoration(
-            color: color.withOpacity(.10), borderRadius: BorderRadius.circular(12)),
-            child: Icon(icon, color: color, size: 19)),
+          Container(width: 36, height: 36, decoration: BoxDecoration(
+            color: color.withOpacity(.10), borderRadius: BorderRadius.circular(11)),
+            child: Icon(icon, color: color, size: 18)),
           const SizedBox(width: AppSpacing.sm),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(event.title, maxLines: 1, overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
             const SizedBox(height: 3),
-            Text(event.subtitle, maxLines: 2, overflow: TextOverflow.ellipsis,
+            Text(event.subtitle, maxLines: 1, overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 11, color: AppColors.textMuted)),
-            if (_view == _CalendarView.week)
-              Text('${_weekday(event.date)} • ${event.date.day} ${_monthName(event.date.month)}',
-                style: const TextStyle(fontSize: 10, color: AppColors.primary, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 3),
+            Text(_eventTimeLabel(context, event, day),
+              style: TextStyle(fontSize: 11, color: color, fontWeight: FontWeight.w800)),
           ])),
-          const Icon(LucideIcons.chevronRight, color: AppColors.textMuted, size: 18),
+          const Icon(LucideIcons.chevronRight, color: AppColors.textMuted, size: 17),
         ])),
       ),
     );
   }
+
+  Widget _timelineGroupLabel(String label) => Padding(
+    padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+    child: Text(label, style: const TextStyle(fontSize: 12, color: AppColors.textMuted, fontWeight: FontWeight.w800)),
+  );
+
+  Widget _emptyState(String message) => PaworaCard(child: Column(children: [
+    const Icon(LucideIcons.calendarDays, color: AppColors.primary, size: 28),
+    const SizedBox(height: AppSpacing.sm),
+    Text(message, style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)),
+    const SizedBox(height: 3),
+    const Text('Appointments and treatment plans will appear here.',
+      textAlign: TextAlign.center, style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+  ]));
+
+  Color _eventColor(_CalendarEventType type) => switch (type) {
+    _CalendarEventType.appointment => AppColors.primary,
+    _CalendarEventType.treatment => const Color(0xFF8B78C6),
+    _CalendarEventType.followUp => AppColors.secondary,
+  };
+
+  Widget _legend() => Wrap(spacing: AppSpacing.md, runSpacing: AppSpacing.xs, children: [
+    _legendItem(AppColors.primary, 'Appointments'),
+    _legendItem(const Color(0xFF8B78C6), 'Treatment plans'),
+    _legendItem(AppColors.secondary, 'Follow-ups'),
+  ]);
+
+  Widget _legendItem(Color color, String label) => Row(mainAxisSize: MainAxisSize.min, children: [
+    Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+    const SizedBox(width: 5),
+    Text(label, style: const TextStyle(fontSize: 11, color: AppColors.textMuted)),
+  ]);
 }
