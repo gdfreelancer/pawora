@@ -33,8 +33,10 @@ class DoctorAppointmentDetailScreen extends StatelessWidget {
           }, icon: const Icon(LucideIcons.pencil, color: AppColors.primary)),
         ]),
         body: ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
-          _DetailCard(title: appointment.title, subtitle: _dateTime(context, appointment.dateTime), rows: [
+          _DetailCard(title: appointment.title, subtitle: '${_dateTime(context, appointment.dateTime)} – ${_dateTime(context, appointment.endDateTime)}', rows: [
             _DetailRow('Status', appointment.statusName ?? appointment.status.label),
+            _DetailRow('Start', _dateTime(context, appointment.dateTime)),
+            _DetailRow('End', _dateTime(context, appointment.endDateTime)),
             _DetailRow('Duration', '${appointment.durationMinutes} minutes'),
             _DetailRow('Reason / concern', _value(appointment.reason)),
             _DetailRow('Notes', _value(appointment.notes)),
@@ -83,7 +85,9 @@ class DoctorTreatmentDetailScreen extends StatelessWidget {
           }, icon: const Icon(LucideIcons.pencil, color: AppColors.primary)),
         ]),
         body: ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
-          _DetailCard(title: entry.title, subtitle: '${entry.date.day}/${entry.date.month}/${entry.date.year}', rows: [
+          _DetailCard(title: entry.title, subtitle: '${_dateTime(context, entry.date)} – ${_dateTime(context, entry.endDateTime)}', rows: [
+            _DetailRow('Start', _dateTime(context, entry.date)),
+            _DetailRow('End', _dateTime(context, entry.endDateTime)),
             _DetailRow('Status', entry.status),
             _DetailRow('Diagnosis', _value(entry.diagnosis)),
             _DetailRow('Medicine / treatment', _value(entry.medicine)),
