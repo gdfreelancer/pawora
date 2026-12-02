@@ -3,12 +3,14 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pawora_card.dart';
+import '../../../../core/widgets/app_record_actions.dart';
 import '../../pets/data/pet_store.dart';
 import '../../pets/domain/pet.dart';
 import '../../pets/presentation/pet_detail_screen.dart';
 import '../data/health_store.dart';
 import '../domain/health_models.dart';
 import 'health_ui.dart';
+import 'treatments_screen.dart' show showOwnerTreatmentForm;
 
 class OwnerAppointmentDetailScreen extends StatelessWidget {
   const OwnerAppointmentDetailScreen({super.key, required this.appointmentId});
@@ -21,7 +23,7 @@ class OwnerAppointmentDetailScreen extends StatelessWidget {
       final appointment = HealthStore.instance.appointments.where((a) => a.id == appointmentId).firstOrNull;
       if (appointment == null) return const Scaffold(body: Center(child: Text('Appointment not found')));
       final pet = PetStore.instance.pets.where((p) => p.id == appointment.petId).firstOrNull;
-      final treatments = HealthStore.instance.treatments.where((t) => t.petId == appointment.petId).toList()
+      final treatments = HealthStore.instance.treatments.where((t) => t.petId == appointment.petId && (t.appointmentId == appointment.id || t.appointmentId == null)).toList()
         ..sort((a,b) => b.startDate.compareTo(a.startDate));
       return Scaffold(
         appBar: AppBar(title: const Text('Appointment details')),
@@ -43,12 +45,21 @@ class OwnerAppointmentDetailScreen extends StatelessWidget {
           if (pet == null) const Text('This pet profile is no longer available.', style: TextStyle(color: AppColors.textMuted))
           else _OwnerLinkCard(title: pet.name, subtitle: '${pet.speciesLabel} • ${pet.breed}', onTap: () => _openPet(context, pet)),
           const SizedBox(height: AppSpacing.lg),
-          _OwnerSection(title: 'Related treatment plans', count: '${treatments.length}'),
+          Row(children:[
+            Expanded(child:_OwnerSection(title:'Related treatment plans',count:'${treatments.length}')),
+            TextButton.icon(onPressed:()=>_addTreatmentFromAppointment(context,appointment),icon:const Icon(LucideIcons.plus,size:16),label:const Text('Add')),
+          ]),
           const SizedBox(height: AppSpacing.sm),
-          if (treatments.isEmpty) const Text('No treatment plans for this pet yet.', style: TextStyle(color: AppColors.textMuted))
+          if (treatments.isEmpty) const Text('No treatment plans linked to this appointment yet.', style: TextStyle(color: AppColors.textMuted))
           else ...treatments.map((t) => Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: _OwnerLinkCard(title: t.name, subtitle: '${t.dosage} • ${t.frequency}', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => OwnerTreatmentDetailScreen(treatmentId: t.id)))),
+            child: PaworaCard(child:Row(children:[
+              Expanded(child:InkWell(onTap:()=>Navigator.of(context).push(MaterialPageRoute(builder:(_)=>OwnerTreatmentDetailScreen(treatmentId:t.id))),child:Padding(padding:const EdgeInsets.symmetric(vertical:6),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+                Text(t.name,style:const TextStyle(fontWeight:FontWeight.w800,color:AppColors.text)),
+                Text('${t.dosage} • ${t.frequency}',style:const TextStyle(fontSize:12,color:AppColors.textMuted)),
+              ])))),
+              AppRecordActions(onEdit:()=>_editTreatmentFromAppointment(context,t),onDelete:()=>_deleteTreatmentFromAppointment(context,t)),
+            ])),
           )),
         ]),
       );
@@ -160,4 +171,17 @@ void _openPet(BuildContext context, Pet pet) {
     onUpdated: PetStore.instance.update,
     onDeleted: () => PetStore.instance.remove(pet.id),
   )));
+}
+
+Future<void> _addTreatmentFromAppointment(BuildContext context,Appointment appointment) async {
+  final value=await showOwnerTreatmentForm(context,initialPetId:appointment.petId,initialAppointmentId:appointment.id);
+  if(value!=null) HealthStore.instance.addTreatment(value);
+}
+Future<void> _editTreatmentFromAppointment(BuildContext context,Treatment treatment) async {
+  final value=await showOwnerTreatmentForm(context,existing:treatment);
+  if(value!=null) HealthStore.instance.updateTreatment(value);
+}
+Future<void> _deleteTreatmentFromAppointment(BuildContext context,Treatment treatment) async {
+  final confirmed=await AppDeleteConfirmation.show(context,title:'Delete treatment plan?',message:'Delete this treatment plan and its linked reminder?');
+  if(confirmed) HealthStore.instance.removeTreatment(treatment.id);
 }
