@@ -12,6 +12,7 @@ import '../domain/doctor_models.dart';
 import '../domain/doctor_reminder.dart';
 import '../../../core/widgets/app_select_field.dart';
 import '../../../core/widgets/app_tab_selector.dart';
+import '../../../core/presentation/status_settings_screen.dart';
 
 class DoctorToolsScreen extends StatefulWidget {
   const DoctorToolsScreen({super.key});
@@ -35,6 +36,7 @@ class _DoctorToolsScreenState extends State<DoctorToolsScreen> {
           title: const Text('Reminders & reports'),
           backgroundColor: AppColors.background,
           surfaceTintColor: Colors.transparent,
+          actions: [IconButton(tooltip: 'Settings', icon: const Icon(LucideIcons.settings), onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const StatusSettingsScreen())))],
         ),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 100),
