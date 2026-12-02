@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../data/status_catalog_store.dart';
 import 'pet_attribute_settings_screen.dart';
+import 'reminder_settings_screen.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../widgets/pawora_card.dart';
@@ -21,6 +22,17 @@ class StatusSettingsScreen extends StatelessWidget {
       const SizedBox(height: AppSpacing.sm),
       _StatusSettingTile(title: 'Treatment statuses', description: 'Manage treatment plan progress statuses.',
         icon: LucideIcons.heartPulse, treatment: true),
+      const SizedBox(height: AppSpacing.sm),
+      InkWell(borderRadius: BorderRadius.circular(18), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ReminderSettingsScreen())),
+        child: PaworaCard(child: Row(children: [
+          Container(width: 44, height: 44, decoration: const BoxDecoration(color: AppColors.primarySoft, shape: BoxShape.circle), child: const Icon(LucideIcons.bellRing, color: AppColors.primary)),
+          const SizedBox(width: AppSpacing.md),
+          const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Reminder settings', style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
+            SizedBox(height: 3), Text('Default switches and preferred notification times', style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
+          ])),
+          const Icon(LucideIcons.chevronRight, color: AppColors.textMuted),
+        ]))),
       const SizedBox(height: AppSpacing.sm),
       InkWell(borderRadius: BorderRadius.circular(18), onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PetAttributeSettingsScreen())),
         child: PaworaCard(child: Row(children: [
