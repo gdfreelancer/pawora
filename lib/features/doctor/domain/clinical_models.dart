@@ -22,6 +22,7 @@ class DoctorClinicalEntry {
     required this.kind,
     required this.title,
     required this.date,
+    DateTime? endDateTime,
     this.diagnosis = '',
     this.symptoms = '',
     this.medicine = '',
@@ -49,6 +50,7 @@ class DoctorClinicalEntry {
   ClinicalEntryKind kind;
   String title;
   DateTime date;
+  DateTime endDateTime;
   String diagnosis;
   String symptoms;
   String medicine;
@@ -76,6 +78,7 @@ class DoctorClinicalEntry {
     ClinicalEntryKind? kind,
     String? title,
     DateTime? date,
+    DateTime? endDateTime,
     String? diagnosis,
     String? symptoms,
     String? medicine,
@@ -102,6 +105,7 @@ class DoctorClinicalEntry {
     kind: kind ?? this.kind,
     title: title ?? this.title,
     date: date ?? this.date,
+    endDateTime: endDateTime ?? this.endDateTime,
     diagnosis: diagnosis ?? this.diagnosis,
     symptoms: symptoms ?? this.symptoms,
     medicine: medicine ?? this.medicine,
