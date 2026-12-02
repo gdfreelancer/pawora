@@ -315,7 +315,7 @@ class _AppointmentTile extends StatelessWidget {
             onChanged: (status) => store.updateAppointment(DoctorAppointment(
               id: appointment.id, patientId: appointment.patientId, title: appointment.title,
               dateTime: appointment.dateTime, durationMinutes: appointment.durationMinutes,
-              reason: appointment.reason, notes: appointment.notes, status: appointment.status, statusName: status,
+              reason: appointment.reason, notes: appointment.notes, status: appointment.status, statusName: status, reminderEnabled: appointment.reminderEnabled, reminderLeadMinutes: appointment.reminderLeadMinutes, reminderCustomAt: appointment.reminderCustomAt,
             )),
           )),
           AppRecordActions(onDelete: () => store.removeAppointment(appointment.id)),
