@@ -20,12 +20,6 @@ class PetExpenseScreen extends StatefulWidget {
 
 class _PetExpenseScreenState extends State<PetExpenseScreen> {
   String _petFilter = 'all';
-  static const _categories = [
-    'Food & treats', 'Veterinary', 'Medicines', 'Vaccination',
-    'Grooming', 'Accessories', 'Toys', 'Training', 'Boarding',
-    'Insurance', 'Travel', 'Other',
-  ];
-
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: Listenable.merge([PetExpenseStore.instance, PetStore.instance]),
