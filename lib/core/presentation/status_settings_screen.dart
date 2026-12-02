@@ -14,7 +14,7 @@ class StatusSettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Settings')),
     body: ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
-      const Text('Manage appointment, treatment and pet profile options.',
+      const Text('Manage appointment, treatment, reminder and pet profile options.',
         style: TextStyle(color: AppColors.textMuted)),
       const SizedBox(height: AppSpacing.md),
       _StatusSettingTile(title: 'Appointment statuses', description: 'Add, rename or remove appointment status options.',
