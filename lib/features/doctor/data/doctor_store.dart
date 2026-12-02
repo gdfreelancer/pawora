@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
+import '../../../core/notifications/reminder_notification_service.dart';
 import '../domain/doctor_models.dart';
 import '../domain/clinical_models.dart';
 import '../domain/practice_models.dart';
@@ -44,6 +46,8 @@ class DoctorStore extends ChangeNotifier {
 
   void removePatient(String id) {
     _patients.removeWhere((item) => item.id == id);
+    for (final item in _appointments.where((item) => item.patientId == id)) { unawaited(ReminderNotificationService.instance.cancel('doctor-appointment-${item.id}')); }
+    for (final item in _clinicalEntries.where((item) => item.patientId == id && item.kind == ClinicalEntryKind.treatment)) { unawaited(ReminderNotificationService.instance.cancel('doctor-treatment-${item.id}')); }
     _appointments.removeWhere((item) => item.patientId == id);
     _clinicalEntries.removeWhere((item) => item.patientId == id);
     _practiceRecords.removeWhere((item) => item.patientId == id);
@@ -53,6 +57,7 @@ class DoctorStore extends ChangeNotifier {
 
   void addAppointment(DoctorAppointment appointment) {
     _appointments.add(appointment);
+    _syncAppointmentReminder(appointment);
     notifyListeners();
   }
 
@@ -60,16 +65,19 @@ class DoctorStore extends ChangeNotifier {
     final index = _appointments.indexWhere((item) => item.id == appointment.id);
     if (index < 0) return;
     _appointments[index] = appointment;
+    _syncAppointmentReminder(appointment);
     notifyListeners();
   }
 
   void removeAppointment(String id) {
     _appointments.removeWhere((item) => item.id == id);
+    unawaited(ReminderNotificationService.instance.cancel('doctor-appointment-$id'));
     notifyListeners();
   }
 
   void addClinicalEntry(DoctorClinicalEntry entry) {
     _clinicalEntries.add(entry);
+    if (entry.kind == ClinicalEntryKind.treatment) _syncTreatmentReminder(entry);
     notifyListeners();
   }
 
@@ -77,12 +85,27 @@ class DoctorStore extends ChangeNotifier {
     final index = _clinicalEntries.indexWhere((item) => item.id == entry.id);
     if (index < 0) return;
     _clinicalEntries[index] = entry;
+    if (entry.kind == ClinicalEntryKind.treatment) _syncTreatmentReminder(entry);
     notifyListeners();
   }
 
   void removeClinicalEntry(String id) {
+    final removed = _clinicalEntries.where((item) => item.id == id && item.kind == ClinicalEntryKind.treatment).firstOrNull;
     _clinicalEntries.removeWhere((item) => item.id == id);
+    if (removed != null) unawaited(ReminderNotificationService.instance.cancel('doctor-treatment-$id'));
     notifyListeners();
+  }
+
+
+  void _syncAppointmentReminder(DoctorAppointment value) {
+    final scheduledAt = value.reminderCustomAt ?? value.dateTime.subtract(Duration(minutes: value.reminderLeadMinutes));
+    unawaited(ReminderNotificationService.instance.schedule(id: 'doctor-appointment-${value.id}', title: 'Appointment reminder: ${value.title}', body: 'An appointment is coming up for ${patientById(value.patientId)?.name ?? 'your patient'}.', scheduledAt: scheduledAt, enabled: value.reminderEnabled));
+  }
+
+  void _syncTreatmentReminder(DoctorClinicalEntry value) {
+    final target = DateTime(value.date.year, value.date.month, value.date.day, 9);
+    final scheduledAt = value.reminderCustomAt ?? value.followUpDate?.subtract(Duration(minutes: value.reminderLeadMinutes)) ?? target.subtract(Duration(minutes: value.reminderLeadMinutes));
+    unawaited(ReminderNotificationService.instance.schedule(id: 'doctor-treatment-${value.id}', title: 'Treatment plan reminder: ${value.title}', body: 'A treatment plan is due for ${patientById(value.patientId)?.name ?? 'your patient'}.', scheduledAt: scheduledAt, enabled: value.reminderEnabled));
   }
 
   void addReminder(DoctorReminder reminder) { _reminders.add(reminder); notifyListeners(); }
