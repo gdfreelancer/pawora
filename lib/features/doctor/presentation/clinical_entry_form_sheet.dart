@@ -12,6 +12,7 @@ import '../domain/doctor_models.dart';
 import '../../../core/notifications/record_reminder.dart';
 import '../../../core/notifications/reminder_settings_store.dart';
 import '../../../core/widgets/record_reminder_field.dart';
+import '../../../core/widgets/app_date_time_range_field.dart';
 
 class ClinicalEntryFormSheet extends StatefulWidget {
   const ClinicalEntryFormSheet({
@@ -50,6 +51,7 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
   final _formKey = GlobalKey<FormState>();
   late String _patientId;
   late DateTime _date;
+  late DateTime _endDateTime;
   DateTime? _followUp;
   bool _reminderEnabled = true;
   int _reminderLeadMinutes = 30;
@@ -84,6 +86,7 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
     final e = widget.entry;
     _patientId = e?.patientId ?? widget.initialPatientId ?? widget.patients.first.id;
     _date = e?.date ?? DateTime.now();
+    _endDateTime = e?.endDateTime ?? _date.add(Duration(minutes: ReminderSettingsStore.instance.defaultLeadMinutes));
     _followUp = e?.followUpDate;
     _reminderEnabled = e?.reminderEnabled ?? ReminderSettingsStore.instance.treatmentDefault;
     _reminderLeadMinutes = e?.reminderLeadMinutes ?? ReminderSettingsStore.instance.defaultLeadMinutes;
@@ -167,6 +170,7 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
       kind: widget.kind,
       title: _title.text.trim(),
       date: _date,
+      endDateTime: _endDateTime,
       diagnosis: _diagnosis.text.trim(),
       symptoms: _symptoms.text.trim(),
       medicine: _medicine.text.trim(),
@@ -265,7 +269,7 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
             _field(_prescriber, 'Prescribed by'),
             _field(_refills, 'Refills (if applicable)'),
           ],
-          AppDateField(label: 'Record date', value: _date, onChanged: (v) { if (v != null) setState(() => _date = v); }),
+          if (_isTreatment) AppDateTimeRangeField(start: _date, end: _endDateTime, onChanged: (range) => setState(() { _date = range.start; _endDateTime = range.end; })) else AppDateField(label: 'Record date', value: _date, onChanged: (v) { if (v != null) setState(() => _date = v); }),
           if (_isTreatment || _isNote) ...[
             const SizedBox(height: AppSpacing.xs),
             AppDateField(label: 'Follow-up date (optional)', value: _followUp, onChanged: (v) => setState(() => _followUp = v)),
