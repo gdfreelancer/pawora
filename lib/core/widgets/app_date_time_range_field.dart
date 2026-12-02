@@ -11,7 +11,7 @@ class AppDateTimeRangeField extends StatelessWidget {
   final DateTime end;
   final ValueChanged<DateTimeRange> onChanged;
 
-  int get _duration => end.difference(start).inMinutes.clamp(1, 10080);
+  int get _duration => end.difference(start).inMinutes.clamp(1, 10080).toInt();
   String _date(DateTime v) => '${v.day.toString().padLeft(2,'0')}/${v.month.toString().padLeft(2,'0')}/${v.year}';
   String _time(BuildContext c, DateTime v) => TimeOfDay.fromDateTime(v).format(c);
 
