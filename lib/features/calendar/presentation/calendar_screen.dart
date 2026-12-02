@@ -6,6 +6,7 @@ import '../../../core/widgets/pawora_card.dart';
 import '../../owner/health/data/health_store.dart';
 import '../../owner/health/domain/health_models.dart';
 import '../../owner/health/presentation/health_record_detail_screens.dart';
+import '../../owner/health/presentation/appointments_screen.dart';
 import '../../owner/pets/data/pet_store.dart';
 import '../../doctor/data/doctor_store.dart';
 import '../../doctor/domain/doctor_models.dart';
@@ -59,6 +60,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
         _CalendarView.month => DateTime(_selectedDate.year, _selectedDate.month + amount, 1),
       };
     });
+  }
+
+  Future<void> _addOwnerAppointment() async {
+    final appointment = await showOwnerAppointmentForm(context);
+    if (appointment != null) HealthStore.instance.addAppointment(appointment);
   }
 
   Future<void> _pickDate() async {
@@ -178,6 +184,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
               icon: const Icon(LucideIcons.calendarCheck, color: AppColors.primary)),
             const SizedBox(width: AppSpacing.xs),
           ],
+        ),
+        floatingActionButton: widget.isDoctor ? null : FloatingActionButton.extended(
+          onPressed: _addOwnerAppointment,
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
+          icon: const Icon(LucideIcons.calendarPlus),
+          label: const Text('Book appointment'),
         ),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, 110),
