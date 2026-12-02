@@ -9,6 +9,9 @@ import '../../../core/widgets/app_date_field.dart';
 import '../domain/clinical_models.dart';
 import '../data/doctor_store.dart';
 import '../domain/doctor_models.dart';
+import '../../../core/notifications/record_reminder.dart';
+import '../../../core/notifications/reminder_settings_store.dart';
+import '../../../core/widgets/record_reminder_field.dart';
 
 class ClinicalEntryFormSheet extends StatefulWidget {
   const ClinicalEntryFormSheet({
@@ -48,6 +51,9 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
   late String _patientId;
   late DateTime _date;
   DateTime? _followUp;
+  bool _reminderEnabled = true;
+  int _reminderLeadMinutes = 30;
+  DateTime? _reminderCustomAt;
   late String _status;
   String? _templateId;
   late final TextEditingController _title;
@@ -79,6 +85,9 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
     _patientId = e?.patientId ?? widget.initialPatientId ?? widget.patients.first.id;
     _date = e?.date ?? DateTime.now();
     _followUp = e?.followUpDate;
+    _reminderEnabled = e?.reminderEnabled ?? ReminderSettingsStore.instance.treatmentDefault;
+    _reminderLeadMinutes = e?.reminderLeadMinutes ?? ReminderSettingsStore.instance.defaultLeadMinutes;
+    _reminderCustomAt = e?.reminderCustomAt;
     _status = e?.status ?? 'Active';
     _title = TextEditingController(text: e?.title ?? '');
     _diagnosis = TextEditingController(text: e?.diagnosis ?? '');
@@ -175,6 +184,9 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
       refills: _refills.text.trim(),
       status: _status,
       notes: _notes.text.trim(),
+      reminderEnabled: _reminderEnabled,
+      reminderLeadMinutes: _reminderLeadMinutes,
+      reminderCustomAt: _reminderCustomAt,
     ));
   }
 
@@ -236,6 +248,8 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
             _field(_notes, 'Notes', lines: 3),
             AppSelectField<String>(label: 'Treatment status', value: _status, items: const ['Active', 'On hold', 'Completed', 'Discontinued'], itemLabel: (v) => v, onChanged: (v) => setState(() => _status = v)),
             const SizedBox(height: AppSpacing.sm),
+            RecordReminderField(value: RecordReminder(enabled: _reminderEnabled, leadMinutes: _reminderLeadMinutes, customAt: _reminderCustomAt), targetLabel: 'treatment date (9:00 AM)', onChanged: (v) => setState(() { _reminderEnabled = v.enabled; _reminderLeadMinutes = v.leadMinutes ?? _reminderLeadMinutes; _reminderCustomAt = v.customAt; })),
+            const SizedBox(height: AppSpacing.md),
           ],
           if (_isRecord) ...[
             _field(_findings, 'Examination findings / results', lines: 3),
