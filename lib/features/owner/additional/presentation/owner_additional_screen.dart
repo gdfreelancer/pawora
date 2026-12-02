@@ -31,7 +31,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
   ];
   @override Widget build(BuildContext context)=>AnimatedBuilder(animation:OwnerAdditionalStore.instance,builder:(context,_){
     final store=OwnerAdditionalStore.instance;
-    return Scaffold(appBar:AppBar(title:const Text('More care tools')),body:ListView(padding:const EdgeInsets.all(AppSpacing.lg),children:[
+    return Scaffold(appBar:AppBar(title:const Text('More care tools'),actions:[IconButton(tooltip:'Settings',icon:const Icon(LucideIcons.settings),onPressed:()=>Navigator.of(context).push(MaterialPageRoute(builder:(_)=>const StatusSettingsScreen()))) ]),body:ListView(padding:const EdgeInsets.all(AppSpacing.lg),children:[
       const Text('Helpful tools for everyday life with your pet.',style:TextStyle(color:AppColors.textMuted)),
       const SizedBox(height:AppSpacing.md),
       AppTabSelector(
@@ -40,21 +40,14 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
            AppTabItem(label: 'Training', icon: LucideIcons.graduationCap),
            AppTabItem(label: 'Emergency', icon: LucideIcons.heartPulse),
            AppTabItem(label: 'Profile', icon: LucideIcons.userRound),
-           AppTabItem(label: 'Settings', icon: LucideIcons.settings),
          ],
          selectedIndex: tab,
          onChanged: (index) => setState(() => tab = index),
        ),
       const SizedBox(height:AppSpacing.md),
-      if(tab==0)_reminders(context,store) else if(tab==1)_training(context,store) else if(tab==2)_emergency(context,store) else if(tab==3)_profile() else _settings(context),
+      if(tab==0)_reminders(context,store) else if(tab==1)_training(context,store) else if(tab==2)_emergency(context,store) else _profile(),
     ]));
   });
-
-  Widget _settings(BuildContext context) => Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Text('Settings',style:Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight:FontWeight.w900)),
-    const SizedBox(height:AppSpacing.md),
-    PaworaCard(child:ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(LucideIcons.listChecks,color:AppColors.primary),title:const Text('Appointment & treatment statuses',style:TextStyle(fontWeight:FontWeight.w800,color:AppColors.text)),subtitle:const Text('Add, edit or remove status options',style:TextStyle(color:AppColors.textMuted,fontSize:12)),trailing:const Icon(LucideIcons.chevronRight),onTap:()=>Navigator.of(context).push(MaterialPageRoute(builder:(_)=>const StatusSettingsScreen())))),
-  ]);
 
   Widget _profile() => Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Text('Your profile',style:Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight:FontWeight.w900)),
