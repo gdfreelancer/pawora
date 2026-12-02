@@ -1,7 +1,7 @@
 enum CareStatus { upcoming, confirmed, checkedIn, inProgress, active, completed, cancelled, missed, rescheduled }
 class Appointment {
- Appointment({required this.id,required this.petId,required this.type,required this.dateTime,required this.reason,this.clinic='',this.vetName='',this.fee,this.notes='',this.status=CareStatus.upcoming,this.statusName,this.reminderEnabled=true,this.reminderLeadMinutes=30,this.reminderCustomAt});
- final String id,petId,type,reason,clinic,vetName,notes; final DateTime dateTime; final double? fee; final CareStatus status; final String? statusName; final bool reminderEnabled; final int reminderLeadMinutes; final DateTime? reminderCustomAt;
+ Appointment({required this.id,required this.petId,required this.type,required this.dateTime,required this.reason,this.clinic='',this.vetName='',this.fee,this.notes='',this.status=CareStatus.upcoming,this.statusName,this.reminderEnabled=true,this.reminderLeadMinutes=30,this.reminderCustomAt,DateTime? endDateTime}) : endDateTime = endDateTime ?? dateTime.add(const Duration(minutes:30));
+ final String id,petId,type,reason,clinic,vetName,notes; final DateTime dateTime,endDateTime; final double? fee; final CareStatus status; final String? statusName; final bool reminderEnabled; final int reminderLeadMinutes; final DateTime? reminderCustomAt;
 }
 class Treatment {
  Treatment({required this.id,required this.petId,required this.name,required this.dosage,required this.frequency,required this.startDate,required this.endDate,this.instructions='',this.diagnosis='',this.notes='',this.status=CareStatus.active,this.statusName,this.takenDays=const {},this.missedDays=const {},this.reminderEnabled=true,this.reminderLeadMinutes=30,this.reminderCustomAt,this.appointmentId});
