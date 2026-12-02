@@ -14,6 +14,11 @@ class PaworaApp extends StatelessWidget {
     title: 'Pawora',
     debugShowCheckedModeBanner: false,
     theme: AppTheme.light,
+    builder: (context, child) => GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+      child: child ?? const SizedBox.shrink(),
+    ),
     home: const SplashScreen(),
     onGenerateRoute: (settings) {
       switch (settings.name) {
