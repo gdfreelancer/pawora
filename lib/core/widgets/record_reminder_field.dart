@@ -39,7 +39,7 @@ class _RecordReminderFieldState extends State<RecordReminderField> {
           AppSelectField<int>(
             label: 'Reminder time',
             value: selected,
-            items: [...settings.preferredLeadTimes, customValue],
+            items: [...{...settings.preferredLeadTimes, if (widget.value.customAt == null) widget.value.leadMinutes ?? settings.defaultLeadMinutes, customValue}],
             itemLabel: (minutes) => minutes == customValue ? 'Custom date & time' : _leadLabel(minutes),
             onChanged: (minutes) async {
               if (minutes == customValue) {
