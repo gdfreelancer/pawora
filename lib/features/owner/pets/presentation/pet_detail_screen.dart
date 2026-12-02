@@ -120,8 +120,7 @@ class _PetDetailScreenState extends State<PetDetailScreen> {
     if(updated!=null&&mounted){HealthStore.instance.updateAppointment(updated);setState((){});}
   }
   Future<void> _deleteAppointment(Appointment value) async {
-    final confirmed=await AppDeleteConfirmation.show(context,title:'Delete appointment?',message:'Delete this appointment and its linked reminder?');
-    if(confirmed&&mounted){HealthStore.instance.removeAppointment(value.id);setState((){});}
+    if(!mounted)return;HealthStore.instance.removeAppointment(value.id);setState((){});
   }
   Future<void> _addTreatment(BuildContext context) async {
     final value=await showOwnerTreatmentForm(context,initialPetId:pet.id);
@@ -132,8 +131,7 @@ class _PetDetailScreenState extends State<PetDetailScreen> {
     if(updated!=null&&mounted){HealthStore.instance.updateTreatment(updated);setState((){});}
   }
   Future<void> _deleteTreatment(Treatment value) async {
-    final confirmed=await AppDeleteConfirmation.show(context,title:'Delete treatment plan?',message:'Delete this treatment plan and its linked reminder?');
-    if(confirmed&&mounted){HealthStore.instance.removeTreatment(value.id);setState((){});}
+    if(!mounted)return;HealthStore.instance.removeTreatment(value.id);setState((){});
   }
 
   Future<void> _confirmDelete(BuildContext context) async {
