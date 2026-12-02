@@ -44,10 +44,17 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
            AppTabItem(label: 'Profile', icon: LucideIcons.userRound),
          ],
          selectedIndex: tab,
-         onChanged: (index) => setState(() => tab = index),
+         onChanged: (index) {
+           if (index == 2) {
+             setState(() => tab = 0);
+             Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PetExpenseScreen()));
+           } else {
+             setState(() => tab = index > 2 ? index - 1 : index);
+           }
+         },
        ),
       const SizedBox(height:AppSpacing.md),
-      if(tab==0)_reminders(context,store) else if(tab==1)_training(context,store) else if(tab==2)const PetExpenseScreen() else if(tab==3)_emergency(context,store) else _profile(),
+      if(tab==0)_reminders(context,store) else if(tab==1)_training(context,store) else if(tab==2)_emergency(context,store) else _profile(),
     ]));
   });
 
