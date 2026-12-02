@@ -90,7 +90,7 @@ class _PatientDetailScreenState extends State<PatientDetailScreen> {
                 itemLabel: (status) => status,
                 onChanged: (status) => DoctorStore.instance.updateAppointment(DoctorAppointment(
                   id: a.id, patientId: a.patientId, title: a.title, dateTime: a.dateTime,
-                  durationMinutes: a.durationMinutes, reason: a.reason, notes: a.notes, status: a.status, statusName: status,
+                  durationMinutes: a.durationMinutes, reason: a.reason, notes: a.notes, status: a.status, statusName: status, reminderEnabled: a.reminderEnabled, reminderLeadMinutes: a.reminderLeadMinutes, reminderCustomAt: a.reminderCustomAt,
                 )),
               )),
             ]))))),
