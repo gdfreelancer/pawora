@@ -23,7 +23,7 @@ class OwnerAppointmentDetailScreen extends StatelessWidget {
       final appointment = HealthStore.instance.appointments.where((a) => a.id == appointmentId).firstOrNull;
       if (appointment == null) return const Scaffold(body: Center(child: Text('Appointment not found')));
       final pet = PetStore.instance.pets.where((p) => p.id == appointment.petId).firstOrNull;
-      final treatments = HealthStore.instance.treatments.where((t) => t.petId == appointment.petId && t.appointmentId == appointment.id).toList()
+      final treatments = HealthStore.instance.treatments.where((t) => t.petId == appointment.petId && (t.appointmentId == appointment.id || t.appointmentId == null)).toList()
         ..sort((a,b) => b.startDate.compareTo(a.startDate));
       return Scaffold(
         appBar: AppBar(title: const Text('Appointment details')),
