@@ -9,6 +9,7 @@ class AppDateField extends StatelessWidget {
   final String label; final DateTime? value; final ValueChanged<DateTime?> onChanged; final DateTime? firstDate; final DateTime? lastDate;
   String _format(DateTime date) => '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
   Future<void> _pick(BuildContext context) async {
+    FocusManager.instance.primaryFocus?.unfocus();
     final now = DateTime.now();
     final picked = await showDatePicker(context: context, initialDate: value ?? now, firstDate: firstDate ?? DateTime(1980), lastDate: lastDate ?? DateTime(now.year + 15),
       builder: (context, child) => Theme(data: Theme.of(context).copyWith(
