@@ -7,6 +7,9 @@ import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/app_select_field.dart';
 import '../../../core/widgets/app_date_field.dart';
 import '../domain/doctor_models.dart';
+import '../../../core/notifications/record_reminder.dart';
+import '../../../core/notifications/reminder_settings_store.dart';
+import '../../../core/widgets/record_reminder_field.dart';
 
 class AppointmentFormSheet extends StatefulWidget {
   const AppointmentFormSheet({super.key, required this.patients, this.appointment});
@@ -30,6 +33,9 @@ class _AppointmentFormSheetState extends State<AppointmentFormSheet> {
   late final TextEditingController _notes;
   late DateTime _dateTime;
   int _duration = 30;
+  bool _reminderEnabled = true;
+  int _reminderLeadMinutes = 30;
+  DateTime? _reminderCustomAt;
 
   @override
   void initState() {
@@ -41,6 +47,9 @@ class _AppointmentFormSheetState extends State<AppointmentFormSheet> {
     _notes = TextEditingController(text: a?.notes ?? '');
     _dateTime = a?.dateTime ?? DateTime.now().add(const Duration(hours: 1));
     _duration = a?.durationMinutes ?? 30;
+    _reminderEnabled = a?.reminderEnabled ?? ReminderSettingsStore.instance.appointmentDefault;
+    _reminderLeadMinutes = a?.reminderLeadMinutes ?? ReminderSettingsStore.instance.defaultLeadMinutes;
+    _reminderCustomAt = a?.reminderCustomAt;
   }
 
   @override
@@ -69,6 +78,9 @@ class _AppointmentFormSheetState extends State<AppointmentFormSheet> {
       durationMinutes: _duration, reason: _reason.text.trim(), notes: _notes.text.trim(),
       status: old?.status ?? DoctorAppointmentStatus.scheduled,
       statusName: old?.statusName,
+      reminderEnabled: _reminderEnabled,
+      reminderLeadMinutes: _reminderLeadMinutes,
+      reminderCustomAt: _reminderCustomAt,
     ));
   }
 
@@ -104,6 +116,8 @@ class _AppointmentFormSheetState extends State<AppointmentFormSheet> {
         ),
         const SizedBox(height: AppSpacing.sm),
         TextFormField(controller: _notes, decoration: _dec('Notes'), maxLines: 2),
+        const SizedBox(height: AppSpacing.md),
+        RecordReminderField(value: RecordReminder(enabled: _reminderEnabled, leadMinutes: _reminderLeadMinutes, customAt: _reminderCustomAt), targetLabel: 'appointment time', onChanged: (v) => setState(() { _reminderEnabled = v.enabled; _reminderLeadMinutes = v.leadMinutes ?? _reminderLeadMinutes; _reminderCustomAt = v.customAt; })),
         const SizedBox(height: AppSpacing.md),
         PrimaryButton(label: widget.appointment == null ? 'Create appointment' : 'Save changes',
           leading: const Icon(LucideIcons.check, size: 18), onPressed: _save),
