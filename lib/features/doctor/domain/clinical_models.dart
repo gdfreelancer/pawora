@@ -39,6 +39,9 @@ class DoctorClinicalEntry {
     this.refills = '',
     this.status = 'Active',
     this.notes = '',
+    this.reminderEnabled = true,
+    this.reminderLeadMinutes = 30,
+    this.reminderCustomAt,
   });
 
   final String id;
@@ -63,6 +66,9 @@ class DoctorClinicalEntry {
   String refills;
   String status;
   String notes;
+  bool reminderEnabled;
+  int reminderLeadMinutes;
+  DateTime? reminderCustomAt;
 
   DoctorClinicalEntry copyWith({
     String? id,
@@ -87,6 +93,9 @@ class DoctorClinicalEntry {
     String? refills,
     String? status,
     String? notes,
+    bool? reminderEnabled,
+    int? reminderLeadMinutes,
+    DateTime? reminderCustomAt,
   }) => DoctorClinicalEntry(
     id: id ?? this.id,
     patientId: patientId ?? this.patientId,
@@ -110,6 +119,9 @@ class DoctorClinicalEntry {
     refills: refills ?? this.refills,
     status: status ?? this.status,
     notes: notes ?? this.notes,
+    reminderEnabled: reminderEnabled ?? this.reminderEnabled,
+    reminderLeadMinutes: reminderLeadMinutes ?? this.reminderLeadMinutes,
+    reminderCustomAt: reminderCustomAt ?? this.reminderCustomAt,
   );
 }
 
