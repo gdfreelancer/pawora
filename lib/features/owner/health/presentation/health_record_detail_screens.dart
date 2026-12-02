@@ -33,6 +33,7 @@ class OwnerAppointmentDetailScreen extends StatelessWidget {
             _OwnerInfoRow('Veterinarian', _value(appointment.vetName)),
             _OwnerInfoRow('Estimated fee', appointment.fee == null ? 'Not added' : appointment.fee!.toStringAsFixed(2)),
             _OwnerInfoRow('Notes', _value(appointment.notes)),
+            _OwnerInfoRow('Reminder', appointment.reminderEnabled ? _reminderLabel(appointment.reminderLeadMinutes, appointment.reminderCustomAt) : 'Disabled'),
           ]),
           const SizedBox(height: AppSpacing.lg),
           _OwnerSection(title: 'Pet', count: pet?.name ?? 'Unavailable'),
@@ -78,6 +79,7 @@ class OwnerTreatmentDetailScreen extends StatelessWidget {
             _OwnerInfoRow('Notes / side effects', _value(treatment.notes)),
             _OwnerInfoRow('Doses logged', '${treatment.takenDays.length}'),
             _OwnerInfoRow('Missed doses', '${treatment.missedDays.length}'),
+            _OwnerInfoRow('Reminder', treatment.reminderEnabled ? _reminderLabel(treatment.reminderLeadMinutes, treatment.reminderCustomAt) : 'Disabled'),
           ]),
           const SizedBox(height: AppSpacing.lg),
           _OwnerSection(title: 'Pet', count: pet?.name ?? 'Unavailable'),
@@ -143,6 +145,8 @@ class _OwnerLinkCard extends StatelessWidget {
   ])));
 }
 String _value(String value) => value.trim().isEmpty ? 'Not added' : value;
+String _reminderLabel(int minutes, DateTime? custom) => custom != null ? 'Enabled • ${_dateTimeLabel(custom)}' : 'Enabled • $minutes minutes before';
+String _dateTimeLabel(DateTime d) => '${_date(d)} at ${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
 String _date(DateTime d) => '${d.day}/${d.month}/${d.year}';
 String _dateTime(BuildContext context, DateTime value) => '${_date(value)} • ${TimeOfDay.fromDateTime(value).format(context)}';
 
