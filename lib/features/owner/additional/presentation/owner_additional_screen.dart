@@ -19,14 +19,6 @@ class OwnerAdditionalScreen extends StatefulWidget {
 }
 class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
   int tab=0;
-  static const products=[
-    ShopProduct(id:'food-dog',name:'Everyday nutrition food',category:'Food',description:'Balanced everyday food option. Check the label and choose a formula appropriate for your pet’s life stage.',price:18.50,species:'Dog'),
-    ShopProduct(id:'food-cat',name:'Complete cat food',category:'Food',description:'Complete food option for adult cats. Review ingredients and feeding guidance before use.',price:16.00,species:'Cat'),
-    ShopProduct(id:'horse-brush',name:'Soft grooming brush',category:'Grooming',description:'A soft brush for routine coat care. Choose a brush suitable for your horse’s coat.',price:12.00,species:'Horse'),
-    ShopProduct(id:'toy-dog',name:'Enrichment toy',category:'Toys',description:'Supervised play toy to support enrichment. Inspect regularly for wear or damage.',price:9.50,species:'Dog, Cat'),
-    ShopProduct(id:'bowl',name:'Stainless feeding bowl',category:'Accessories',description:'Easy-clean feeding bowl. Select a size suitable for your pet.',price:7.25,species:'All pets'),
-    ShopProduct(id:'lead',name:'Everyday walking lead',category:'Accessories',description:'Walking accessory. Check fit, strength and condition before every use.',price:11.00,species:'Dog'),
-  ];
   static const guides=[
     ('Puppy basics','Training','Build short, positive sessions around name response, calm handling and rewards.','Dog'),
     ('Loose-leash walking','Walking','Reward your dog for checking in and walking beside you. Increase distractions gradually.','Dog'),
@@ -46,7 +38,6 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
          items: const [
            AppTabItem(label: 'Reminders', icon: LucideIcons.bell),
            AppTabItem(label: 'Training', icon: LucideIcons.graduationCap),
-           AppTabItem(label: 'Shop', icon: LucideIcons.shoppingBag),
            AppTabItem(label: 'Emergency', icon: LucideIcons.heartPulse),
            AppTabItem(label: 'Profile', icon: LucideIcons.userRound),
            AppTabItem(label: 'Settings', icon: LucideIcons.settings),
@@ -55,7 +46,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
          onChanged: (index) => setState(() => tab = index),
        ),
       const SizedBox(height:AppSpacing.md),
-      if(tab==0)_reminders(context,store) else if(tab==1)_training(context,store) else if(tab==2)_shop(context,store) else if(tab==3)_emergency(context,store) else if(tab==4)_profile() else _settings(context),
+      if(tab==0)_reminders(context,store) else if(tab==1)_training(context,store) else if(tab==2)_emergency(context,store) else if(tab==3)_profile() else _settings(context),
     ]));
   });
 
@@ -132,30 +123,6 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
     ]);
   }
 
-  Widget _shop(BuildContext c,OwnerAdditionalStore s){
-    final categories=products.map((p)=>p.category).toSet().toList();
-    return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-      Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[Text('Pet shop',style:_heading),Text(s.cart.length.toString()+' saved in cart',style:const TextStyle(fontSize:11,color:AppColors.textMuted))]),
-      const SizedBox(height:5),const Text('A sample local catalogue for browsing and wishlists. No checkout or live inventory.',style:TextStyle(fontSize:12,color:AppColors.textMuted)),
-      const SizedBox(height:AppSpacing.md),
-      ...categories.map((category)=>Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Text(category,style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),const SizedBox(height:8),
-        ...products.where((p)=>p.category==category).map((p)=>Padding(padding:const EdgeInsets.only(bottom:8),child:PaworaCard(child:Row(crossAxisAlignment:CrossAxisAlignment.start,children:[
-          Container(width:44,height:44,decoration:const BoxDecoration(color:AppColors.primarySoft,shape:BoxShape.circle),child:Icon(_productIcon(p.category),color:AppColors.primary)),
-          const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-            Text(p.name,style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),
-            Text(p.species+' • '+p.category,style:const TextStyle(fontSize:11,color:AppColors.textMuted)),
-            const SizedBox(height:4),Text(p.description,style:const TextStyle(fontSize:12,color:AppColors.textMuted,height:1.35)),
-            const SizedBox(height:5),Text('\$'+p.price.toStringAsFixed(2),style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),
-            Row(children:[TextButton.icon(onPressed:()=>s.toggleWishlist(p.id),icon:Icon(s.wishlist.contains(p.id)?LucideIcons.heart:LucideIcons.heartPlus,size:16),label:Text(s.wishlist.contains(p.id)?'Saved':'Wishlist')),TextButton.icon(onPressed:()=>s.toggleCart(p.id),icon:Icon(s.cart.contains(p.id)?LucideIcons.check:LucideIcons.shoppingCart,size:16),label:Text(s.cart.contains(p.id)?'Added':'Add to cart'))]),
-          ])),
-        ])))),
-        const SizedBox(height:8),
-      ])),
-      const Text('Prices and products are illustrative sample data, not live offers. No purchase, payment, shipping or stock reservation is performed.',style:TextStyle(fontSize:12,color:AppColors.textMuted)),
-    ]);
-  }
-
   Widget _emergency(BuildContext c,OwnerAdditionalStore s){
     return Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       Text('Emergency information',style:_heading),
@@ -185,7 +152,6 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
     if(value is EmergencyContact){if(existing==null)OwnerAdditionalStore.instance.addContact(value);else OwnerAdditionalStore.instance.updateContact(value);}
   }
   TextStyle get _heading=>const TextStyle(fontSize:19,fontWeight:FontWeight.w900,color:AppColors.text);
-  IconData _productIcon(String category)=>category=='Food'?LucideIcons.bone:category=='Grooming'?LucideIcons.sparkles:category=='Toys'?LucideIcons.package:LucideIcons.shoppingBag;
   String _dateTime(DateTime d)=>d.day.toString().padLeft(2,'0')+'/'+d.month.toString().padLeft(2,'0')+'/'+d.year.toString()+' • '+d.hour.toString().padLeft(2,'0')+':'+d.minute.toString().padLeft(2,'0');
 }
 
