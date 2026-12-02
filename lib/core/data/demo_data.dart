@@ -61,7 +61,7 @@ class DemoData {
       dateTime: today.add(const Duration(days: 2, hours: 10)),
       reason: 'Annual wellness examination',
       clinic: 'Happy Paws Veterinary Clinic', vetName: 'Dr. A. Mehta',
-      fee: 800, notes: 'Bring previous vaccination card.',
+      fee: 800, notes: 'Bring previous vaccination card.', reminderEnabled: false,
     ));
     health.addAppointment(Appointment(
       id: 'demo-owner-appointment-2', petId: lunaId,
@@ -69,7 +69,7 @@ class DemoData {
       dateTime: today.add(const Duration(days: 6, hours: 15)),
       reason: 'Routine dental examination',
       clinic: 'Happy Paws Veterinary Clinic', vetName: 'Dr. A. Mehta',
-      fee: 600,
+      fee: 600, reminderEnabled: false,
     ));
     health.addTreatment(Treatment(
       id: 'demo-owner-treatment-1', petId: buddyId,
@@ -78,7 +78,7 @@ class DemoData {
       startDate: today.subtract(const Duration(days: 3)),
       endDate: today.add(const Duration(days: 11)),
       instructions: 'Give with food as advised by the veterinarian.',
-      diagnosis: 'Joint support', notes: 'Temporary demo treatment record.',
+      diagnosis: 'Joint support', notes: 'Temporary demo treatment record.', reminderEnabled: false,
       takenDays: {today.subtract(const Duration(days: 1)).toIso8601String().substring(0, 10)},
     ));
     health.addTreatment(Treatment(
@@ -86,7 +86,7 @@ class DemoData {
       name: 'Deworming medicine', dosage: 'As prescribed',
       frequency: 'Single dose', startDate: today, endDate: today,
       instructions: 'Follow the veterinarian prescription.',
-      diagnosis: 'Routine deworming', status: CareStatus.completed,
+      diagnosis: 'Routine deworming', status: CareStatus.completed, reminderEnabled: false,
     ));
     health.addWeight(WeightEntry(
       id: 'demo-owner-weight-1', petId: buddyId, kg: 28.4,
@@ -208,14 +208,14 @@ class DemoData {
       id: 'demo-doctor-appointment-1', patientId: maxId,
       title: 'General health check',
       dateTime: today.add(const Duration(days: 1, hours: 10)),
-      durationMinutes: 30, reason: 'Routine wellness examination',
+      durationMinutes: 30, reason: 'Routine wellness examination', reminderEnabled: false,
       notes: 'Demo appointment.',
     ));
     store.addAppointment(DoctorAppointment(
       id: 'demo-doctor-appointment-2', patientId: bellaId,
       title: 'Vaccination visit',
       dateTime: today.add(const Duration(days: 3, hours: 12)),
-      durationMinutes: 20, reason: 'Annual vaccination',
+      durationMinutes: 20, reason: 'Annual vaccination', reminderEnabled: false,
     ));
 
     store.addClinicalEntry(DoctorClinicalEntry(
@@ -227,7 +227,7 @@ class DemoData {
       frequency: 'Twice daily', duration: '7 days',
       instructions: 'Apply only to the affected area.',
       sideEffects: 'Stop and reassess if irritation worsens.',
-      followUpDate: today.add(const Duration(days: 5)),
+      followUpDate: today.add(const Duration(days: 5)), reminderEnabled: false,
     ));
     store.addClinicalEntry(DoctorClinicalEntry(
       id: 'demo-doctor-record-1', patientId: bellaId,
