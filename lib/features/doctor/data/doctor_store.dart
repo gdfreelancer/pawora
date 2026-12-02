@@ -103,8 +103,9 @@ class DoctorStore extends ChangeNotifier {
   }
 
   void _syncTreatmentReminder(DoctorClinicalEntry value) {
-    final target = DateTime(value.date.year, value.date.month, value.date.day, 9);
-    final scheduledAt = value.reminderCustomAt ?? value.followUpDate?.subtract(Duration(minutes: value.reminderLeadMinutes)) ?? target.subtract(Duration(minutes: value.reminderLeadMinutes));
+    final reminderDate = value.followUpDate ?? value.date;
+    final target = DateTime(reminderDate.year, reminderDate.month, reminderDate.day, 9);
+    final scheduledAt = value.reminderCustomAt ?? target.subtract(Duration(minutes: value.reminderLeadMinutes));
     unawaited(ReminderNotificationService.instance.schedule(id: 'doctor-treatment-${value.id}', title: 'Treatment plan reminder: ${value.title}', body: 'A treatment plan is due for ${patientById(value.patientId)?.name ?? 'your patient'}.', scheduledAt: scheduledAt, enabled: value.reminderEnabled));
   }
 
