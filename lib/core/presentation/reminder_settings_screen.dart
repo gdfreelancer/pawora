@@ -5,6 +5,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../widgets/app_record_actions.dart';
 import '../widgets/pawora_card.dart';
+import '../widgets/app_select_field.dart';
 
 class ReminderSettingsScreen extends StatefulWidget {
   const ReminderSettingsScreen({super.key});
@@ -68,11 +69,12 @@ class _ReminderSettingsScreenState extends State<ReminderSettingsScreen> {
           const SizedBox(height: AppSpacing.lg),
           const Text('New record default lead time', style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.text)),
           const SizedBox(height: AppSpacing.xs),
-          DropdownButtonFormField<int>(
+          AppSelectField<int>(
+            label: 'Default notification time',
             value: settings.defaultLeadMinutes,
-            decoration: const InputDecoration(labelText: 'Default notification time'),
-            items: settings.preferredLeadTimes.map((v) => DropdownMenuItem(value: v, child: Text(_label(v)))).toList(),
-            onChanged: (value) { if (value != null) settings.setDefaultLeadMinutes(value); },
+            items: settings.preferredLeadTimes,
+            itemLabel: _label,
+            onChanged: settings.setDefaultLeadMinutes,
           ),
           const SizedBox(height: 90),
         ]),
