@@ -15,6 +15,7 @@ import '../../presentation/appointment_form_sheet.dart';
 import '../../presentation/patient_detail_screen.dart';
 import '../../presentation/patient_form_sheet.dart';
 import '../../presentation/doctor_record_detail_screens.dart';
+import '../../../calendar/presentation/calendar_screen.dart';
 
 class DoctorDashboardScreen extends StatefulWidget {
   const DoctorDashboardScreen({super.key});
@@ -62,8 +63,7 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
           onAddAppointment: _addAppointment),
         _PatientsTab(query: _patientQuery, onQuery: (v) => setState(() => _patientQuery = v),
           onAdd: _addPatient),
-        _ScheduleTab(date: _calendarDate, onDate: (d) => setState(() => _calendarDate = d),
-          onAdd: _addAppointment),
+        const CalendarScreen(isDoctor: true),
         const DoctorClinicalScreen(),
         const DoctorMoreScreen(),
       ]),
@@ -73,7 +73,7 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
         destinations: const [
           NavigationDestination(icon: Icon(LucideIcons.house), label: 'Overview'),
           NavigationDestination(icon: Icon(LucideIcons.pawPrint), label: 'Patients'),
-          NavigationDestination(icon: Icon(LucideIcons.calendarDays), label: 'Schedule'),
+          NavigationDestination(icon: Icon(LucideIcons.calendarDays), label: 'Calendar'),
           NavigationDestination(icon: Icon(LucideIcons.fileText), label: 'Clinical'),
           NavigationDestination(icon: Icon(LucideIcons.grid2x2), label: 'More'),
         ],
