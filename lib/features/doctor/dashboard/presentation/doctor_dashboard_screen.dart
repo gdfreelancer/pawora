@@ -48,7 +48,7 @@ class _DoctorDashboardScreenState extends State<DoctorDashboardScreen> {
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: Listenable.merge([DoctorStore.instance, StatusCatalogStore.instance]),
     builder: (context, _) => Scaffold(
-      appBar: AppBar(
+      appBar: _tab == 2 ? null : AppBar(
         title: Row(children: [
           Container(width: 34, height: 34, decoration: const BoxDecoration(
             color: AppColors.primarySoft, shape: BoxShape.circle),
