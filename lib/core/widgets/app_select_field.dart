@@ -16,6 +16,7 @@ class AppSelectField<T> extends StatelessWidget {
 
   Future<void> _open(BuildContext context) async {
     if (!enabled) return;
+    FocusManager.instance.primaryFocus?.unfocus();
     final selected = await showModalBottomSheet<T>(
       context: context, useSafeArea: true, isScrollControlled: true,
       backgroundColor: AppColors.surface, barrierColor: AppColors.text.withValues(alpha: .18),
