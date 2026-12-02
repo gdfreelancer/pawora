@@ -22,7 +22,7 @@ class HealthStore extends ChangeNotifier {
   List<MedicalRecord> get records => List.unmodifiable(_records);
 
   void addAppointment(Appointment value) { _appointments.add(value); _syncAppointmentReminder(value); notifyListeners(); }
-  void removeAppointment(String id) { _appointments.removeWhere((item) => item.id == id); unawaited(ReminderNotificationService.instance.cancel('owner-appointment-$id')); notifyListeners(); }
+  void removeAppointment(String id) { _appointments.removeWhere((item) => item.id == id); for (var i=0;i<_treatments.length;i++) { if (_treatments[i].appointmentId==id) _treatments[i]=_treatments[i].copyWith(clearAppointmentId:true); } unawaited(ReminderNotificationService.instance.cancel('owner-appointment-$id')); notifyListeners(); }
   void updateAppointment(Appointment value) {
     final index = _appointments.indexWhere((item) => item.id == value.id);
     if (index < 0) return;
