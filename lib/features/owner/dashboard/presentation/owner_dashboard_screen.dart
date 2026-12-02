@@ -119,7 +119,7 @@ class _OwnerHomeTab extends StatelessWidget {
           const SizedBox(width: AppSpacing.sm),
           Expanded(child: _QuickAction(icon: LucideIcons.heartPulse, label: 'Health', onTap: onViewHealth)),
           const SizedBox(width: AppSpacing.sm),
-          Expanded(child: _QuickAction(icon: LucideIcons.calendarDays, label: 'Appointments', onTap: onViewAppointments)),
+          Expanded(child: _QuickAction(icon: LucideIcons.calendarDays, label: 'Calendar', onTap: onViewAppointments)),
         ]),
         const SizedBox(height: AppSpacing.lg),
         Text('Your pet care', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900)),
