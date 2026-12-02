@@ -59,13 +59,6 @@ class DoctorMoreScreen extends StatelessWidget {
           description: 'Professional details, clinic contact information and services.',
           onTap: () => _open(context, const DoctorPracticeScreen(initialSection: 5)),
         ),
-        const SizedBox(height: AppSpacing.lg),
-        const PaworaCard(
-          child: Text(
-            'Your selected app role is fixed for this installation.',
-            style: TextStyle(color: AppColors.textMuted, height: 1.4),
-          ),
-        ),
       ],
     ),
   );
