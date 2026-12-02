@@ -12,6 +12,7 @@ import '../domain/owner_additional_models.dart';
 import '../../../../core/widgets/app_select_field.dart';
 import '../../../../core/widgets/app_tab_selector.dart';
 import '../../../../core/presentation/status_settings_screen.dart';
+import '../../expenses/presentation/pet_expense_screen.dart';
 
 class OwnerAdditionalScreen extends StatefulWidget {
   const OwnerAdditionalScreen({super.key});
@@ -38,6 +39,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
          items: const [
            AppTabItem(label: 'Reminders', icon: LucideIcons.bell),
            AppTabItem(label: 'Training', icon: LucideIcons.graduationCap),
+           AppTabItem(label: 'Expenses', icon: LucideIcons.wallet),
            AppTabItem(label: 'Emergency', icon: LucideIcons.heartPulse),
            AppTabItem(label: 'Profile', icon: LucideIcons.userRound),
          ],
@@ -45,7 +47,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
          onChanged: (index) => setState(() => tab = index),
        ),
       const SizedBox(height:AppSpacing.md),
-      if(tab==0)_reminders(context,store) else if(tab==1)_training(context,store) else if(tab==2)_emergency(context,store) else _profile(),
+      if(tab==0)_reminders(context,store) else if(tab==1)_training(context,store) else if(tab==2)const PetExpenseScreen() else if(tab==3)_emergency(context,store) else _profile(),
     ]));
   });
 
