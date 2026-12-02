@@ -45,7 +45,7 @@ class AppDateTimeRangeField extends StatelessWidget {
       const SizedBox(height: AppSpacing.xs),
       OutlinedButton.icon(onPressed: () async { final v=await _pick(context,end); if(v!=null && v.isAfter(start)) onChanged(DateTimeRange(start:start,end:v)); },
         icon: const Icon(LucideIcons.calendarCheck,size:17), label: Text('${_date(end)} • ${_time(context,end)}')),
-      if (!end.isAfter(start)) const Padding(padding:EdgeInsets.only(top:4),child:Text('End date and time must be after the start.',style:TextStyle(color:AppColors.danger,fontSize:12))),
+      if (!end.isAfter(start)) const Padding(padding:EdgeInsets.only(top:4),child:Text('End date and time must be after the start.',style:TextStyle(color:AppColors.error,fontSize:12))),
       const Padding(padding:EdgeInsets.only(top:4),child:Text('The end time is calculated automatically. You can also adjust it manually.',style:TextStyle(color:AppColors.textMuted,fontSize:11))),
     ]);
   }
