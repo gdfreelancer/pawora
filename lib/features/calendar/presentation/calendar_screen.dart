@@ -37,8 +37,11 @@ class _CalendarEvent {
 
   bool occursOn(DateTime date) {
     final dayStart = DateTime(date.year, date.month, date.day);
-    final nextDay = dayStart.add(const Duration(days: 1));
-    return start.isBefore(nextDay) && end.isAfter(dayStart);
+    final startDay = DateTime(start.year, start.month, start.day);
+    final endDay = DateTime(end.year, end.month, end.day);
+    // Treatment end dates are inclusive; this also handles legacy date-only
+    // values stored at midnight.
+    return !dayStart.isBefore(startDay) && !dayStart.isAfter(endDay);
   }
 
   bool startsOn(DateTime date) =>
@@ -189,12 +192,15 @@ class _CalendarScreenState extends State<CalendarScreen> {
       TimeOfDay.fromDateTime(value).format(context);
 
   String _eventTimeLabel(BuildContext context, _CalendarEvent event, DateTime day) {
+    final endHasNoTime = event.end.hour == 0 && event.end.minute == 0;
     if (!event.startsOn(day)) {
-      return event.endsOn(day) ? 'Continues • Ends ${_timeLabel(context, event.end)}' : 'Continues all day';
+      if (!event.endsOn(day)) return 'Continues all day';
+      return endHasNoTime ? 'Continues • Ends today' : 'Continues • Ends ${_timeLabel(context, event.end)}';
     }
     if (event.spansMultipleDays) {
       return 'Starts ${_timeLabel(context, event.start)} • Continues';
     }
+    if (endHasNoTime) return 'Starts ${_timeLabel(context, event.start)} • Ends today';
     return '${_timeLabel(context, event.start)} – ${_timeLabel(context, event.end)}';
   }
 
@@ -209,11 +215,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
       final weekStart = _weekStart(_selectedDate);
       final weekDays = List.generate(7, (i) => weekStart.add(Duration(days: i)));
       final weekEvents = events.where((e) => weekDays.any(e.occursOn)).toList();
-      final monthEvents = events.where((e) =>
-        e.start.year == _selectedDate.year && e.start.month == _selectedDate.month ||
-        e.end.year == _selectedDate.year && e.end.month == _selectedDate.month ||
-        e.start.isBefore(DateTime(_selectedDate.year, _selectedDate.month, 1)) &&
-          e.end.isAfter(DateTime(_selectedDate.year, _selectedDate.month, 1))).toList();
+      final monthStart = DateTime(_selectedDate.year, _selectedDate.month, 1);
+      final nextMonth = DateTime(_selectedDate.year, _selectedDate.month + 1, 1);
+      final monthEvents = events.where((event) {
+        final eventStart = _dateOnly(event.start);
+        final eventEnd = _dateOnly(event.end);
+        return eventStart.isBefore(nextMonth) && !eventEnd.isBefore(monthStart);
+      }).toList();
 
       return Scaffold(
         appBar: AppBar(
