@@ -87,7 +87,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           id: appointment.id,
           date: appointment.dateTime,
           title: appointment.title,
-          subtitle: '${patient?.name ?? 'Patient'} • ${TimeOfDay.fromDateTime(appointment.dateTime).format(context)} • ${appointment.status.label}',
+          subtitle: '${patient?.name ?? 'Patient'} • ${TimeOfDay.fromDateTime(appointment.dateTime).format(context)}–${TimeOfDay.fromDateTime(appointment.endDateTime).format(context)} • ${appointment.status.label}',
           type: _CalendarEventType.appointment,
           onOpen: () => Navigator.of(context).push(MaterialPageRoute(
             builder: (_) => DoctorAppointmentDetailScreen(appointmentId: appointment.id))),
@@ -99,7 +99,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           id: entry.id,
           date: entry.date,
           title: entry.title,
-          subtitle: '${patient?.name ?? 'Patient'} • Treatment plan',
+          subtitle: '${patient?.name ?? 'Patient'} • ${TimeOfDay.fromDateTime(entry.date).format(context)}–${TimeOfDay.fromDateTime(entry.endDateTime).format(context)} • Treatment plan',
           type: _CalendarEventType.treatment,
           onOpen: () => Navigator.of(context).push(MaterialPageRoute(
             builder: (_) => DoctorTreatmentDetailScreen(entryId: entry.id))),
@@ -124,7 +124,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           id: appointment.id,
           date: appointment.dateTime,
           title: appointment.type,
-          subtitle: '${pet?.name ?? 'Pet'} • ${TimeOfDay.fromDateTime(appointment.dateTime).format(context)} • ${appointment.statusName ?? appointment.status.name}',
+          subtitle: '${pet?.name ?? 'Pet'} • ${TimeOfDay.fromDateTime(appointment.dateTime).format(context)}–${TimeOfDay.fromDateTime(appointment.endDateTime).format(context)} • ${appointment.statusName ?? appointment.status.name}',
           type: _CalendarEventType.appointment,
           onOpen: () => Navigator.of(context).push(MaterialPageRoute(
             builder: (_) => OwnerAppointmentDetailScreen(appointmentId: appointment.id))),
@@ -136,7 +136,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           id: treatment.id,
           date: treatment.startDate,
           title: treatment.name,
-          subtitle: '${pet?.name ?? 'Pet'} • Treatment plan',
+          subtitle: '${pet?.name ?? 'Pet'} • ${TimeOfDay.fromDateTime(treatment.startDate).format(context)}–${TimeOfDay.fromDateTime(treatment.endDate).format(context)} • Treatment plan',
           type: _CalendarEventType.treatment,
           onOpen: () => Navigator.of(context).push(MaterialPageRoute(
             builder: (_) => OwnerTreatmentDetailScreen(treatmentId: treatment.id))),
