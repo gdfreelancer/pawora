@@ -59,7 +59,7 @@ class HealthStore extends ChangeNotifier {
   }
 
   void _syncTreatmentReminder(Treatment value) {
-    final target = DateTime(value.startDate.year, value.startDate.month, value.startDate.day, 9);
+    final target = value.startDate;
     final scheduledAt = value.reminderCustomAt ?? target.subtract(Duration(minutes: value.reminderLeadMinutes));
     unawaited(ReminderNotificationService.instance.schedule(id: 'owner-treatment-${value.id}', title: 'Treatment plan reminder: ${value.name}', body: 'Your pet treatment plan is scheduled to start.', scheduledAt: scheduledAt, enabled: value.reminderEnabled));
   }
