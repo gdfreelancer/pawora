@@ -10,11 +10,6 @@ class TrainingProgress {
   final String id,petId,topic,notes;
   final int completedSteps;
 }
-class ShopProduct {
-  const ShopProduct({required this.id,required this.name,required this.category,required this.description,required this.price,required this.species});
-  final String id,name,category,description,species;
-  final double price;
-}
 class EmergencyContact {
   EmergencyContact({required this.id,required this.name,required this.phone,required this.type,this.address='',this.notes=''});
   final String id,name,phone,type,address,notes;
