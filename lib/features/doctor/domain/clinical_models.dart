@@ -43,7 +43,7 @@ class DoctorClinicalEntry {
     this.reminderEnabled = true,
     this.reminderLeadMinutes = 30,
     this.reminderCustomAt,
-  });
+  }) : endDateTime = endDateTime ?? date.add(const Duration(minutes: 30));
 
   final String id;
   String patientId;
