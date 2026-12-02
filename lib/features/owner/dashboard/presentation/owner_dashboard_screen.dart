@@ -11,7 +11,7 @@ import '../../pets/presentation/pet_detail_screen.dart';
 import '../../pets/presentation/pet_form_screen.dart';
 import '../../pets/presentation/pet_list_screen.dart';
 import '../../health/presentation/health_tracking_screen.dart';
-import '../../health/presentation/appointments_screen.dart';
+import '../../../calendar/presentation/calendar_screen.dart';
 import '../../additional/presentation/owner_additional_screen.dart';
 
 class OwnerDashboardScreen extends StatefulWidget {
@@ -63,7 +63,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
         onSelectPet: (id) => setState(() => _selectedPetId = id)),
       const PetListScreen(),
       const HealthTrackingScreen(),
-      const AppointmentsScreen(),
+      const CalendarScreen(isDoctor: false),
       const OwnerAdditionalScreen(),
     ]),
     bottomNavigationBar: NavigationBar(
@@ -73,7 +73,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
         NavigationDestination(icon: Icon(LucideIcons.house), label: 'Home'),
         NavigationDestination(icon: Icon(LucideIcons.pawPrint), label: 'My Pets'),
         NavigationDestination(icon: Icon(LucideIcons.heartPulse), label: 'Health'),
-        NavigationDestination(icon: Icon(LucideIcons.calendarDays), label: 'Visits'),
+        NavigationDestination(icon: Icon(LucideIcons.calendarDays), label: 'Calendar'),
         NavigationDestination(icon: Icon(LucideIcons.grid2x2), label: 'More'),
       ],
     ),
