@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import '../../additional/data/owner_additional_store.dart';
 import '../../daily_care/data/daily_care_store.dart';
 import '../../health/data/health_store.dart';
+import '../../expenses/data/pet_expense_store.dart';
 import '../domain/pet.dart';
 
 class PetStore extends ChangeNotifier {
@@ -32,6 +33,7 @@ class PetStore extends ChangeNotifier {
     HealthStore.instance.removePetRecords(id);
     DailyCareStore.instance.removePetRecords(id);
     OwnerAdditionalStore.instance.removePetRecords(id);
+    PetExpenseStore.instance.removePetExpenses(id);
     notifyListeners();
   }
 }
