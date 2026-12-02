@@ -28,7 +28,7 @@ class OwnerAppointmentDetailScreen extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(title: const Text('Appointment details')),
         body: ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
-          _OwnerInfoCard(title: appointment.type, subtitle: _dateTime(context, appointment.dateTime), rows: [
+          _OwnerInfoCard(title: appointment.type, subtitle: '${_dateTime(context, appointment.dateTime)} – ${_dateTime(context, appointment.endDateTime)}', rows: [
             _OwnerInfoRow('Status', appointment.statusName ?? statusLabel(appointment.status)),
             _OwnerInfoRow('Reason / symptoms', _value(appointment.reason)),
             _OwnerInfoRow('Clinic', _value(appointment.clinic)),
@@ -37,7 +37,7 @@ class OwnerAppointmentDetailScreen extends StatelessWidget {
             _OwnerInfoRow('Notes', _value(appointment.notes)),
             _OwnerInfoRow('Reminder', appointment.reminderEnabled ? _reminderLabel(appointment.reminderLeadMinutes, appointment.reminderCustomAt) : 'Disabled'),
           ]),
-          PaworaCard(child: SwitchListTile.adaptive(contentPadding: EdgeInsets.zero, title: const Text('Appointment reminder', style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)), subtitle: const Text('Enable or disable this local notification', style: TextStyle(fontSize: 12, color: AppColors.textMuted)), value: appointment.reminderEnabled, activeTrackColor: AppColors.primary, onChanged: (enabled) => HealthStore.instance.updateAppointment(Appointment(id: appointment.id, petId: appointment.petId, type: appointment.type, dateTime: appointment.dateTime, reason: appointment.reason, clinic: appointment.clinic, vetName: appointment.vetName, fee: appointment.fee, notes: appointment.notes, status: appointment.status, statusName: appointment.statusName, reminderEnabled: enabled, reminderLeadMinutes: appointment.reminderLeadMinutes, reminderCustomAt: appointment.reminderCustomAt)))),
+          PaworaCard(child: SwitchListTile.adaptive(contentPadding: EdgeInsets.zero, title: const Text('Appointment reminder', style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)), subtitle: const Text('Enable or disable this local notification', style: TextStyle(fontSize: 12, color: AppColors.textMuted)), value: appointment.reminderEnabled, activeTrackColor: AppColors.primary, onChanged: (enabled) => HealthStore.instance.updateAppointment(Appointment(id: appointment.id, petId: appointment.petId, type: appointment.type, dateTime: appointment.dateTime, endDateTime: appointment.endDateTime, reason: appointment.reason, clinic: appointment.clinic, vetName: appointment.vetName, fee: appointment.fee, notes: appointment.notes, status: appointment.status, statusName: appointment.statusName, reminderEnabled: enabled, reminderLeadMinutes: appointment.reminderLeadMinutes, reminderCustomAt: appointment.reminderCustomAt)))),
           const SizedBox(height: AppSpacing.md),
           const SizedBox(height: AppSpacing.lg),
           _OwnerSection(title: 'Pet', count: pet?.name ?? 'Unavailable'),
