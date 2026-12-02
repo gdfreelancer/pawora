@@ -248,7 +248,7 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
             _field(_notes, 'Notes', lines: 3),
             AppSelectField<String>(label: 'Treatment status', value: _status, items: const ['Active', 'On hold', 'Completed', 'Discontinued'], itemLabel: (v) => v, onChanged: (v) => setState(() => _status = v)),
             const SizedBox(height: AppSpacing.sm),
-            RecordReminderField(value: RecordReminder(enabled: _reminderEnabled, leadMinutes: _reminderLeadMinutes, customAt: _reminderCustomAt), targetLabel: 'treatment date (9:00 AM)', onChanged: (v) => setState(() { _reminderEnabled = v.enabled; _reminderLeadMinutes = v.leadMinutes ?? _reminderLeadMinutes; _reminderCustomAt = v.customAt; })),
+            RecordReminderField(value: RecordReminder(enabled: _reminderEnabled, leadMinutes: _reminderLeadMinutes, customAt: _reminderCustomAt), targetLabel: 'follow-up date, or record date at 9:00 AM', onChanged: (v) => setState(() { _reminderEnabled = v.enabled; _reminderLeadMinutes = v.leadMinutes ?? _reminderLeadMinutes; _reminderCustomAt = v.customAt; })),
             const SizedBox(height: AppSpacing.md),
           ],
           if (_isRecord) ...[
