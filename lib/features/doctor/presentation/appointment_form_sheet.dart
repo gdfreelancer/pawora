@@ -10,6 +10,7 @@ import '../domain/doctor_models.dart';
 import '../../../core/notifications/record_reminder.dart';
 import '../../../core/notifications/reminder_settings_store.dart';
 import '../../../core/widgets/record_reminder_field.dart';
+import '../../../core/widgets/app_date_time_range_field.dart';
 
 class AppointmentFormSheet extends StatefulWidget {
   const AppointmentFormSheet({super.key, required this.patients, this.appointment});
@@ -32,6 +33,7 @@ class _AppointmentFormSheetState extends State<AppointmentFormSheet> {
   late final TextEditingController _reason;
   late final TextEditingController _notes;
   late DateTime _dateTime;
+  late DateTime _endDateTime;
   int _duration = 30;
   bool _reminderEnabled = true;
   int _reminderLeadMinutes = 30;
@@ -46,7 +48,8 @@ class _AppointmentFormSheetState extends State<AppointmentFormSheet> {
     _reason = TextEditingController(text: a?.reason ?? '');
     _notes = TextEditingController(text: a?.notes ?? '');
     _dateTime = a?.dateTime ?? DateTime.now().add(const Duration(hours: 1));
-    _duration = a?.durationMinutes ?? 30;
+    _duration = a?.durationMinutes ?? ReminderSettingsStore.instance.defaultLeadMinutes;
+    _endDateTime = a?.endDateTime ?? _dateTime.add(Duration(minutes: _duration));
     _reminderEnabled = a?.reminderEnabled ?? ReminderSettingsStore.instance.appointmentDefault;
     _reminderLeadMinutes = a?.reminderLeadMinutes ?? ReminderSettingsStore.instance.defaultLeadMinutes;
     _reminderCustomAt = a?.reminderCustomAt;
@@ -75,7 +78,7 @@ class _AppointmentFormSheetState extends State<AppointmentFormSheet> {
     Navigator.pop(context, DoctorAppointment(
       id: old?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
       patientId: _patientId, title: _title.text.trim(), dateTime: _dateTime,
-      durationMinutes: _duration, reason: _reason.text.trim(), notes: _notes.text.trim(),
+      durationMinutes: _endDateTime.difference(_dateTime).inMinutes, reason: _reason.text.trim(), notes: _notes.text.trim(),
       status: old?.status ?? DoctorAppointmentStatus.scheduled,
       statusName: old?.statusName,
       reminderEnabled: _reminderEnabled,
@@ -105,15 +108,12 @@ class _AppointmentFormSheetState extends State<AppointmentFormSheet> {
         const SizedBox(height: AppSpacing.sm),
         TextFormField(controller: _reason, decoration: _dec('Reason / concern'), maxLines: 2),
         const SizedBox(height: AppSpacing.sm),
-        OutlinedButton.icon(onPressed: _pickDateTime,
-          icon: const Icon(LucideIcons.calendarClock, size: 18),
-          label: Text('${_dateTime.day}/${_dateTime.month}/${_dateTime.year}  •  ${TimeOfDay.fromDateTime(_dateTime).format(context)}')),
-        const SizedBox(height: AppSpacing.sm),
-        AppSelectField<int>(
-          label: 'Duration', value: _duration, items: const [15, 30, 45, 60, 90],
-          itemLabel: (minutes) => '$minutes minutes',
-          onChanged: (v) => setState(() => _duration = v),
-        ),
+        AppDateTimeRangeField(start: _dateTime, end: _endDateTime,
+          onChanged: (range) => setState(() {
+            _dateTime = range.start;
+            _endDateTime = range.end;
+            _duration = range.end.difference(range.start).inMinutes;
+          })),
         const SizedBox(height: AppSpacing.sm),
         TextFormField(controller: _notes, decoration: _dec('Notes'), maxLines: 2),
         const SizedBox(height: AppSpacing.md),
