@@ -20,6 +20,9 @@ class _RecordReminderFieldState extends State<RecordReminderField> {
   Widget build(BuildContext context) {
     final settings = ReminderSettingsStore.instance;
     final selected = widget.value.customAt == null ? widget.value.leadMinutes ?? settings.defaultLeadMinutes : customValue;
+    final options = [...settings.preferredLeadTimes];
+    if (widget.value.customAt == null && !options.contains(selected)) options.add(selected);
+    options.add(customValue);
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(color: AppColors.surfaceSoft, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
@@ -39,7 +42,7 @@ class _RecordReminderFieldState extends State<RecordReminderField> {
           AppSelectField<int>(
             label: 'Reminder time',
             value: selected,
-            items: [...{...settings.preferredLeadTimes, if (widget.value.customAt == null) widget.value.leadMinutes ?? settings.defaultLeadMinutes, customValue}],
+            items: options,
             itemLabel: (minutes) => minutes == customValue ? 'Custom date & time' : _leadLabel(minutes),
             onChanged: (minutes) async {
               if (minutes == customValue) {
