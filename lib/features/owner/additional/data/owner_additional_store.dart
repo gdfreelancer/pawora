@@ -8,14 +8,10 @@ class OwnerAdditionalStore extends ChangeNotifier {
   final List<CareReminder> _reminders = [];
   final List<TrainingProgress> _training = [];
   final List<EmergencyContact> _contacts = [];
-  final Set<String> _wishlist = {};
-  final Set<String> _cart = {};
 
   List<CareReminder> get reminders => List.unmodifiable(_reminders);
   List<TrainingProgress> get training => List.unmodifiable(_training);
   List<EmergencyContact> get contacts => List.unmodifiable(_contacts);
-  Set<String> get wishlist => Set.unmodifiable(_wishlist);
-  Set<String> get cart => Set.unmodifiable(_cart);
 
   void addReminder(CareReminder value) { _reminders.add(value); notifyListeners(); }
   void toggleReminder(String id) {
@@ -39,17 +35,8 @@ class OwnerAdditionalStore extends ChangeNotifier {
   void updateContact(EmergencyContact value) { final i = _contacts.indexWhere((item) => item.id == value.id); if (i < 0) return; _contacts[i] = value; notifyListeners(); }
   void removeContact(String id) { _contacts.removeWhere((item) => item.id == id); notifyListeners(); }
   void removeTraining(String petId, String topic) { _training.removeWhere((item) => item.petId == petId && item.topic == topic); notifyListeners(); }
-  void toggleWishlist(String id) {
-    _wishlist.contains(id) ? _wishlist.remove(id) : _wishlist.add(id);
-    notifyListeners();
-  }
-  void toggleCart(String id) {
-    _cart.contains(id) ? _cart.remove(id) : _cart.add(id);
-    notifyListeners();
-  }
-
   /// Removes pet-specific reminders and training progress.
-  /// Emergency contacts and shop selections are intentionally not pet-scoped.
+  /// Emergency contacts are intentionally not pet-scoped.
   void removePetRecords(String petId) {
     final before = _reminders.length + _training.length;
     _reminders.removeWhere((item) => item.petId == petId);
