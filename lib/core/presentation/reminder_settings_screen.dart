@@ -33,8 +33,7 @@ class _ReminderSettingsScreenState extends State<ReminderSettingsScreen> {
       useSafeArea: true,
       showDragHandle: true,
       backgroundColor: AppColors.surface,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setSheetState) => Padding(
+      builder: (ctx) => Padding(
           padding: EdgeInsets.fromLTRB(
             AppSpacing.lg,
             AppSpacing.md,
@@ -116,7 +115,6 @@ class _ReminderSettingsScreenState extends State<ReminderSettingsScreen> {
               ],
             ),
           ),
-        ),
       ),
     );
 
