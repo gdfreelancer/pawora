@@ -96,6 +96,9 @@ class DoctorAppointment {
     this.notes = '',
     this.status = DoctorAppointmentStatus.scheduled,
     this.statusName,
+    this.reminderEnabled = true,
+    this.reminderLeadMinutes = 30,
+    this.reminderCustomAt,
   });
 
   final String id;
@@ -107,4 +110,7 @@ class DoctorAppointment {
   String notes;
   DoctorAppointmentStatus status;
   String? statusName;
+  bool reminderEnabled;
+  int reminderLeadMinutes;
+  DateTime? reminderCustomAt;
 }
