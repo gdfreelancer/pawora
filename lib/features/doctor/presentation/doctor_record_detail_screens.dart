@@ -38,6 +38,7 @@ class DoctorAppointmentDetailScreen extends StatelessWidget {
             _DetailRow('Duration', '${appointment.durationMinutes} minutes'),
             _DetailRow('Reason / concern', _value(appointment.reason)),
             _DetailRow('Notes', _value(appointment.notes)),
+            _DetailRow('Reminder', appointment.reminderEnabled ? _reminderLabel(appointment.reminderLeadMinutes, appointment.reminderCustomAt) : 'Disabled'),
           ]),
           const SizedBox(height: AppSpacing.lg),
           _Section(title: 'Patient', count: patient == null ? 'Unavailable' : patient.name),
@@ -92,6 +93,7 @@ class DoctorTreatmentDetailScreen extends StatelessWidget {
             _DetailRow('Milestones', _value(entry.milestones)),
             _DetailRow('Follow-up', entry.followUpDate == null ? 'Not scheduled' : '${entry.followUpDate!.day}/${entry.followUpDate!.month}/${entry.followUpDate!.year}'),
             _DetailRow('Notes', _value(entry.notes)),
+            _DetailRow('Reminder', entry.reminderEnabled ? _reminderLabel(entry.reminderLeadMinutes, entry.reminderCustomAt) : 'Disabled'),
           ]),
           const SizedBox(height: AppSpacing.lg),
           _Section(title: 'Patient', count: patient == null ? 'Unavailable' : patient.name),
@@ -162,6 +164,7 @@ class _LinkedCard extends StatelessWidget {
 }
 
 String _value(String value) => value.trim().isEmpty ? 'Not added' : value;
+String _reminderLabel(int minutes, DateTime? custom) => custom != null ? 'Enabled • ${custom.day}/${custom.month}/${custom.year} at ${custom.hour.toString().padLeft(2, '0')}:${custom.minute.toString().padLeft(2, '0')}' : 'Enabled • $minutes minutes before';
 String _dateTime(BuildContext context, DateTime value) => '${value.day}/${value.month}/${value.year} • ${TimeOfDay.fromDateTime(value).format(context)}';
 
 void _openPatient(BuildContext context, String id) {
