@@ -179,7 +179,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           title: const Text('Calendar'),
           actions: [
             IconButton(tooltip: 'Choose date', onPressed: _pickDate,
-              icon: const Icon(LucideIcons.calendarSearch, color: AppColors.primary)),
+              icon: const Icon(LucideIcons.calendarDays, color: AppColors.primary)),
             IconButton(tooltip: 'Go to today', onPressed: () => setState(() => _selectedDate = DateTime.now()),
               icon: const Icon(LucideIcons.calendarCheck, color: AppColors.primary)),
             const SizedBox(width: AppSpacing.xs),
@@ -300,7 +300,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
       for (var row = 0; row < cells ~/ 7; row++)
         Padding(padding: const EdgeInsets.only(bottom: 5), child: Row(children: [
           for (var col = 0; col < 7; col++)
-            Expanded(child: _monthDayCell(offset + row * 7 + col - 1, days, events)),
+            Expanded(child: _monthDayCell(row * 7 + col - offset + 1, days, events)),
         ])),
     ]));
   }
@@ -384,7 +384,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             color: color, borderRadius: BorderRadius.circular(5))),
           const SizedBox(width: AppSpacing.sm),
           Container(width: 38, height: 38, decoration: BoxDecoration(
-            color: color.withValues(alpha: .10), borderRadius: BorderRadius.circular(12)),
+            color: color.withOpacity(.10), borderRadius: BorderRadius.circular(12)),
             child: Icon(icon, color: color, size: 19)),
           const SizedBox(width: AppSpacing.sm),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
