@@ -35,7 +35,7 @@ class DoctorMoreScreen extends StatelessWidget {
         _MoreItem(
           icon: LucideIcons.listChecks,
           title: 'Settings',
-          description: 'Manage appointment and treatment status options.',
+          description: 'Manage statuses, reminder defaults, preferred times and pet profile options.',
           onTap: () => _open(context, const StatusSettingsScreen()),
         ),
         const SizedBox(height: AppSpacing.sm),
