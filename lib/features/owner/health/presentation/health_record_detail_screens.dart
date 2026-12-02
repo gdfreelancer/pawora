@@ -23,7 +23,7 @@ class OwnerAppointmentDetailScreen extends StatelessWidget {
       final appointment = HealthStore.instance.appointments.where((a) => a.id == appointmentId).firstOrNull;
       if (appointment == null) return const Scaffold(body: Center(child: Text('Appointment not found')));
       final pet = PetStore.instance.pets.where((p) => p.id == appointment.petId).firstOrNull;
-      final treatments = HealthStore.instance.treatments.where((t) => t.petId == appointment.petId && (t.appointmentId == appointment.id || t.appointmentId == null)).toList()
+      final treatments = HealthStore.instance.treatments.where((t) => t.petId == appointment.petId && t.appointmentId == appointment.id).toList()
         ..sort((a,b) => b.startDate.compareTo(a.startDate));
       return Scaffold(
         appBar: AppBar(title: const Text('Appointment details')),
@@ -78,7 +78,7 @@ class OwnerTreatmentDetailScreen extends StatelessWidget {
       final treatment = HealthStore.instance.treatments.where((t) => t.id == treatmentId).firstOrNull;
       if (treatment == null) return const Scaffold(body: Center(child: Text('Treatment plan not found')));
       final pet = PetStore.instance.pets.where((p) => p.id == treatment.petId).firstOrNull;
-      final appointments = HealthStore.instance.appointments.where((a) => a.petId == treatment.petId).toList()
+      final appointments = HealthStore.instance.appointments.where((a) => a.petId == treatment.petId && (treatment.appointmentId == null || a.id == treatment.appointmentId)).toList()
         ..sort((a,b) => b.dateTime.compareTo(a.dateTime));
       return Scaffold(
         appBar: AppBar(title: const Text('Treatment plan details')),
@@ -182,6 +182,5 @@ Future<void> _editTreatmentFromAppointment(BuildContext context,Treatment treatm
   if(value!=null) HealthStore.instance.updateTreatment(value);
 }
 Future<void> _deleteTreatmentFromAppointment(BuildContext context,Treatment treatment) async {
-  final confirmed=await AppDeleteConfirmation.show(context,title:'Delete treatment plan?',message:'Delete this treatment plan and its linked reminder?');
-  if(confirmed) HealthStore.instance.removeTreatment(treatment.id);
+  HealthStore.instance.removeTreatment(treatment.id);
 }
