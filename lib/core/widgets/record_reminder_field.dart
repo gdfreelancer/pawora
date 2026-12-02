@@ -43,7 +43,7 @@ class _RecordReminderFieldState extends State<RecordReminderField> {
             label: 'Reminder time',
             value: selected,
             items: options,
-            itemLabel: (minutes) => minutes == customValue ? 'Custom date & time' : _leadLabel(minutes),
+            itemLabel: (minutes) => minutes == customValue ? 'Custom date & time' : '${settings.labelFor(minutes)} (${_leadLabel(minutes)})',
             onChanged: (minutes) async {
               if (minutes == customValue) {
                 final date = await _pickCustomDateTime(context, widget.value.customAt);
