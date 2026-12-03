@@ -58,7 +58,7 @@ class _BudgetFormState extends State<_BudgetForm>{
     const SizedBox(height:AppSpacing.md),
     AppSelectField<String>(label:'Budget for',value:_pet,items:['all',...widget.pets.map((p)=>p.id)],itemLabel:(id)=>id=='all'?'All pets':widget.pets.firstWhere((p)=>p.id==id).name,onChanged:(v)=>setState(()=>_pet=v)),
     const SizedBox(height:AppSpacing.md),
-    TextFormField(controller:_amount,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:const InputDecoration(labelText:'Monthly budget (${OwnerProfileStore.instance.currencySymbol})',prefixText:'${OwnerProfileStore.instance.currencySymbol} '),validator:(v){final n=double.tryParse(v??'');return n==null||n<=0?'Enter an amount greater than zero':null;}),
+    TextFormField(controller:_amount,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:InputDecoration(labelText:'Monthly budget (${OwnerProfileStore.instance.currencySymbol})',prefixText:'${OwnerProfileStore.instance.currencySymbol} '),validator:(v){final n=double.tryParse(v??'');return n==null||n<=0?'Enter an amount greater than zero':null;}),
     const SizedBox(height:AppSpacing.md),
     SizedBox(width:double.infinity,child:ElevatedButton(onPressed:_save,child:const Text('Save budget'))),
   ])));
