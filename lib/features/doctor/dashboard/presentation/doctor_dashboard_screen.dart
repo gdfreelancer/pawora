@@ -166,7 +166,10 @@ class _PatientsTab extends StatelessWidget {
     final patients = DoctorStore.instance.patients.where((p) {
       final q = query.toLowerCase();
       return p.name.toLowerCase().contains(q) || p.ownerName.toLowerCase().contains(q) ||
-        p.breed.toLowerCase().contains(q) || p.speciesLabel.toLowerCase().contains(q);
+        p.breed.toLowerCase().contains(q) || p.speciesLabel.toLowerCase().contains(q) ||
+        p.microchip.toLowerCase().contains(q) || p.ownerPhone.toLowerCase().contains(q) ||
+        p.ownerEmail.toLowerCase().contains(q) || p.color.toLowerCase().contains(q) ||
+        p.allergies.toLowerCase().contains(q) || p.medicalNotes.toLowerCase().contains(q);
     }).toList();
     return ListView(padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 100), children: [
       Text('Patients', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
@@ -174,7 +177,7 @@ class _PatientsTab extends StatelessWidget {
       const Text('Manage patient profiles and guardian details.', style: TextStyle(color: AppColors.textMuted)),
       const SizedBox(height: AppSpacing.md),
       TextField(onChanged: onQuery, decoration: InputDecoration(
-        hintText: 'Search pet, breed or owner', prefixIcon: const Icon(LucideIcons.search, color: AppColors.primary),
+        hintText: 'Search pet, owner, phone, microchip or condition', prefixIcon: const Icon(LucideIcons.search, color: AppColors.primary),
         filled: true, fillColor: AppColors.surface,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: AppColors.border)),
         enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: const BorderSide(color: AppColors.border)),
