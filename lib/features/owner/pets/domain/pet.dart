@@ -1,4 +1,8 @@
 enum PetSpecies { dog, cat, horse, other }
+enum PetLifecycleStatus { active, deceased, rehomed, archived }
+extension PetLifecycleStatusLabel on PetLifecycleStatus {
+  String get label => switch (this) { PetLifecycleStatus.active => 'Active', PetLifecycleStatus.deceased => 'Deceased', PetLifecycleStatus.rehomed => 'Rehomed', PetLifecycleStatus.archived => 'Archived' };
+}
 
 extension PetSpeciesLabel on PetSpecies {
   String get label => switch (this) {
@@ -50,7 +54,7 @@ class Pet {
   String color;
   String microchip;
   String notes;
-  String? imagePath;
+  String? imagePath;\n  String allergies;\n  String chronicConditions;\n  PetLifecycleStatus status;\n  int get profileCompleteness {\n    final checks = [name.isNotEmpty, breed.isNotEmpty, dateOfBirth != null, weightKg != null, color.isNotEmpty, microchip.isNotEmpty, allergies.isNotEmpty || chronicConditions.isNotEmpty];\n    return (checks.where((value) => value).length * 100 / checks.length).round();\n  }
 
   int? get ageInYears {
     final dob = dateOfBirth;
