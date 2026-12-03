@@ -3,7 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pawora_card.dart';
-import '../..//pets/data/pet_store.dart';
+import '../../pets/data/pet_store.dart';
 import '../../pets/domain/pet.dart';
 import '../../pets/presentation/pet_detail_screen.dart';
 import '../../health/data/health_store.dart';
