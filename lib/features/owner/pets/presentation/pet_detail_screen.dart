@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:printing/printing.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -42,6 +44,7 @@ class _PetDetailScreenState extends State<PetDetailScreen> {
       actions: [
         IconButton(onPressed: () => _edit(context), tooltip: 'Edit pet',
           icon: const Icon(LucideIcons.pencil, color: AppColors.primary)),
+        IconButton(onPressed: _exportHealthReport, tooltip: 'Export health report', icon: const Icon(LucideIcons.fileText, color: AppColors.primary)),
         IconButton(onPressed: () => _confirmDelete(context), tooltip: 'Delete pet',
           icon: const Icon(LucideIcons.trash2, color: AppColors.error)),
       ],
@@ -119,6 +122,40 @@ class _PetDetailScreenState extends State<PetDetailScreen> {
     ]),
   );
 
+
+  Future<void> _exportHealthReport() async {
+    final appointments = HealthStore.instance.appointments.where((item) => item.petId == pet.id).toList();
+    final treatments = HealthStore.instance.treatments.where((item) => item.petId == pet.id).toList();
+    final vaccinations = HealthStore.instance.vaccinations.where((item) => item.petId == pet.id).toList();
+    final records = HealthStore.instance.records.where((item) => item.petId == pet.id).toList();
+    final weights = HealthStore.instance.weights.where((item) => item.petId == pet.id).toList();
+    final vitals = HealthStore.instance.vitals.where((item) => item.petId == pet.id).toList();
+    final rows = <List<String>>[
+      ...appointments.map((e) => ['Appointment', _reportDate(e.dateTime), '${e.type} • ${e.reason} • ${e.statusName ?? e.status.name}']),
+      ...treatments.map((e) => ['Treatment', _reportDate(e.startDate), '${e.name} • ${e.dosage} • ${e.frequency}']),
+      ...vaccinations.map((e) => ['Vaccination', _reportDate(e.administeredOn), '${e.name} • next due: ${e.nextDue == null ? 'Not scheduled' : _reportDate(e.nextDue!)}']),
+      ...records.map((e) => ['Medical record', _reportDate(e.date), '${e.title} • ${e.diagnosis}']),
+      ...weights.map((e) => ['Weight', _reportDate(e.date), '${e.kg.toStringAsFixed(1)} kg']),
+      ...vitals.map((e) => ['Observation', _reportDate(e.date), [if (e.temperatureC != null) '${e.temperatureC} °C', if (e.heartRate != null) '${e.heartRate} bpm', if (e.respiratoryRate != null) '${e.respiratoryRate} breaths/min', e.notes].where((value) => value.isNotEmpty).join(' • ')]),
+    ];
+    final document = pw.Document();
+    document.addPage(pw.MultiPage(build: (context) => [
+      pw.Header(level: 0, child: pw.Text('Pawora • ${pet.name} Health Report')),
+      pw.Text('${pet.speciesLabel} • ${pet.breed} • ${pet.gender} • ${pet.ageLabel}'),
+      pw.SizedBox(height: 8),
+      pw.Text('Allergies: ${pet.allergies.isEmpty ? 'None recorded' : pet.allergies}'),
+      pw.Text('Chronic conditions: ${pet.chronicConditions.isEmpty ? 'None recorded' : pet.chronicConditions}'),
+      pw.Text('Generated: ${_reportDate(DateTime.now())}'),
+      pw.SizedBox(height: 16),
+      if (rows.isEmpty) pw.Text('No health records have been added for this pet yet.')
+      else pw.TableHelper.fromTextArray(headers: ['Record type', 'Date', 'Details'], data: rows),
+      pw.SizedBox(height: 12),
+      pw.Text('This report is a summary of information entered in Pawora and is not a veterinary diagnosis.'),
+    ]));
+    await Printing.layoutPdf(onLayout: (_) async => document.save());
+  }
+
+  String _reportDate(DateTime value) => '${value.day.toString().padLeft(2, '0')}/${value.month.toString().padLeft(2, '0')}/${value.year}';
 
   Future<void> _addAppointment(BuildContext context) async {
     final value=await showOwnerAppointmentForm(context,initialPetId:pet.id);
