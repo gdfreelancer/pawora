@@ -1,4 +1,6 @@
-import 'dart:async';\nimport 'package:flutter/foundation.dart';\nimport '../../../../core/notifications/reminder_notification_service.dart';
+import 'dart:async';
+import 'package:flutter/foundation.dart';
+import '../../../../core/notifications/reminder_notification_service.dart';
 import '../domain/owner_additional_models.dart';
 
 class OwnerAdditionalStore extends ChangeNotifier {
@@ -21,7 +23,16 @@ class OwnerAdditionalStore extends ChangeNotifier {
     notifyListeners();
   }
   void updateReminder(CareReminder value) { final i = _reminders.indexWhere((item) => item.id == value.id); if (i < 0) return; _reminders[i] = value; _syncReminder(value); notifyListeners(); }
-  void removeReminder(String id) { _reminders.removeWhere((item) => item.id == id); unawaited(ReminderNotificationService.instance.cancel('owner-care-\${id}')); notifyListeners(); }\n  void snoozeReminder(String id, Duration duration) {\n    final index = _reminders.indexWhere((item) => item.id == id);\n    if (index < 0 || _reminders[index].completed) return;\n    final updated = _reminders[index].copyWith(dueAt: DateTime.now().add(duration));\n    _reminders[index] = updated; _syncReminder(updated); notifyListeners();\n  }\n  void _syncReminder(CareReminder value) {\n    unawaited(ReminderNotificationService.instance.schedule(id: 'owner-care-\${value.id}', title: value.title, body: '\${value.category} reminder for your pet', scheduledAt: value.dueAt, enabled: !value.completed));\n  }
+  void removeReminder(String id) { _reminders.removeWhere((item) => item.id == id); unawaited(ReminderNotificationService.instance.cancel('owner-care-${id}')); notifyListeners(); }
+  void snoozeReminder(String id, Duration duration) {
+    final index = _reminders.indexWhere((item) => item.id == id);
+    if (index < 0 || _reminders[index].completed) return;
+    final updated = _reminders[index].copyWith(dueAt: DateTime.now().add(duration));
+    _reminders[index] = updated; _syncReminder(updated); notifyListeners();
+  }
+  void _syncReminder(CareReminder value) {
+    unawaited(ReminderNotificationService.instance.schedule(id: 'owner-care-${value.id}', title: value.title, body: '${value.category} reminder for your pet', scheduledAt: value.dueAt, enabled: !value.completed));
+  }
   void saveTraining(TrainingProgress value) {
     final index = _training.indexWhere((item) => item.petId == value.petId && item.topic == value.topic);
     if (index < 0) {
@@ -39,7 +50,8 @@ class OwnerAdditionalStore extends ChangeNotifier {
   /// Emergency contacts are intentionally not pet-scoped.
   void removePetRecords(String petId) {
     final before = _reminders.length + _training.length;
-    for (final item in _reminders.where((item) => item.petId == petId)) { unawaited(ReminderNotificationService.instance.cancel('owner-care-\${item.id}')); }\n    _reminders.removeWhere((item) => item.petId == petId);
+    for (final item in _reminders.where((item) => item.petId == petId)) { unawaited(ReminderNotificationService.instance.cancel('owner-care-${item.id}')); }
+    _reminders.removeWhere((item) => item.petId == petId);
     _training.removeWhere((item) => item.petId == petId);
     final after = _reminders.length + _training.length;
     if (before != after) notifyListeners();
