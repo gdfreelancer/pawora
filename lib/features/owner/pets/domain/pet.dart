@@ -1,7 +1,13 @@
 enum PetSpecies { dog, cat, horse, other }
 enum PetLifecycleStatus { active, deceased, rehomed, archived }
+
 extension PetLifecycleStatusLabel on PetLifecycleStatus {
-  String get label => switch (this) { PetLifecycleStatus.active => 'Active', PetLifecycleStatus.deceased => 'Deceased', PetLifecycleStatus.rehomed => 'Rehomed', PetLifecycleStatus.archived => 'Archived' };
+  String get label => switch (this) {
+    PetLifecycleStatus.active => 'Active',
+    PetLifecycleStatus.deceased => 'Deceased',
+    PetLifecycleStatus.rehomed => 'Rehomed',
+    PetLifecycleStatus.archived => 'Archived',
+  };
 }
 
 extension PetSpeciesLabel on PetSpecies {
@@ -40,6 +46,9 @@ class Pet {
     this.notes = '',
     this.imagePath,
     this.speciesName,
+    this.allergies = '',
+    this.chronicConditions = '',
+    this.status = PetLifecycleStatus.active,
   });
 
   final String id;
@@ -58,8 +67,17 @@ class Pet {
   String allergies;
   String chronicConditions;
   PetLifecycleStatus status;
+
   int get profileCompleteness {
-    final checks = [name.isNotEmpty, breed.isNotEmpty, dateOfBirth != null, weightKg != null, color.isNotEmpty, microchip.isNotEmpty, allergies.isNotEmpty || chronicConditions.isNotEmpty];
+    final checks = [
+      name.trim().isNotEmpty,
+      breed.trim().isNotEmpty,
+      dateOfBirth != null,
+      weightKg != null,
+      color.trim().isNotEmpty,
+      microchip.trim().isNotEmpty,
+      allergies.trim().isNotEmpty || chronicConditions.trim().isNotEmpty,
+    ];
     return (checks.where((value) => value).length * 100 / checks.length).round();
   }
 
@@ -75,8 +93,14 @@ class Pet {
   String get ageLabel {
     final dob = dateOfBirth;
     if (dob == null) return 'Age not added';
-    final months = (DateTime.now().year - dob.year) * 12 + DateTime.now().month - dob.month;
-    if (months < 12) return '${months < 0 ? 0 : months} months old';
-    return '${ageInYears ?? 0} years old';
+    final now = DateTime.now();
+    var months = (now.year - dob.year) * 12 + now.month - dob.month;
+    if (now.day < dob.day) months--;
+    if (months < 0) months = 0;
+    final years = months ~/ 12;
+    final remainingMonths = months % 12;
+    if (years == 0) return '$remainingMonths months old';
+    if (remainingMonths == 0) return '$years ${years == 1 ? 'year' : 'years'} old';
+    return '$years ${years == 1 ? 'year' : 'years'} $remainingMonths ${remainingMonths == 1 ? 'month' : 'months'} old';
   }
 }
