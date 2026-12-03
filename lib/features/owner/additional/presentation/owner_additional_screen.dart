@@ -105,7 +105,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
           const SizedBox(height:4),Text(_dateTime(e.dueAt)+' • '+e.repeat,style:const TextStyle(fontSize:12,color:AppColors.text)),
           if(e.notes.isNotEmpty)Text(e.notes,style:const TextStyle(fontSize:12,color:AppColors.textMuted)),
           if(overdue)const Text('Overdue',style:TextStyle(color:AppColors.error,fontWeight:FontWeight.w800,fontSize:11)),
-          if(!e.completed)TextButton.icon(onPressed:()=>s.snoozeReminder(e.id,const Duration(hours:1)),icon:const Icon(LucideIcons.alarmClock,size:15),label:const Text('Snooze 1 hour')),
+          if(!e.completed)TextButton.icon(onPressed:()=>s.snoozeReminder(e.id,const Duration(hours:1)),icon:const Icon(LucideIcons.bellRing,size:15),label:const Text('Snooze 1 hour')),
         ])),
         AppRecordActions(onEdit:()=>_showForm(c,_ReminderForm(pets:pets,existing:e),existing:e),onDelete:()=>s.removeReminder(e.id)),
       ])));}),
