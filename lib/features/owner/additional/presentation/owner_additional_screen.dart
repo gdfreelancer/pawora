@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -148,6 +149,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
       ...s.contacts.map((e)=>Padding(padding:const EdgeInsets.only(bottom:8),child:PaworaCard(child:Row(children:[
         const CircleAvatar(backgroundColor:AppColors.primarySoft,child:Icon(LucideIcons.phone,color:AppColors.primary)),
         const SizedBox(width:10),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(e.name,style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),Text(e.type+' • '+e.phone,style:const TextStyle(fontSize:12,color:AppColors.textMuted)),if(e.address.isNotEmpty)Text(e.address,style:const TextStyle(fontSize:12,color:AppColors.textMuted)),if(e.notes.isNotEmpty)Text(e.notes,style:const TextStyle(fontSize:12,color:AppColors.textMuted))])),
+        IconButton(tooltip:'Copy phone number',onPressed:()async{await Clipboard.setData(ClipboardData(text:e.phone));if(c.mounted)ScaffoldMessenger.of(c).showSnackBar(const SnackBar(content:Text('Phone number copied.')));},icon:const Icon(LucideIcons.copy,color:AppColors.primary,size:18)),
         AppRecordActions(onEdit:()=>_showForm(c,_ContactForm(existing:e),existing:e),onDelete:()=>s.removeContact(e.id)),
       ])))),
       const SizedBox(height:AppSpacing.md),const Text('First-aid quick guidance',style:TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),
