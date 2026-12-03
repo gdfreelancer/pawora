@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#31A9F5"/><stop offset="1" stop-color="#0750B8"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#27D2AD"/><stop offset="1" stop-color="#079A91"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#FFFDF9"/>
+  <g fill="url(#blue)">
+    <ellipse cx="145" cy="130" rx="39" ry="49" transform="rotate(-24 145 130)"/>
+    <ellipse cx="224" cy="91" rx="39" ry="49" transform="rotate(-8 224 91)"/>
+    <ellipse cx="303" cy="91" rx="39" ry="49" transform="rotate(8 303 91)"/>
+    <ellipse cx="382" cy="130" rx="39" ry="49" transform="rotate(24 382 130)"/>
+    <path d="M256 150c-75 0-139 59-139 133 0 70 62 125 139 125s139-55 139-125c0-74-64-133-139-133z"/>
+  </g>
+  <circle cx="256" cy="92" r="37" fill="#0875D8"/>
+  <path d="M246 69h20v13h13v20h-13v13h-20V102h-13V82h13z" fill="#fff"/>
+  <path d="M93 351c28 49 85 75 163 75s135-26 163-75" fill="none" stroke="url(#teal)" stroke-width="16" stroke-linecap="round"/>
+  <g>
+    <path d="M112 267c-16-31-3-80 29-96 15-8 31-3 43 9 14-17 38-25 63-17 34 10 52 44 48 83-4 49-41 85-91 85-44 0-78-24-92-64z" fill="#F5A33B"/>
+    <path d="M119 222c-24-22-22-58-1-78 24 4 38 21 44 43" fill="#E98B2C"/>
+    <path d="M262 222c21-22 22-58 1-78-24 4-38 21-44 43" fill="#E98B2C"/>
+    <ellipse cx="196" cy="253" rx="57" ry="52" fill="#FFD18A"/>
+    <ellipse cx="176" cy="244" rx="7" ry="10" fill="#25354A"/><ellipse cx="216" cy="244" rx="7" ry="10" fill="#25354A"/>
+    <ellipse cx="196" cy="267" rx="13" ry="9" fill="#25354A"/>
+    <path d="M183 279q13 17 26 0" fill="none" stroke="#25354A" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M258 271l7-84 47 38 40-34 14 88c5 44-26 77-72 77-43 0-71-34-36-85z" fill="#DCE3EA"/>
+    <path d="M275 215l-4 38 30-20z" fill="#F4A6B5"/><path d="M320 232l27-27 6 48z" fill="#F4A6B5"/>
+    <ellipse cx="307" cy="278" rx="49" ry="43" fill="#F9FBFD"/>
+    <path d="M290 273q-10-10-20 0M324 273q10-10 20 0" fill="none" stroke="#34445A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M302 288l8 6 8-6" fill="none" stroke="#E88B9B" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path d="M92 398q164 53 328 0" fill="none" stroke="url(#teal)" stroke-width="13" stroke-linecap="round"/>
+  <text x="256" y="474" text-anchor="middle" font-family="Arial,sans-serif" font-size="53" font-weight="800" letter-spacing="-2" fill="#064A9D">Pawora</text>
+</svg>
