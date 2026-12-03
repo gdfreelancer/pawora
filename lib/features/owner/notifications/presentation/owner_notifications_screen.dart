@@ -7,6 +7,9 @@ import '../../pets/data/pet_store.dart';
 import '../../health/data/health_store.dart';
 import '../../health/domain/health_models.dart';
 import '../../health/presentation/health_record_detail_screens.dart';
+import '../../health/presentation/vaccinations_screen.dart';
+import '../../daily_care/data/daily_care_store.dart';
+import '../../daily_care/presentation/daily_care_screen.dart';
 import '../../additional/data/owner_additional_store.dart';
 import '../../additional/domain/owner_additional_models.dart';
 
@@ -16,11 +19,13 @@ class OwnerNotificationsScreen extends StatefulWidget {
 }
 class _OwnerNotificationsScreenState extends State<OwnerNotificationsScreen>{
   String _filter='All';
-  @override Widget build(BuildContext context)=>AnimatedBuilder(animation:Listenable.merge([PetStore.instance,HealthStore.instance,OwnerAdditionalStore.instance]),builder:(context,_){
-    final pets=PetStore.instance.pets;final health=HealthStore.instance;final reminders=OwnerAdditionalStore.instance.reminders;
+  @override Widget build(BuildContext context)=>AnimatedBuilder(animation:Listenable.merge([PetStore.instance,HealthStore.instance,OwnerAdditionalStore.instance,DailyCareStore.instance]),builder:(context,_){
+    final pets=PetStore.instance.pets;final health=HealthStore.instance;final reminders=OwnerAdditionalStore.instance.reminders;final daily=DailyCareStore.instance;
     final events=<_Notice>[];
     for(final a in health.appointments){if(a.status==CareStatus.cancelled||a.status==CareStatus.completed)continue;final pet=pets.where((p)=>p.id==a.petId).firstOrNull;events.add(_Notice(a.dateTime,'Appointment',a.type,pet?.name??'Pet',a.statusName??a.status.name,LucideIcons.calendarDays,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>OwnerAppointmentDetailScreen(appointmentId:a.id)))));}
     for(final t in health.treatments){if(t.status==CareStatus.cancelled||t.status==CareStatus.completed)continue;final pet=pets.where((p)=>p.id==t.petId).firstOrNull;events.add(_Notice(t.startDate,'Treatment',t.name,pet?.name??'Pet',t.statusName??t.status.name,LucideIcons.pill,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>OwnerTreatmentDetailScreen(treatmentId:t.id)))));}
+    for(final vaccine in health.vaccinations){final due=vaccine.nextDue;if(due==null)continue;final pet=pets.where((p)=>p.id==vaccine.petId).firstOrNull;events.add(_Notice(DateTime(due.year,due.month,due.day,9),'Vaccination due',vaccine.name,pet?.name??'Pet','Next dose',LucideIcons.syringe,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const VaccinationsScreen()))));}
+    for(final grooming in daily.grooming){final due=grooming.nextDue;if(due==null)continue;final pet=pets.where((p)=>p.id==grooming.petId).firstOrNull;events.add(_Notice(DateTime(due.year,due.month,due.day,9),'Grooming due',grooming.service,pet?.name??'Pet','Next service',LucideIcons.sparkles,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const DailyCareScreen()))));}
     for(final r in reminders){if(r.completed)continue;final pet=pets.where((p)=>p.id==r.petId).firstOrNull;events.add(_Notice(r.dueAt,'Care reminder',r.title,pet?.name??'Pet',r.category,LucideIcons.bellRing,()=>_showReminderActions(context,r)));}
     events.sort((a,b)=>a.date.compareTo(b.date));
     final now=DateTime.now();
