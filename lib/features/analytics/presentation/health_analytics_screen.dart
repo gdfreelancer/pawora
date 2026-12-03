@@ -17,6 +17,7 @@ import '../../owner/pets/domain/pet.dart';
 import '../../owner/health/data/health_store.dart';
 import '../../owner/daily_care/data/daily_care_store.dart';
 import '../../owner/expenses/data/pet_expense_store.dart';
+import '../../owner/profile/data/owner_profile_store.dart';
 
 class HealthAnalyticsScreen extends StatefulWidget {
   const HealthAnalyticsScreen({super.key, required this.isDoctor});
@@ -53,7 +54,7 @@ class _HealthAnalyticsScreenState extends State<HealthAnalyticsScreen> {
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: widget.isDoctor ? DoctorStore.instance : Listenable.merge([
-      PetStore.instance, HealthStore.instance, DailyCareStore.instance, PetExpenseStore.instance,
+      PetStore.instance, HealthStore.instance, DailyCareStore.instance, PetExpenseStore.instance, OwnerProfileStore.instance,
     ]),
     builder: (context, _) => Scaffold(
       appBar: AppBar(
@@ -148,7 +149,7 @@ class _HealthAnalyticsScreenState extends State<HealthAnalyticsScreen> {
         const SizedBox(height: AppSpacing.lg),
         _sectionTitle('Pet expenses'),
         PaworaCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('₹${totalSpend.toStringAsFixed(2)}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppColors.text)),
+          Text('${OwnerProfileStore.instance.currencySymbol}${totalSpend.toStringAsFixed(2)}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: AppColors.text)),
           const Text('Total recorded expenses in selected period', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
           const SizedBox(height: AppSpacing.md),
           if (expenses.isEmpty) const Text('No expenses recorded for this period.', style: TextStyle(color: AppColors.textMuted))
@@ -303,7 +304,7 @@ class _HealthAnalyticsScreenState extends State<HealthAnalyticsScreen> {
         ['Vaccinations','${health.vaccinations.where((e)=>_inRange(e.administeredOn)&&_forPet(e.petId)).length}'],
         ['Meals logged','${care.meals.where((e)=>_inRange(e.dateTime)&&_forPet(e.petId)).length}'],
         ['Activities','${care.activities.where((e)=>_inRange(e.dateTime)&&_forPet(e.petId)).length}'],
-        ['Expenses total','₹${expense.fold<double>(0,(s,e)=>s+e.amount).toStringAsFixed(2)}'],
+        ['Expenses total','${OwnerProfileStore.instance.currencySymbol}${expense.fold<double>(0,(s,e)=>s+e.amount).toStringAsFixed(2)}'],
       ]);
     }
     doc.addPage(pw.MultiPage(
