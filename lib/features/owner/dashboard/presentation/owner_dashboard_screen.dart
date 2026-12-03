@@ -54,7 +54,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
         const SizedBox(width: AppSpacing.xs),
         const Text('Pawora'),
       ]),
-      actions: [IconButton(tooltip: 'Notifications', onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const OwnerNotificationsScreen())), icon: const Icon(LucideIcons.bell, color: AppColors.primary)), IconButton(tooltip: 'Search', onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const OwnerGlobalSearchScreen())), icon: const Icon(LucideIcons.search, color: AppColors.primary))],
+      actions: [IconButton(tooltip: 'Notifications', onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const OwnerNotificationsScreen())), icon: const Icon(LucideIcons.bellRing, color: AppColors.primary)), IconButton(tooltip: 'Search', onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const OwnerGlobalSearchScreen())), icon: const Icon(LucideIcons.search, color: AppColors.primary))],
     ),
     body: IndexedStack(index: _tab, children: [
       _OwnerHomeTab(onAddPet: _addPet, onOpenPet: _openSelectedPet,
