@@ -45,15 +45,15 @@ class HealthStore extends ChangeNotifier {
   void addVital(VitalEntry value) { _vitals.add(value); notifyListeners(); }
   void updateVital(VitalEntry value) { final i = _vitals.indexWhere((item) => item.id == value.id); if (i < 0) return; _vitals[i] = value; notifyListeners(); }
   void removeVital(String id) { _vitals.removeWhere((item) => item.id == id); notifyListeners(); }
-  void addVaccination(Vaccination value) { _vaccinations.add(value); notifyListeners(); }
-  void updateVaccination(Vaccination value) { final i = _vaccinations.indexWhere((item) => item.id == value.id); if (i < 0) return; _vaccinations[i] = value; notifyListeners(); }
-  void removeVaccination(String id) { _vaccinations.removeWhere((item) => item.id == id); notifyListeners(); }
+  void addVaccination(Vaccination value) { _vaccinations.add(value); _syncVaccinationReminder(value); notifyListeners(); }
+  void updateVaccination(Vaccination value) { final i = _vaccinations.indexWhere((item) => item.id == value.id); if (i < 0) return; _vaccinations[i] = value; _syncVaccinationReminder(value); notifyListeners(); }
+  void removeVaccination(String id) { _vaccinations.removeWhere((item) => item.id == id); unawaited(ReminderNotificationService.instance.cancel('owner-vaccination-${id}')); notifyListeners(); }
   void addRecord(MedicalRecord value) { _records.add(value); notifyListeners(); }
   void updateRecord(MedicalRecord value) { final i = _records.indexWhere((item) => item.id == value.id); if (i < 0) return; _records[i] = value; notifyListeners(); }
   void removeRecord(String id) { _records.removeWhere((item) => item.id == id); notifyListeners(); }
 
 
-  void _syncAppointmentReminder(Appointment value) {
+  void _syncVaccinationReminder(Vaccination value) {\n    final due = value.nextDue;\n    final scheduledAt = due == null ? DateTime.now() : DateTime(due.year, due.month, due.day, 9);\n    unawaited(ReminderNotificationService.instance.schedule(id: 'owner-vaccination-${value.id}', title: 'Vaccination due: ${value.name}', body: 'A vaccination is due for your pet.', scheduledAt: scheduledAt, enabled: due != null));\n  }\n\n  void _syncAppointmentReminder(Appointment value) {
     final scheduledAt = value.reminderCustomAt ?? value.dateTime.subtract(Duration(minutes: value.reminderLeadMinutes));
     unawaited(ReminderNotificationService.instance.schedule(id: 'owner-appointment-${value.id}', title: 'Appointment reminder: ${value.type}', body: 'Your pet appointment is coming up.', scheduledAt: scheduledAt, enabled: value.reminderEnabled));
   }
@@ -69,7 +69,7 @@ class HealthStore extends ChangeNotifier {
     final before = _appointments.length + _treatments.length + _weights.length +
         _vitals.length + _vaccinations.length + _records.length;
     for (final item in _appointments.where((item) => item.petId == petId)) { unawaited(ReminderNotificationService.instance.cancel('owner-appointment-${item.id}')); }
-    for (final item in _treatments.where((item) => item.petId == petId)) { unawaited(ReminderNotificationService.instance.cancel('owner-treatment-${item.id}')); }
+    for (final item in _treatments.where((item) => item.petId == petId)) { unawaited(ReminderNotificationService.instance.cancel('owner-treatment-${item.id}')); }\n    for (final item in _vaccinations.where((item) => item.petId == petId)) { unawaited(ReminderNotificationService.instance.cancel('owner-vaccination-${item.id}')); }
     _appointments.removeWhere((item) => item.petId == petId);
     _treatments.removeWhere((item) => item.petId == petId);
     _weights.removeWhere((item) => item.petId == petId);
