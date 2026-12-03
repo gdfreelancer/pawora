@@ -17,7 +17,7 @@ class DailyCareScreen extends StatefulWidget {
  @override State<DailyCareScreen> createState()=>_DailyCareScreenState();
 }
 class _DailyCareScreenState extends State<DailyCareScreen> {
- int tab=0; String? petId;
+ int tab=0; String? petId; int _activityGoalMinutes=30;
  Future<void> add([Object? existing]) async {
   final pets=PetStore.instance.pets; if(pets.isEmpty)return;
   final v=await showModalBottomSheet<Object>(context:context,isScrollControlled:true,useSafeArea:true,showDragHandle:true,backgroundColor:AppColors.surface,builder:(_)=>_CareForm(pets:pets,tab:tab,existing:existing));
@@ -41,7 +41,14 @@ class _DailyCareScreenState extends State<DailyCareScreen> {
     AppSelectField<String>(label:'Selected pet',value:petId!,items:pets.map((p)=>p.id).toList(),itemLabel:(id)=>pets.firstWhere((p)=>p.id==id).name,onChanged:(v)=>setState(()=>petId=v)),
     const SizedBox(height:AppSpacing.md),
     Row(children:[Expanded(child:_Metric(mealCount.toString(),'Meals today',LucideIcons.utensils)),const SizedBox(width:8),Expanded(child:_Metric(minutes.toString()+' min','Activity today',LucideIcons.activity)),const SizedBox(width:8),Expanded(child:_Metric(grooming.length.toString(),'Grooming logs',LucideIcons.sparkles))]),
-    const SizedBox(height:AppSpacing.lg),
+    const SizedBox(height:AppSpacing.sm),
+    PaworaCard(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+     Row(children:[const Expanded(child:Text('Daily activity goal',style:TextStyle(fontWeight:FontWeight.w900,color:AppColors.text))),Text('${minutes.clamp(0,_activityGoalMinutes)} / $_activityGoalMinutes min',style:const TextStyle(fontSize:12,fontWeight:FontWeight.w800,color:AppColors.primary))]),
+     const SizedBox(height:7),
+     LinearProgressIndicator(value:(minutes/_activityGoalMinutes).clamp(0.0,1.0),minHeight:7,borderRadius:BorderRadius.circular(8),backgroundColor:AppColors.surfaceSoft,color:AppColors.primary),
+     Slider(value:_activityGoalMinutes.toDouble(),min:10,max:180,divisions:17,label:'$_activityGoalMinutes minutes',onChanged:(value)=>setState(()=>_activityGoalMinutes=value.round())),
+    ])),
+    const SizedBox(height:AppSpacing.md),
     SegmentedButton<int>(segments:const[ButtonSegment(value:0,label:Text('Feeding'),icon:Icon(LucideIcons.utensils)),ButtonSegment(value:1,label:Text('Activity'),icon:Icon(LucideIcons.footprints)),ButtonSegment(value:2,label:Text('Grooming'),icon:Icon(LucideIcons.sparkles))],selected:{tab},showSelectedIcon:false,onSelectionChanged:(v)=>setState(()=>tab=v.first)),
     const SizedBox(height:AppSpacing.md),
     if(tab==0)...[
