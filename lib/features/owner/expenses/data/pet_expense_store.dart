@@ -27,7 +27,7 @@ class PetExpenseStore extends ChangeNotifier {
 
   void removePetExpenses(String petId) {
     final oldLength = _expenses.length;
-    _expenses.removeWhere((item) => item.petId == petId);
+    _expenses.removeWhere((item) => item.petId == petId);\n    _budgets.removeWhere((budget) => budget.petId == petId);
     if (_expenses.length != oldLength) notifyListeners();
   }
 }
