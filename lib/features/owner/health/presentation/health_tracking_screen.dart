@@ -11,7 +11,7 @@ import '../domain/health_models.dart';
 import 'health_ui.dart';
 import '../../../../core/widgets/app_select_field.dart';
 import '../../../../core/widgets/app_date_field.dart';
-import 'treatments_screen.dart';
+import 'treatments_screen.dart';\nimport 'health_timeline_screen.dart';
 import 'vaccinations_screen.dart';
 import 'medical_records_screen.dart';
 import '../../daily_care/presentation/daily_care_screen.dart';
@@ -21,7 +21,7 @@ class HealthTrackingScreen extends StatelessWidget{
  Future<void> addWeight(BuildContext c,[WeightEntry? existing])async{final pets=PetStore.instance.pets;if(pets.isEmpty)return;final v=await showModalBottomSheet<WeightEntry>(context:c,isScrollControlled:true,useSafeArea:true,showDragHandle:true,backgroundColor:AppColors.surface,builder:(_)=>_WeightForm(pets:pets,existing:existing));if(v!=null){if(existing==null)HealthStore.instance.addWeight(v);else HealthStore.instance.updateWeight(v);}}
  Future<void> addVitals(BuildContext c,[VitalEntry? existing])async{final pets=PetStore.instance.pets;if(pets.isEmpty)return;final v=await showModalBottomSheet<VitalEntry>(context:c,isScrollControlled:true,useSafeArea:true,showDragHandle:true,backgroundColor:AppColors.surface,builder:(_)=>_VitalForm(pets:pets,existing:existing));if(v!=null){if(existing==null)HealthStore.instance.addVital(v);else HealthStore.instance.updateVital(v);}}
  @override Widget build(BuildContext c)=>AnimatedBuilder(animation:HealthStore.instance,builder:(context,_){final pets=PetStore.instance.pets;return Scaffold(appBar:AppBar(title:const Text('Health & wellness')),body:pets.isEmpty?const PetRequiredState():ListView(padding:const EdgeInsets.all(AppSpacing.lg),children:[
- const Text('Keep an eye on their wellbeing',style:TextStyle(color:AppColors.textMuted)),const SizedBox(height:AppSpacing.md),
+ const Text('Keep an eye on their wellbeing',style:TextStyle(color:AppColors.textMuted)),const SizedBox(height:AppSpacing.sm),\n SizedBox(width:double.infinity,child:OutlinedButton.icon(onPressed:()=>Navigator.push(c,MaterialPageRoute(builder:(_)=>const OwnerHealthTimelineScreen())),icon:const Icon(LucideIcons.timeline,size:17),label:const Text('View complete health timeline'))),const SizedBox(height:AppSpacing.md),
  GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:2,mainAxisSpacing:10,crossAxisSpacing:10,childAspectRatio:1.65,children:[
  _Metric('Weight entries','${HealthStore.instance.weights.length}',LucideIcons.scale),_Metric('Health logs','${HealthStore.instance.vitals.length}',LucideIcons.activity),_Metric('Vaccinations','${HealthStore.instance.vaccinations.length}',LucideIcons.syringe),_Metric('Medical records','${HealthStore.instance.records.length}',LucideIcons.fileHeart)]),
  const SizedBox(height:AppSpacing.lg),const HealthSectionTitle('Weight tracking'),
