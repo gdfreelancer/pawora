@@ -48,8 +48,8 @@ class ReminderNotificationService {
     const details = NotificationDetails(
       android: AndroidNotificationDetails(
         'pawora_record_reminders',
-        'Appointment and treatment reminders',
-        channelDescription: 'Local reminders for appointments and treatment plans.',
+        'Pawora care reminders',
+        channelDescription: 'Local reminders for appointments, treatments, vaccinations, grooming and daily care.',
         importance: Importance.high,
         priority: Priority.high,
         category: AndroidNotificationCategory.reminder,
