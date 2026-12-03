@@ -9,6 +9,7 @@ import 'doctor_clinical_screen.dart';
 import '../domain/clinical_models.dart';
 import '../../../core/presentation/status_settings_screen.dart';
 import '../../feedback/presentation/feedback_screen.dart';
+import '../../analytics/presentation/health_analytics_screen.dart';
 
 class DoctorMoreScreen extends StatelessWidget {
   const DoctorMoreScreen({super.key});
@@ -59,6 +60,13 @@ class DoctorMoreScreen extends StatelessWidget {
           title: 'Doctor & clinic profile',
           description: 'Professional details, clinic contact information and services.',
           onTap: () => _open(context, const DoctorPracticeScreen(initialSection: 5)),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        _MoreItem(
+          icon: LucideIcons.chartNoAxesCombined,
+          title: 'Health analytics & reports',
+          description: 'Review patient health trends, clinical activity and practice billing; export PDF reports.',
+          onTap: () => _open(context, const HealthAnalyticsScreen(isDoctor: true)),
         ),
         const SizedBox(height: AppSpacing.sm),
         _MoreItem(
