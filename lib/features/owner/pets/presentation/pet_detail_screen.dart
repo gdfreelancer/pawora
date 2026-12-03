@@ -44,7 +44,7 @@ class _PetDetailScreenState extends State<PetDetailScreen> {
       actions: [
         IconButton(onPressed: () => _edit(context), tooltip: 'Edit pet',
           icon: const Icon(LucideIcons.pencil, color: AppColors.primary)),
-        IconButton(onPressed: _exportHealthReport, tooltip: 'Export health report', icon: const Icon(LucideIcons.fileText, color: AppColors.primary)),
+        IconButton(onPressed: _exportHealthReport, tooltip: 'Export health report', icon: const Icon(LucideIcons.fileHeart, color: AppColors.primary)),
         IconButton(onPressed: () => _confirmDelete(context), tooltip: 'Delete pet',
           icon: const Icon(LucideIcons.trash2, color: AppColors.error)),
       ],
