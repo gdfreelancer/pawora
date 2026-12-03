@@ -30,7 +30,8 @@ class _PetExpenseScreenState extends State<PetExpenseScreen> {
     builder: (context, _) {
       final pets = PetStore.instance.pets;
       final expenses = [...PetExpenseStore.instance.expenses];
-      final categoryOptions = ['all', ...{...expenses.map((e) => e.category)}.toList()..sort()];
+      final categories = expenses.map((e) => e.category).toSet().toList()..sort();
+      final categoryOptions = ['all', ...categories];
       const paymentOptions = ['all', 'Cash', 'Card', 'UPI', 'Bank transfer', 'Other'];
       if (!categoryOptions.contains(_categoryFilter)) _categoryFilter = 'all';
       final filtered = expenses.where((expense) =>
