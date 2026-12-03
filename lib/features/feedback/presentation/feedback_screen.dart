@@ -134,7 +134,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 width: 48,
                 height: 48,
                 decoration: const BoxDecoration(color: AppColors.primarySoft, shape: BoxShape.circle),
-                child: const Icon(LucideIcons.messageSquareHeart, color: AppColors.primary, size: 23),
+                child: const Icon(LucideIcons.messageCircle, color: AppColors.primary, size: 23),
               ),
               const SizedBox(height: AppSpacing.md),
               const Text('Help make Pawora better', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.text)),
@@ -170,7 +170,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           const PaworaCard(
             child: Column(
               children: [
-                Icon(LucideIcons.messagesSquare, size: 30, color: AppColors.textMuted),
+                Icon(LucideIcons.messageCircle, size: 30, color: AppColors.textMuted),
                 SizedBox(height: 8),
                 Text('Nothing shared yet', style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)),
                 SizedBox(height: 3),
