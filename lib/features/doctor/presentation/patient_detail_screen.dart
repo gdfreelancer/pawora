@@ -120,6 +120,34 @@ class _PatientDetailScreenState extends State<PatientDetailScreen> {
               ]))),
           )),
           const SizedBox(height: AppSpacing.lg),
+          SectionTitle(
+            title: 'Medical records & clinical notes',
+            actionLabel: '${DoctorStore.instance.clinicalEntries.where((e) => e.patientId == patient.id && e.kind != ClinicalEntryKind.treatment).length}',
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          ...DoctorStore.instance.clinicalEntries.where((e) => e.patientId == patient.id && e.kind != ClinicalEntryKind.treatment).map((entry) => Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: PaworaCard(child: Row(children: [
+              Expanded(child: InkWell(
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => entry.kind == ClinicalEntryKind.prescription
+                  ? PrescriptionPreviewScreen(entry: entry, patient: patient)
+                  : DoctorClinicalEntryDetailScreen(entryId: entry.id))),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(entry.title, style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.text)),
+                  Text('${entry.kind.singular} • ${entry.date.day}/${entry.date.month}/${entry.date.year}', style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+                  if (entry.diagnosis.isNotEmpty) Text(entry.diagnosis, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+                ]),
+              )),
+              AppRecordActions(
+                onEdit: () async {
+                  final updated = await ClinicalEntryFormSheet.show(context, kind: entry.kind, patients: DoctorStore.instance.patients, entry: entry);
+                  if (updated != null) DoctorStore.instance.updateClinicalEntry(updated);
+                },
+                onDelete: () => DoctorStore.instance.removeClinicalEntry(entry.id),
+              ),
+            ])),
+          )),
+          const SizedBox(height: AppSpacing.lg),
           SizedBox(width: double.infinity, child: ElevatedButton.icon(
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(
               builder: (_) => DoctorClinicalScreen(initialPatientId: patient.id),
