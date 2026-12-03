@@ -63,7 +63,7 @@ class DoctorMoreScreen extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         _MoreItem(
-          icon: LucideIcons.chartNoAxesCombined,
+          icon: LucideIcons.chartBar,
           title: 'Health analytics & reports',
           description: 'Review patient health trends, clinical activity and practice billing; export PDF reports.',
           onTap: () => _open(context, const HealthAnalyticsScreen(isDoctor: true)),
