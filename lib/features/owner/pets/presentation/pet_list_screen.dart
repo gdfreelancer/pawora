@@ -6,6 +6,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pawora_card.dart';
 import '../../../../core/widgets/primary_button.dart';
+import '../../../../core/widgets/app_select_field.dart';
 import '../data/pet_store.dart';
 import '../domain/pet.dart';
 import 'pet_detail_screen.dart';
@@ -20,6 +21,7 @@ class PetListScreen extends StatefulWidget {
 class _PetListScreenState extends State<PetListScreen> {
   final _search = TextEditingController();
   PetSpecies? _filter;
+  PetLifecycleStatus? _statusFilter;
 
   @override
   void dispose() { _search.dispose(); super.dispose(); }
@@ -45,8 +47,8 @@ class _PetListScreenState extends State<PetListScreen> {
     builder: (context, _) {
       final pets = PetStore.instance.pets.where((pet) {
         final query = _search.text.toLowerCase().trim();
-        return (query.isEmpty || pet.name.toLowerCase().contains(query) || pet.breed.toLowerCase().contains(query)) &&
-          (_filter == null || pet.species == _filter);
+        return (query.isEmpty || [pet.name, pet.breed, pet.microchip, pet.allergies, pet.chronicConditions].any((value) => value.toLowerCase().contains(query))) &&
+          (_filter == null || pet.species == _filter) && (_statusFilter == null || pet.status == _statusFilter);
       }).toList();
       return Column(children: [
         Padding(
@@ -60,6 +62,7 @@ class _PetListScreenState extends State<PetListScreen> {
           child: TextField(controller: _search, onChanged: (_) => setState(() {}),
             decoration: const InputDecoration(prefixIcon: Icon(LucideIcons.search, color: AppColors.primary),
               hintText: 'Search pets by name or breed'))),
+        Padding(padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg), child: AppSelectField<PetLifecycleStatus?>(label: 'Filter by status', value: _statusFilter, items: [null, ...PetLifecycleStatus.values], itemLabel: (value) => value?.label ?? 'All statuses', onChanged: (value) => setState(() => _statusFilter = value))),
         SizedBox(height: 58, child: ListView(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
           scrollDirection: Axis.horizontal,
