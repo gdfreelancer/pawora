@@ -14,6 +14,7 @@ import '../../health/presentation/health_tracking_screen.dart';
 import '../../../calendar/presentation/calendar_screen.dart';
 import '../../additional/presentation/owner_additional_screen.dart';
 import '../../search/presentation/owner_global_search_screen.dart';
+import '../../notifications/presentation/owner_notifications_screen.dart';
 
 class OwnerDashboardScreen extends StatefulWidget {
   const OwnerDashboardScreen({super.key});
@@ -53,7 +54,7 @@ class _OwnerDashboardScreenState extends State<OwnerDashboardScreen> {
         const SizedBox(width: AppSpacing.xs),
         const Text('Pawora'),
       ]),
-      actions: [IconButton(tooltip: 'Search', onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const OwnerGlobalSearchScreen())), icon: const Icon(LucideIcons.search, color: AppColors.primary))],
+      actions: [IconButton(tooltip: 'Notifications', onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const OwnerNotificationsScreen())), icon: const Icon(LucideIcons.bell, color: AppColors.primary)), IconButton(tooltip: 'Search', onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const OwnerGlobalSearchScreen())), icon: const Icon(LucideIcons.search, color: AppColors.primary))],
     ),
     body: IndexedStack(index: _tab, children: [
       _OwnerHomeTab(onAddPet: _addPet, onOpenPet: _openSelectedPet,
