@@ -52,6 +52,17 @@ class _PatientDetailScreenState extends State<PatientDetailScreen> {
               Text('${patient.gender} • ${patient.ageLabel}', style: const TextStyle(color: AppColors.textMuted, fontSize: 12)),
             ])),
           ])),
+          const SizedBox(height: AppSpacing.sm),
+          PaworaCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              const Expanded(child: Text('Patient profile completeness', style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.text))),
+              Text('${patient.profileCompletion}%', style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.primary)),
+            ]),
+            const SizedBox(height: 8),
+            LinearProgressIndicator(value: patient.profileCompletion / 100, minHeight: 7, borderRadius: BorderRadius.circular(8), backgroundColor: AppColors.surfaceSoft, color: AppColors.primary),
+            const SizedBox(height: 5),
+            const Text('Add missing details to keep the clinical profile useful.', style: TextStyle(fontSize: 11, color: AppColors.textMuted)),
+          ])),
           const SizedBox(height: AppSpacing.lg),
           const SectionTitle(title: 'Owner / guardian'),
           const SizedBox(height: AppSpacing.sm),
