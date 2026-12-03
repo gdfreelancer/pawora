@@ -13,6 +13,7 @@ import '../../doctor/domain/doctor_models.dart';
 import '../../doctor/domain/clinical_models.dart';
 import '../../doctor/domain/practice_models.dart';
 import '../../owner/pets/data/pet_store.dart';
+import '../../owner/pets/domain/pet.dart';
 import '../../owner/health/data/health_store.dart';
 import '../../owner/daily_care/data/daily_care_store.dart';
 import '../../owner/expenses/data/pet_expense_store.dart';
