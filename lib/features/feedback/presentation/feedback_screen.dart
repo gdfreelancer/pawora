@@ -237,6 +237,7 @@ class _FeedbackFormState extends State<_FeedbackForm> {
   final _title = TextEditingController();
   final _details = TextEditingController();
   final _contact = TextEditingController();
+  static const _kinds = ['Feedback', 'Feature request', 'Bug report'];
   String _kind = 'Feedback';
 
   @override
