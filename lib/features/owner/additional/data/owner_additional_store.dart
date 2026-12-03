@@ -20,6 +20,8 @@ class OwnerAdditionalStore extends ChangeNotifier {
     final index = _reminders.indexWhere((item) => item.id == id);
     if (index < 0) return;
     _reminders[index] = _reminders[index].copyWith(completed: !_reminders[index].completed);
+    final updated = _reminders[index];
+    if (updated.completed) { unawaited(ReminderNotificationService.instance.cancel('owner-care-${id}')); } else { _syncReminder(updated); }
     notifyListeners();
   }
   void updateReminder(CareReminder value) { final i = _reminders.indexWhere((item) => item.id == value.id); if (i < 0) return; _reminders[i] = value; _syncReminder(value); notifyListeners(); }
