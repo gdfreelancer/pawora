@@ -8,6 +8,7 @@ import '../../../../core/widgets/app_select_field.dart';
 import '../../../../core/widgets/pawora_card.dart';
 import '../../pets/data/pet_store.dart';
 import '../../pets/domain/pet.dart';
+import '../../profile/data/owner_profile_store.dart';
 import '../data/pet_expense_store.dart';
 import '../domain/pet_expense.dart';
 import 'pet_expense_budget_screen.dart';
@@ -26,7 +27,7 @@ class _PetExpenseScreenState extends State<PetExpenseScreen> {
   bool _newestFirst = true;
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-    animation: Listenable.merge([PetExpenseStore.instance, PetStore.instance]),
+    animation: Listenable.merge([PetExpenseStore.instance, PetStore.instance, OwnerProfileStore.instance]),
     builder: (context, _) {
       final pets = PetStore.instance.pets;
       final expenses = [...PetExpenseStore.instance.expenses];
@@ -229,7 +230,7 @@ class _PetExpenseScreenState extends State<PetExpenseScreen> {
     }
   }
 
-  String _money(double value) => '₹${value.toStringAsFixed(2)}';
+  String _money(double value) => '${OwnerProfileStore.instance.currencySymbol}${value.toStringAsFixed(2)}';
   String _dateLabel(DateTime value) =>
     '${value.day.toString().padLeft(2, '0')}/${value.month.toString().padLeft(2, '0')}/${value.year}';
 }
