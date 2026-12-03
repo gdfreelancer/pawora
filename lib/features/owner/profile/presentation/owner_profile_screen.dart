@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pawora_card.dart';
+import '../../../../core/widgets/app_select_field.dart';
 import '../data/owner_profile_store.dart';
 
 class OwnerProfileScreen extends StatefulWidget {
@@ -14,6 +15,8 @@ class OwnerProfileScreen extends StatefulWidget {
 class _OwnerProfileScreenState extends State<OwnerProfileScreen> {
   final _form = GlobalKey<FormState>();
   late final TextEditingController _name, _email, _phone, _address, _clinic, _instructions;
+  late String _currencyCode;
+  static const _currencies = ['INR', 'USD', 'AED', 'GBP', 'EUR', 'CAD', 'AUD'];
   @override
   void initState() {
     super.initState();
@@ -24,6 +27,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen> {
     _address = TextEditingController(text: p.address);
     _clinic = TextEditingController(text: p.preferredClinic);
     _instructions = TextEditingController(text: p.emergencyInstructions);
+    _currencyCode = p.currencyCode;
   }
   @override
   void dispose() {
@@ -32,7 +36,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen> {
   }
   void _save() {
     if (!_form.currentState!.validate()) return;
-    OwnerProfileStore.instance.update(name:_name.text,email:_email.text,phone:_phone.text,address:_address.text,preferredClinic:_clinic.text,emergencyInstructions:_instructions.text);
+    OwnerProfileStore.instance.update(name:_name.text,email:_email.text,phone:_phone.text,address:_address.text,preferredClinic:_clinic.text,emergencyInstructions:_instructions.text,currencyCode:_currencyCode);
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Profile updated for this app session.')));
   }
   @override
@@ -42,6 +46,10 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen> {
       PaworaCard(child:Row(children:[const CircleAvatar(radius:30,backgroundColor:AppColors.primarySoft,child:Icon(LucideIcons.userRound,color:AppColors.primary,size:27)),const SizedBox(width:AppSpacing.md),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(_name.text.isEmpty?'Pet Parent':_name.text,style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),const Text('Pet owner contact and care preferences',style:TextStyle(fontSize:12,color:AppColors.textMuted))]))])),
       const SizedBox(height:AppSpacing.lg),
       _field('Full name',_name,required:true),_field('Email address',_email,type:TextInputType.emailAddress),_field('Phone number',_phone,type:TextInputType.phone),_field('Home address',_address,lines:2),_field('Preferred veterinary clinic',_clinic),_field('Emergency instructions',_instructions,lines:3),
+      const SizedBox(height:AppSpacing.sm),
+      const Text('Preferred currency',style:TextStyle(fontWeight:FontWeight.w800,color:AppColors.text)),
+      const SizedBox(height:5),
+      AppSelectField<String>(label:'Currency',value:_currencyCode,items:_currencies,itemLabel:(value)=>value,onChanged:(value)=>setState(()=>_currencyCode=value)),
       const SizedBox(height:AppSpacing.md),
       SizedBox(width:double.infinity,child:ElevatedButton.icon(onPressed:_save,icon:const Icon(LucideIcons.check,size:18),label:const Text('Save profile'))),
       const SizedBox(height:AppSpacing.sm),
