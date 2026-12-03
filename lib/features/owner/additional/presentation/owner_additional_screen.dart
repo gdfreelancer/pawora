@@ -104,11 +104,11 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
           Text(petName+' • '+e.category,style:const TextStyle(color:AppColors.textMuted,fontSize:12)),
           const SizedBox(height:4),Text(_dateTime(e.dueAt)+' • '+e.repeat,style:const TextStyle(fontSize:12,color:AppColors.text)),
           if(e.notes.isNotEmpty)Text(e.notes,style:const TextStyle(fontSize:12,color:AppColors.textMuted)),
-          if(overdue)const Text('Overdue',style:TextStyle(color:AppColors.error,fontWeight:FontWeight.w800,fontSize:11)),
+          if(overdue)const Text('Overdue',style:TextStyle(color:AppColors.error,fontWeight:FontWeight.w800,fontSize:11)),\n          if(!e.completed)TextButton.icon(onPressed:()=>s.snoozeReminder(e.id,const Duration(hours:1)),icon:const Icon(LucideIcons.alarmClock,size:15),label:const Text('Snooze 1 hour')),
         ])),
         AppRecordActions(onEdit:()=>_showForm(c,_ReminderForm(pets:pets,existing:e),existing:e),onDelete:()=>s.removeReminder(e.id)),
       ])));}),
-      const SizedBox(height:8),const Text('These are in-app checklist reminders only. Scheduled notifications will require a later notification integration.',style:TextStyle(fontSize:12,color:AppColors.textMuted)),
+      const SizedBox(height:8),const Text('Care reminders can send local notifications when notification permission is granted. Device power-saving settings may delay delivery.',style:TextStyle(fontSize:12,color:AppColors.textMuted)),
     ]);
   }
 
