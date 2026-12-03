@@ -217,7 +217,7 @@ class _DoctorPracticeScreenState extends State<DoctorPracticeScreen> {
       ]))),
     )));
     if (saved == true) {
-      final parsed = isInvoice ? (double.tryParse(amount.text.trim()) ?? 0) : 0;
+      final parsed = isInvoice ? (double.tryParse(amount.text.trim()) ?? 0.0) : 0.0;
       final item = DoctorPracticeRecord(id: record?.id ?? DateTime.now().microsecondsSinceEpoch.toString(), patientId: patientId, kind: kind, title: title.text.trim(), date: date, detail: detail.text.trim(), result: result.text.trim(), status: status, amount: parsed, dueDate: due);
       if (record == null) store.addPracticeRecord(item); else store.updatePracticeRecord(item);
     }
