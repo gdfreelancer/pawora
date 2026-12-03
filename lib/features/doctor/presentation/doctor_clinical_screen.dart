@@ -186,7 +186,7 @@ class _DoctorClinicalScreenState extends State<DoctorClinicalScreen> {
                 child: _ClinicalEntryCard(
                   entry: entry,
                   patient: store.patientById(entry.patientId),
-                  onOpen: entry.kind == ClinicalEntryKind.treatment ? () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DoctorTreatmentDetailScreen(entryId: entry.id))) : null,
+                  onOpen: entry.kind == ClinicalEntryKind.treatment ? () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DoctorTreatmentDetailScreen(entryId: entry.id))) : entry.kind != ClinicalEntryKind.prescription ? () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => DoctorClinicalEntryDetailScreen(entryId: entry.id))) : null,
                   onEdit: () => _editEntry(entry),
                   onDelete: () => store.removeClinicalEntry(entry.id),
                   onSaveTemplate: entry.kind == ClinicalEntryKind.prescription
