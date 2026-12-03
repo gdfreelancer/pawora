@@ -172,6 +172,7 @@ class _PetExpenseScreenState extends State<PetExpenseScreen> {
           const SizedBox(height: 3),
           Text('${_dateLabel(expense.date)} • ${expense.paymentMethod}',
             style: const TextStyle(fontSize: 11, color: AppColors.textMuted)),
+          if (expense.recurrence != 'Does not repeat') Text('Repeats: ${expense.recurrence}', style: const TextStyle(fontSize: 11, color: AppColors.primary, fontWeight: FontWeight.w700)),
           if (expense.vendor.isNotEmpty)
             Text(expense.vendor, style: const TextStyle(fontSize: 11, color: AppColors.textMuted)),
           if (expense.notes.isNotEmpty)
@@ -230,6 +231,7 @@ class _PetExpenseFormState extends State<_PetExpenseForm> {
   late String _petId;
   late String _category;
   late String _paymentMethod;
+  late String _recurrence;
   late DateTime _date;
 
   static const _categories = [
@@ -239,6 +241,7 @@ class _PetExpenseFormState extends State<_PetExpenseForm> {
   ];
   static const _paymentMethods = ['Cash', 'Card', 'UPI', 'Bank transfer', 'Other'];
   static const _recurrences = ['Does not repeat', 'Weekly', 'Monthly', 'Quarterly', 'Yearly'];
+  static const _recurrences = ['Does not repeat', 'Weekly', 'Monthly', 'Quarterly', 'Yearly'];
 
   @override
   void initState() {
@@ -247,6 +250,7 @@ class _PetExpenseFormState extends State<_PetExpenseForm> {
     _petId = expense?.petId ?? widget.pets.first.id;
     _category = expense?.category ?? _categories.first;
     _paymentMethod = expense?.paymentMethod ?? _paymentMethods.first;
+    _recurrence = expense?.recurrence ?? _recurrences.first;
     _recurrence = expense?.recurrence ?? _recurrences.first;
     _date = expense?.date ?? DateTime.now();
     _title.text = expense?.title ?? '';
@@ -277,6 +281,7 @@ class _PetExpenseFormState extends State<_PetExpenseForm> {
       paymentMethod: _paymentMethod,
       vendor: _vendor.text.trim(),
       notes: _notes.text.trim(),
+      recurrence: _recurrence,
     ));
   }
 
@@ -327,6 +332,9 @@ class _PetExpenseFormState extends State<_PetExpenseForm> {
           },
           decoration: const InputDecoration(hintText: '0.00', prefixText: '₹ '),
         ),
+        const SizedBox(height: AppSpacing.sm),
+        _fieldLabel('Repeat expense'),
+        AppSelectField<String>(label: 'Repeat expense', value: _recurrence, items: _recurrences, itemLabel: (value) => value, onChanged: (value) => setState(() => _recurrence = value)),
         const SizedBox(height: AppSpacing.sm),
         _fieldLabel('Expense date'),
         AppDateField(label: 'Expense date', value: _date, onChanged: (value) {
