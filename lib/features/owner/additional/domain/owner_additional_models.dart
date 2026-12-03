@@ -3,7 +3,7 @@ class CareReminder {
   final String id,petId,title,category,repeat,notes;
   final DateTime dueAt;
   final bool completed;
-  CareReminder copyWith({bool? completed})=>CareReminder(id:id,petId:petId,title:title,category:category,dueAt:dueAt,repeat:repeat,notes:notes,completed:completed??this.completed);
+  CareReminder copyWith({bool? completed, DateTime? dueAt})=>CareReminder(id:id,petId:petId,title:title,category:category,dueAt:dueAt??this.dueAt,repeat:repeat,notes:notes,completed:completed??this.completed);
 }
 class TrainingProgress {
   TrainingProgress({required this.id,required this.petId,required this.topic,required this.completedSteps,this.notes=''});
