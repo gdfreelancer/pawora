@@ -73,6 +73,22 @@ class DoctorPatient {
   String emergencyContact;
   String emergencyPhone;
 
+  int get profileCompletion {
+    final fields = [
+      name.trim().isNotEmpty,
+      speciesLabel.trim().isNotEmpty,
+      breed.trim().isNotEmpty,
+      gender.trim().isNotEmpty,
+      dateOfBirth != null,
+      weightKg != null && weightKg! > 0,
+      color.trim().isNotEmpty,
+      microchip.trim().isNotEmpty,
+      ownerName.trim().isNotEmpty,
+      ownerPhone.trim().isNotEmpty,
+    ];
+    return (fields.where((value) => value).length * 100 / fields.length).round();
+  }
+
   String get ageLabel {
     final dob = dateOfBirth;
     if (dob == null) return 'Age not added';
