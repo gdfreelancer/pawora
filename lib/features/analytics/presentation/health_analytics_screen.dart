@@ -153,7 +153,7 @@ class _HealthAnalyticsScreenState extends State<HealthAnalyticsScreen> {
           const Text('Total recorded expenses in selected period', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
           const SizedBox(height: AppSpacing.md),
           if (expenses.isEmpty) const Text('No expenses recorded for this period.', style: TextStyle(color: AppColors.textMuted))
-          else ..._categoryRows(expenses.map((e)=>(e.category,e.amount)).toList()),
+          else _categoryRows(expenses.map((e)=>(e.category,e.amount)).toList()),
         ])),
         const SizedBox(height: AppSpacing.lg),
         _sectionTitle('Recent health activity'),
@@ -407,7 +407,7 @@ class _MiniBarChart extends StatelessWidget {
       crossAxisAlignment:CrossAxisAlignment.end,
       children:List.generate(shown.length,(i){
         final v=shown[i];
-        final h=maxValue<=0?4:(v/maxValue*74).clamp(4,74).toDouble();
+        final h=maxValue<=0?4.0:(v/maxValue*74).clamp(4,74).toDouble();
         return Expanded(child:Padding(
           padding:const EdgeInsets.symmetric(horizontal:3),
           child:Column(mainAxisAlignment:MainAxisAlignment.end,children:[
