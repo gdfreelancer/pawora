@@ -45,7 +45,7 @@ class _DailyCareScreenState extends State<DailyCareScreen> {
     PaworaCard(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
      Row(children:[const Expanded(child:Text('Daily activity goal',style:TextStyle(fontWeight:FontWeight.w900,color:AppColors.text))),Text('${minutes.clamp(0,_activityGoalMinutes)} / $_activityGoalMinutes min',style:const TextStyle(fontSize:12,fontWeight:FontWeight.w800,color:AppColors.primary))]),
      const SizedBox(height:7),
-     LinearProgressIndicator(value:(minutes/_activityGoalMinutes).clamp(0.0,1.0),minHeight:7,borderRadius:BorderRadius.circular(8),backgroundColor:AppColors.surfaceSoft,color:AppColors.primary),
+     LinearProgressIndicator(value:(minutes/_activityGoalMinutes).clamp(0.0,1.0).toDouble(),minHeight:7,borderRadius:BorderRadius.circular(8),backgroundColor:AppColors.surfaceSoft,color:AppColors.primary),
      Slider(value:_activityGoalMinutes.toDouble(),min:10,max:180,divisions:17,label:'$_activityGoalMinutes minutes',onChanged:(value)=>setState(()=>_activityGoalMinutes=value.round())),
     ])),
     const SizedBox(height:AppSpacing.md),
