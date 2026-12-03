@@ -19,9 +19,20 @@ class OwnerAdditionalStore extends ChangeNotifier {
   void toggleReminder(String id) {
     final index = _reminders.indexWhere((item) => item.id == id);
     if (index < 0) return;
-    _reminders[index] = _reminders[index].copyWith(completed: !_reminders[index].completed);
-    final updated = _reminders[index];
-    if (updated.completed) { unawaited(ReminderNotificationService.instance.cancel('owner-care-${id}')); } else { _syncReminder(updated); }
+    final current = _reminders[index];
+    if (!current.completed && current.repeat != 'Does not repeat') {
+      final nextDue = _nextOccurrence(current.dueAt, current.repeat);
+      _reminders[index] = current.copyWith(dueAt: nextDue, completed: false);
+      _syncReminder(_reminders[index]);
+    } else {
+      _reminders[index] = current.copyWith(completed: !current.completed);
+      final updated = _reminders[index];
+      if (updated.completed) {
+        unawaited(ReminderNotificationService.instance.cancel('owner-care-${id}'));
+      } else {
+        _syncReminder(updated);
+      }
+    }
     notifyListeners();
   }
   void updateReminder(CareReminder value) { final i = _reminders.indexWhere((item) => item.id == value.id); if (i < 0) return; _reminders[i] = value; _syncReminder(value); notifyListeners(); }
@@ -32,7 +43,7 @@ class OwnerAdditionalStore extends ChangeNotifier {
     final updated = _reminders[index].copyWith(dueAt: DateTime.now().add(duration));
     _reminders[index] = updated; _syncReminder(updated); notifyListeners();
   }
-  void _syncReminder(CareReminder value) {
+  DateTime _nextOccurrence(DateTime current, String repeat) {\n    return switch (repeat) {\n      'Daily' => current.add(const Duration(days: 1)),\n      'Weekly' => current.add(const Duration(days: 7)),\n      'Monthly' => DateTime(current.year, current.month + 1, current.day, current.hour, current.minute),\n      'Yearly' => DateTime(current.year + 1, current.month, current.day, current.hour, current.minute),\n      _ => current,\n    };\n  }\n  void _syncReminder(CareReminder value) {
     unawaited(ReminderNotificationService.instance.schedule(id: 'owner-care-${value.id}', title: value.title, body: '${value.category} reminder for your pet', scheduledAt: value.dueAt, enabled: !value.completed));
   }
   void saveTraining(TrainingProgress value) {
