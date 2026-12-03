@@ -12,6 +12,7 @@ import '../domain/doctor_models.dart';
 import '../domain/clinical_models.dart';
 import 'patient_form_sheet.dart';
 import 'appointment_form_sheet.dart';
+import 'clinical_entry_form_sheet.dart';
 import 'doctor_clinical_screen.dart';
 import 'doctor_record_detail_screens.dart';
 
