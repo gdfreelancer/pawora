@@ -181,6 +181,7 @@ class _DoctorPracticeScreenState extends State<DoctorPracticeScreen> {
     final detail = TextEditingController(text: record?.detail ?? '');
     final result = TextEditingController(text: record?.result ?? '');
     final amount = TextEditingController(text: record?.amount == 0 ? '' : record!.amount.toString());
+    final formKey = GlobalKey<FormState>();
     String patientId = record?.patientId ?? store.patients.first.id;
     final kind = record?.kind ?? _kind;
     final isInvoice = kind == PracticeRecordKind.invoice;
@@ -189,18 +190,18 @@ class _DoctorPracticeScreenState extends State<DoctorPracticeScreen> {
     DateTime? due = record?.dueDate;
     final saved = await showModalBottomSheet<bool>(context: context, isScrollControlled: true, backgroundColor: AppColors.surface, shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))), builder: (ctx) => StatefulBuilder(builder: (ctx, refresh) => Padding(
       padding: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, MediaQuery.of(ctx).viewInsets.bottom + AppSpacing.lg),
-      child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+      child: SingleChildScrollView(child: Form(key: formKey, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(record == null ? 'Add ${kind.label.toLowerCase()}' : 'Edit ${kind.label.toLowerCase()}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.text)),
         const SizedBox(height: AppSpacing.md),
         AppSelectField<String>(label: 'Patient', value: patientId, items: store.patients.map((p) => p.id).toList(), itemLabel: (id) => store.patientById(id)?.name ?? 'Patient', onChanged: (v) => refresh(() => patientId = v)),
         const SizedBox(height: 10),
-        TextField(controller: title, decoration: InputDecoration(labelText: isInvoice ? 'Invoice title / service' : kind == PracticeRecordKind.vital ? 'Measurement (e.g. Weight, Temperature)' : kind == PracticeRecordKind.vaccination ? 'Vaccine name' : kind == PracticeRecordKind.laboratory ? 'Test name' : 'Preventive care item')),
+        TextFormField(controller: title, decoration: InputDecoration(labelText: isInvoice ? 'Invoice title / service' : kind == PracticeRecordKind.vital ? 'Measurement (e.g. Weight, Temperature)' : kind == PracticeRecordKind.vaccination ? 'Vaccine name' : kind == PracticeRecordKind.laboratory ? 'Test name' : 'Preventive care item'), validator: (v) => v == null || v.trim().isEmpty ? 'Enter a title' : null),
         const SizedBox(height: 10),
         TextField(controller: result, decoration: InputDecoration(labelText: isInvoice ? 'Invoice number / reference' : kind == PracticeRecordKind.laboratory ? 'Result and reference range' : kind == PracticeRecordKind.vital ? 'Measured value and unit' : 'Dose / outcome / status'), maxLines: 2),
         const SizedBox(height: 10),
         TextField(controller: detail, decoration: const InputDecoration(labelText: 'Notes / instructions', alignLabelWithHint: true), maxLines: 2),
         if (isInvoice) ...[
-          const SizedBox(height: 10), TextField(controller: amount, keyboardType: const TextInputType.numberWithOptions(decimal: true), decoration: const InputDecoration(labelText: 'Amount (INR)', prefixText: '₹ ')),
+          const SizedBox(height: 10), TextFormField(controller: amount, keyboardType: const TextInputType.numberWithOptions(decimal: true), decoration: const InputDecoration(labelText: 'Amount (INR)', prefixText: '₹ '), validator: (v) { final value = double.tryParse(v?.trim() ?? ''); return value == null || !value.isFinite || value <= 0 ? 'Enter an amount greater than zero' : null; }),
           const SizedBox(height: 10), AppSelectField<String>(label: 'Payment status', value: status == 'Paid' ? 'Paid' : 'Unpaid', items: const ['Unpaid', 'Paid'], itemLabel: (v) => v, onChanged: (v) => refresh(() => status = v)),
         ] else if (kind == PracticeRecordKind.preventive || kind == PracticeRecordKind.vaccination) ...[
           const SizedBox(height: 10), AppSelectField<String>(label: 'Status', value: status, items: const ['Scheduled','Completed','Due','Overdue'], itemLabel: (v) => v, onChanged: (v) => refresh(() => status = v)),
@@ -212,11 +213,11 @@ class _DoctorPracticeScreenState extends State<DoctorPracticeScreen> {
           Expanded(child: OutlinedButton.icon(onPressed: () async { final d = await showDatePicker(context: ctx, initialDate: due ?? date, firstDate: DateTime(2000), lastDate: DateTime(2100)); if (d != null) refresh(() => due = d); }, icon: const Icon(LucideIcons.calendarClock), label: Text(due == null ? 'Next due date' : '${due!.day}/${due!.month}/${due!.year}'))),
         ]),
         const SizedBox(height: AppSpacing.lg),
-        SizedBox(width: double.infinity, child: FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Save record'))),
-      ])),
+        SizedBox(width: double.infinity, child: FilledButton(onPressed: () { if (formKey.currentState!.validate()) Navigator.pop(ctx, true); }, child: const Text('Save record'))),
+      ]))),
     )));
-    if (saved == true && title.text.trim().isNotEmpty) {
-      final parsed = double.tryParse(amount.text.trim()) ?? 0;
+    if (saved == true) {
+      final parsed = isInvoice ? (double.tryParse(amount.text.trim()) ?? 0) : 0;
       final item = DoctorPracticeRecord(id: record?.id ?? DateTime.now().microsecondsSinceEpoch.toString(), patientId: patientId, kind: kind, title: title.text.trim(), date: date, detail: detail.text.trim(), result: result.text.trim(), status: status, amount: parsed, dueDate: due);
       if (record == null) store.addPracticeRecord(item); else store.updatePracticeRecord(item);
     }
