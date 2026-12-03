@@ -148,7 +148,7 @@ class _PetDetailScreenState extends State<PetDetailScreen> {
       pw.Text('Generated: ${_reportDate(DateTime.now())}'),
       pw.SizedBox(height: 16),
       if (rows.isEmpty) pw.Text('No health records have been added for this pet yet.')
-      else pw.TableHelper.fromTextArray(headers: ['Record type', 'Date', 'Details'], data: rows),
+      else pw.Table.fromTextArray(headers: ['Record type', 'Date', 'Details'], data: rows),
       pw.SizedBox(height: 12),
       pw.Text('This report is a summary of information entered in Pawora and is not a veterinary diagnosis.'),
     ]));
