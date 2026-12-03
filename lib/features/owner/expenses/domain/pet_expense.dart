@@ -8,7 +8,7 @@ class PetExpense {
     this.petId,
     this.paymentMethod = 'Cash',
     this.vendor = '',
-    this.notes = '',
+    this.notes = '',\n    this.recurrence = 'Does not repeat',
   });
 
   final String id;
@@ -19,5 +19,5 @@ class PetExpense {
   final String? petId;
   final String paymentMethod;
   final String vendor;
-  final String notes;
+  final String notes;\n  final String recurrence;
 }
