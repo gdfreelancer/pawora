@@ -45,7 +45,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
            AppTabItem(label: 'Emergency', icon: LucideIcons.heartPulse),
            AppTabItem(label: 'Profile', icon: LucideIcons.userRound),
            AppTabItem(label: 'Feedback', icon: LucideIcons.messageCircle),
-           AppTabItem(label: 'Analytics', icon: LucideIcons.chartNoAxesCombined),
+           AppTabItem(label: 'Analytics', icon: LucideIcons.chartBar),
          ],
          selectedIndex: tab > 1 ? tab + 1 : tab,
          onChanged: (index) {
