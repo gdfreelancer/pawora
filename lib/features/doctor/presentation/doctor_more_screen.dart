@@ -62,7 +62,7 @@ class DoctorMoreScreen extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         _MoreItem(
-          icon: LucideIcons.messageSquareHeart,
+          icon: LucideIcons.messageCircle,
           title: 'Feedback & feature requests',
           description: 'Share feedback, report a problem or suggest a new feature.',
           onTap: () => _open(context, const FeedbackScreen()),
