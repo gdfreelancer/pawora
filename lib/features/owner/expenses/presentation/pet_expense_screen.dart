@@ -21,15 +21,23 @@ class PetExpenseScreen extends StatefulWidget {
 
 class _PetExpenseScreenState extends State<PetExpenseScreen> {
   String _petFilter = 'all';
+  String _categoryFilter = 'all';
+  String _paymentFilter = 'all';
+  bool _newestFirst = true;
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: Listenable.merge([PetExpenseStore.instance, PetStore.instance]),
     builder: (context, _) {
       final pets = PetStore.instance.pets;
-      final expenses = [...PetExpenseStore.instance.expenses]
-        ..sort((a, b) => b.date.compareTo(a.date));
+      final expenses = [...PetExpenseStore.instance.expenses];
+      final categoryOptions = ['all', ...{...expenses.map((e) => e.category)}.toList()..sort()];
+      const paymentOptions = ['all', 'Cash', 'Card', 'UPI', 'Bank transfer', 'Other'];
+      if (!categoryOptions.contains(_categoryFilter)) _categoryFilter = 'all';
       final filtered = expenses.where((expense) =>
-        _petFilter == 'all' || expense.petId == _petFilter).toList();
+        (_petFilter == 'all' || expense.petId == _petFilter) &&
+        (_categoryFilter == 'all' || expense.category == _categoryFilter) &&
+        (_paymentFilter == 'all' || expense.paymentMethod == _paymentFilter)).toList()
+        ..sort((a, b) => _newestFirst ? b.date.compareTo(a.date) : a.date.compareTo(b.date));
       final now = DateTime.now();
       final monthExpenses = filtered.where((expense) =>
         expense.date.year == now.year && expense.date.month == now.month).toList();
@@ -63,6 +71,18 @@ class _PetExpenseScreenState extends State<PetExpenseScreen> {
               onChanged: (value) => setState(() => _petFilter = value),
               leading: const Icon(LucideIcons.pawPrint, color: AppColors.primary, size: 18),
             ),
+            const SizedBox(height: AppSpacing.sm),
+            Row(children: [
+              Expanded(child: AppSelectField<String>(label: 'Category', value: _categoryFilter, items: categoryOptions, itemLabel: (v) => v == 'all' ? 'All categories' : v, onChanged: (v) => setState(() => _categoryFilter = v))),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(child: AppSelectField<String>(label: 'Payment', value: _paymentFilter, items: paymentOptions, itemLabel: (v) => v == 'all' ? 'All methods' : v, onChanged: (v) => setState(() => _paymentFilter = v))),
+            ]),
+            const SizedBox(height: AppSpacing.sm),
+            Row(children: [
+              Expanded(child: OutlinedButton.icon(onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PetExpenseBudgetScreen())), icon: const Icon(LucideIcons.chartBar, size: 17), label: const Text('Monthly budgets'))),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(child: OutlinedButton.icon(onPressed: () => setState(() => _newestFirst = !_newestFirst), icon: const Icon(LucideIcons.arrowDownUp, size: 17), label: Text(_newestFirst ? 'Newest first' : 'Oldest first'))),
+            ]),
             const SizedBox(height: AppSpacing.md),
             Row(children: [
               Expanded(child: _summaryCard('This month', monthTotal, LucideIcons.calendarDays, AppColors.primary)),
@@ -241,7 +261,6 @@ class _PetExpenseFormState extends State<_PetExpenseForm> {
   ];
   static const _paymentMethods = ['Cash', 'Card', 'UPI', 'Bank transfer', 'Other'];
   static const _recurrences = ['Does not repeat', 'Weekly', 'Monthly', 'Quarterly', 'Yearly'];
-  static const _recurrences = ['Does not repeat', 'Weekly', 'Monthly', 'Quarterly', 'Yearly'];
 
   @override
   void initState() {
@@ -250,7 +269,6 @@ class _PetExpenseFormState extends State<_PetExpenseForm> {
     _petId = expense?.petId ?? widget.pets.first.id;
     _category = expense?.category ?? _categories.first;
     _paymentMethod = expense?.paymentMethod ?? _paymentMethods.first;
-    _recurrence = expense?.recurrence ?? _recurrences.first;
     _recurrence = expense?.recurrence ?? _recurrences.first;
     _date = expense?.date ?? DateTime.now();
     _title.text = expense?.title ?? '';
