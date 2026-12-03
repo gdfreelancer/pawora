@@ -74,9 +74,8 @@ class Pet {
       breed.trim().isNotEmpty,
       dateOfBirth != null,
       weightKg != null,
-      color.trim().isNotEmpty,
-      microchip.trim().isNotEmpty,
-      allergies.trim().isNotEmpty || chronicConditions.trim().isNotEmpty,
+      gender.trim().isNotEmpty,
+      imagePath != null && imagePath!.isNotEmpty,
     ];
     return (checks.where((value) => value).length * 100 / checks.length).round();
   }
