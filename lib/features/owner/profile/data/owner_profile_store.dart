@@ -9,7 +9,9 @@ class OwnerProfileStore extends ChangeNotifier {
   String phone = '';
   String address = '';
   String preferredClinic = '';
-  String emergencyInstructions = '';\n  String currencyCode = 'INR';\n  String get currencySymbol => switch (currencyCode) { 'USD' => '\
+  String emergencyInstructions = '';
+  String currencyCode = 'INR';
+  String get currencySymbol => switch (currencyCode) { 'USD' => '\
 
   void update({required String name, required String email, required String phone, required String address, required String preferredClinic, required String emergencyInstructions, String? currencyCode}) {
     this.name = name.trim().isEmpty ? 'Pet Parent' : name.trim();
@@ -17,7 +19,8 @@ class OwnerProfileStore extends ChangeNotifier {
     this.phone = phone.trim();
     this.address = address.trim();
     this.preferredClinic = preferredClinic.trim();
-    this.emergencyInstructions = emergencyInstructions.trim();\n    if (currencyCode != null) this.currencyCode = currencyCode;
+    this.emergencyInstructions = emergencyInstructions.trim();
+    if (currencyCode != null) this.currencyCode = currencyCode;
     notifyListeners();
   }
 }
