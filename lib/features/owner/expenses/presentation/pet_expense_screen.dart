@@ -341,7 +341,7 @@ class _PetExpenseFormState extends State<_PetExpenseForm> {
           onChanged: (value) => setState(() => _category = value),
         ),
         const SizedBox(height: AppSpacing.sm),
-        _fieldLabel('Amount (₹)'),
+        _fieldLabel('Amount (${OwnerProfileStore.instance.currencySymbol})'),
         TextFormField(
           controller: _amount,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -350,7 +350,7 @@ class _PetExpenseFormState extends State<_PetExpenseForm> {
             if (amount == null || !amount.isFinite || amount <= 0) return 'Enter an amount greater than zero';
             return null;
           },
-          decoration: const InputDecoration(hintText: '0.00', prefixText: '₹ '),
+          decoration: InputDecoration(hintText: '0.00', prefixText: '${OwnerProfileStore.instance.currencySymbol} '),
         ),
         const SizedBox(height: AppSpacing.sm),
         _fieldLabel('Repeat expense'),
