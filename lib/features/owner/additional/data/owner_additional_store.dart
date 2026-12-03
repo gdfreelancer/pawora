@@ -47,8 +47,8 @@ class OwnerAdditionalStore extends ChangeNotifier {
     return switch (repeat) {
       'Daily' => current.add(const Duration(days: 1)),
       'Weekly' => current.add(const Duration(days: 7)),
-      'Monthly' => DateTime(current.year, current.month + 1, current.day.clamp(1, DateTime(current.year, current.month + 2, 0).day), current.hour, current.minute),
-      'Yearly' => DateTime(current.year + 1, current.month, current.day.clamp(1, DateTime(current.year + 1, current.month + 1, 0).day), current.hour, current.minute),
+      'Monthly' => DateTime(current.year, current.month + 1, current.day.clamp(1, DateTime(current.year, current.month + 2, 0).day).toInt(), current.hour, current.minute),
+      'Yearly' => DateTime(current.year + 1, current.month, current.day.clamp(1, DateTime(current.year + 1, current.month + 1, 0).day).toInt(), current.hour, current.minute),
       _ => current,
     };
   }
