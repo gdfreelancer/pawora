@@ -7,6 +7,7 @@ import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/app_select_field.dart';
 import '../../../core/widgets/app_date_field.dart';
 import '../domain/doctor_models.dart';
+import '../data/doctor_store.dart';
 import '../../../core/data/pet_attribute_catalog_store.dart';
 
 class PatientFormSheet extends StatefulWidget {
@@ -113,12 +114,24 @@ class _PatientFormSheetState extends State<PatientFormSheet> {
 
   void _save() {
     if (!_formKey.currentState!.validate()) return;
+    final weightText = _weight.text.trim();
+    final weight = weightText.isEmpty ? null : double.tryParse(weightText);
+    if (weightText.isNotEmpty && (weight == null || !weight.isFinite || weight <= 0)) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Enter a valid weight greater than zero.')));
+      return;
+    }
+    final microchip = _microchip.text.trim().toLowerCase();
+    if (microchip.isNotEmpty && DoctorStore.instance.patients.any((item) =>
+        item.id != widget.patient?.id && item.microchip.trim().toLowerCase() == microchip)) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('This microchip number is already assigned to another patient.')));
+      return;
+    }
     final old = widget.patient;
     final patient = DoctorPatient(
       id: old?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
       name: _name.text.trim(), species: _species, speciesName: _speciesName, breed: _breed.text.trim(), color: _color.text.trim(),
       gender: _gender, dateOfBirth: _dob,
-      weightKg: double.tryParse(_weight.text.trim()), microchip: _microchip.text.trim(),
+      weightKg: weight, microchip: _microchip.text.trim(),
       allergies: _allergies.text.trim(), medicalNotes: _notes.text.trim(), notes: _generalNotes.text.trim(),
       ownerName: _owner.text.trim(), ownerPhone: _phone.text.trim(),
       ownerEmail: _email.text.trim(), emergencyContact: _emergencyName.text.trim(),
