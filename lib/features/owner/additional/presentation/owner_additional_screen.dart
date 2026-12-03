@@ -14,6 +14,7 @@ import '../../../../core/widgets/app_tab_selector.dart';
 import '../../../../core/presentation/status_settings_screen.dart';
 import '../../expenses/presentation/pet_expense_screen.dart';
 import '../../../feedback/presentation/feedback_screen.dart';
+import '../../../analytics/presentation/health_analytics_screen.dart';
 
 class OwnerAdditionalScreen extends StatefulWidget {
   const OwnerAdditionalScreen({super.key});
@@ -44,6 +45,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
            AppTabItem(label: 'Emergency', icon: LucideIcons.heartPulse),
            AppTabItem(label: 'Profile', icon: LucideIcons.userRound),
            AppTabItem(label: 'Feedback', icon: LucideIcons.messageCircle),
+           AppTabItem(label: 'Analytics', icon: LucideIcons.chartNoAxesCombined),
          ],
          selectedIndex: tab > 1 ? tab + 1 : tab,
          onChanged: (index) {
@@ -53,6 +55,9 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
            } else if (index == 5) {
              setState(() => tab = 0);
              Navigator.of(context).push(MaterialPageRoute(builder: (_) => const FeedbackScreen()));
+           } else if (index == 6) {
+             setState(() => tab = 0);
+             Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HealthAnalyticsScreen(isDoctor: false)));
            } else {
              setState(() => tab = index > 2 ? index - 1 : index);
            }
