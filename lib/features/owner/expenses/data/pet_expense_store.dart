@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
-import '../domain/pet_expense.dart';
+import '../domain/pet_expense.dart';\n\nclass PetExpenseBudget {\n  const PetExpenseBudget({required this.id, required this.amount, required this.month, this.petId});\n  final String id;\n  final double amount;\n  final DateTime month;\n  final String? petId;\n}
 
 class PetExpenseStore extends ChangeNotifier {
   PetExpenseStore._();
   static final instance = PetExpenseStore._();
 
-  final List<PetExpense> _expenses = [];
-  List<PetExpense> get expenses => List.unmodifiable(_expenses);
+  final List<PetExpense> _expenses = [];\n  final List<PetExpenseBudget> _budgets = [];
+  List<PetExpense> get expenses => List.unmodifiable(_expenses);\n  List<PetExpenseBudget> get budgets => List.unmodifiable(_budgets);\n\n  void saveBudget(PetExpenseBudget value) {\n    final index = _budgets.indexWhere((b) => b.id == value.id);\n    if (index < 0) { _budgets.add(value); } else { _budgets[index] = value; }\n    notifyListeners();\n  }\n  void removeBudget(String id) { _budgets.removeWhere((b) => b.id == id); notifyListeners(); }
 
   void add(PetExpense expense) {
     _expenses.add(expense);
