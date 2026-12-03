@@ -11,9 +11,26 @@ class OwnerProfileStore extends ChangeNotifier {
   String preferredClinic = '';
   String emergencyInstructions = '';
   String currencyCode = 'INR';
-  String get currencySymbol => switch (currencyCode) { 'USD' => '\
 
-  void update({required String name, required String email, required String phone, required String address, required String preferredClinic, required String emergencyInstructions, String? currencyCode}) {
+  String get currencySymbol => switch (currencyCode) {
+    'USD' => '\u0024',
+    'EUR' => '€',
+    'GBP' => '£',
+    'AED' => 'د.إ',
+    'CAD' => 'C\u0024',
+    'AUD' => 'A\u0024',
+    _ => '₹',
+  };
+
+  void update({
+    required String name,
+    required String email,
+    required String phone,
+    required String address,
+    required String preferredClinic,
+    required String emergencyInstructions,
+    String? currencyCode,
+  }) {
     this.name = name.trim().isEmpty ? 'Pet Parent' : name.trim();
     this.email = email.trim();
     this.phone = phone.trim();
@@ -21,42 +38,6 @@ class OwnerProfileStore extends ChangeNotifier {
     this.preferredClinic = preferredClinic.trim();
     this.emergencyInstructions = emergencyInstructions.trim();
     if (currencyCode != null) this.currencyCode = currencyCode;
-    notifyListeners();
-  }
-}
-, 'EUR' => '€', 'GBP' => '£', 'AED' => 'د.إ', 'CAD' => 'C
-
-  void update({required String name, required String email, required String phone, required String address, required String preferredClinic, required String emergencyInstructions}) {
-    this.name = name.trim().isEmpty ? 'Pet Parent' : name.trim();
-    this.email = email.trim();
-    this.phone = phone.trim();
-    this.address = address.trim();
-    this.preferredClinic = preferredClinic.trim();
-    this.emergencyInstructions = emergencyInstructions.trim();
-    notifyListeners();
-  }
-}
-, 'AUD' => 'A
-
-  void update({required String name, required String email, required String phone, required String address, required String preferredClinic, required String emergencyInstructions}) {
-    this.name = name.trim().isEmpty ? 'Pet Parent' : name.trim();
-    this.email = email.trim();
-    this.phone = phone.trim();
-    this.address = address.trim();
-    this.preferredClinic = preferredClinic.trim();
-    this.emergencyInstructions = emergencyInstructions.trim();
-    notifyListeners();
-  }
-}
-, _ => '₹' };
-
-  void update({required String name, required String email, required String phone, required String address, required String preferredClinic, required String emergencyInstructions}) {
-    this.name = name.trim().isEmpty ? 'Pet Parent' : name.trim();
-    this.email = email.trim();
-    this.phone = phone.trim();
-    this.address = address.trim();
-    this.preferredClinic = preferredClinic.trim();
-    this.emergencyInstructions = emergencyInstructions.trim();
     notifyListeners();
   }
 }
