@@ -51,7 +51,7 @@ class DoctorStore extends ChangeNotifier {
     _appointments.removeWhere((item) => item.patientId == id);
     _clinicalEntries.removeWhere((item) => item.patientId == id);
     _practiceRecords.removeWhere((item) => item.patientId == id);
-    _reminders.removeWhere((item) => item.patientId == id);
+    for (final item in _reminders.where((item) => item.patientId == id)) { unawaited(ReminderNotificationService.instance.cancel('doctor-task-${item.id}')); }\n    for (final item in _practiceRecords.where((item) => item.patientId == id)) { unawaited(ReminderNotificationService.instance.cancel('doctor-practice-${item.id}')); }\n    _reminders.removeWhere((item) => item.patientId == id);
     notifyListeners();
   }
 
@@ -97,7 +97,7 @@ class DoctorStore extends ChangeNotifier {
   }
 
 
-  void _syncAppointmentReminder(DoctorAppointment value) {
+  void _syncTaskReminder(DoctorReminder value) {\n    unawaited(ReminderNotificationService.instance.schedule(id: 'doctor-task-${value.id}', title: value.title, body: value.patientId == null ? value.category.label : '${value.category.label} • ${patientById(value.patientId!)?.name ?? 'Patient'}', scheduledAt: value.dueAt, enabled: !value.isCompleted));\n  }\n\n  void _syncPracticeReminder(DoctorPracticeRecord value) {\n    final due = value.dueDate;\n    final scheduledAt = due == null ? DateTime.now() : DateTime(due.year, due.month, due.day, 9);\n    final active = due != null && value.status != 'Completed' && value.status != 'Paid';\n    unawaited(ReminderNotificationService.instance.schedule(id: 'doctor-practice-${value.id}', title: '${value.kind.label} due: ${value.title}', body: 'A ${value.kind.label.toLowerCase()} item is due for ${patientById(value.patientId)?.name ?? 'your patient'}.', scheduledAt: scheduledAt, enabled: active));\n  }\n\n  bool hasAppointmentConflict(DoctorAppointment candidate) {\n    if (candidate.durationMinutes <= 0) return true;\n    final end = candidate.endDateTime;\n    return _appointments.any((existing) {\n      if (existing.id == candidate.id || existing.status == DoctorAppointmentStatus.cancelled || existing.status == DoctorAppointmentStatus.noShow || existing.status == DoctorAppointmentStatus.completed) return false;\n      final existingEnd = existing.endDateTime;\n      return candidate.dateTime.isBefore(existingEnd) && end.isAfter(existing.dateTime);\n    });\n  }\n\n  void _syncAppointmentReminder(DoctorAppointment value) {
     final scheduledAt = value.reminderCustomAt ?? value.dateTime.subtract(Duration(minutes: value.reminderLeadMinutes));
     unawaited(ReminderNotificationService.instance.schedule(id: 'doctor-appointment-${value.id}', title: 'Appointment reminder: ${value.title}', body: 'An appointment is coming up for ${patientById(value.patientId)?.name ?? 'your patient'}.', scheduledAt: scheduledAt, enabled: value.reminderEnabled));
   }
@@ -109,19 +109,19 @@ class DoctorStore extends ChangeNotifier {
     unawaited(ReminderNotificationService.instance.schedule(id: 'doctor-treatment-${value.id}', title: 'Treatment plan reminder: ${value.title}', body: 'A treatment plan is due for ${patientById(value.patientId)?.name ?? 'your patient'}.', scheduledAt: scheduledAt, enabled: value.reminderEnabled));
   }
 
-  void addReminder(DoctorReminder reminder) { _reminders.add(reminder); notifyListeners(); }
+  void addReminder(DoctorReminder reminder) { _reminders.add(reminder); _syncTaskReminder(reminder); notifyListeners(); }
   void updateReminder(DoctorReminder reminder) {
     final index = _reminders.indexWhere((item) => item.id == reminder.id);
-    if (index >= 0) { _reminders[index] = reminder; notifyListeners(); }
+    if (index >= 0) { _reminders[index] = reminder; _syncTaskReminder(reminder); notifyListeners(); }
   }
-  void removeReminder(String id) { _reminders.removeWhere((item) => item.id == id); notifyListeners(); }
+  void removeReminder(String id) { _reminders.removeWhere((item) => item.id == id); unawaited(ReminderNotificationService.instance.cancel('doctor-task-$id')); notifyListeners(); }
 
-  void addPracticeRecord(DoctorPracticeRecord record) { _practiceRecords.add(record); notifyListeners(); }
+  void addPracticeRecord(DoctorPracticeRecord record) { _practiceRecords.add(record); _syncPracticeReminder(record); notifyListeners(); }
   void updatePracticeRecord(DoctorPracticeRecord record) {
     final index = _practiceRecords.indexWhere((item) => item.id == record.id);
     if (index >= 0) { _practiceRecords[index] = record; notifyListeners(); }
   }
-  void removePracticeRecord(String id) { _practiceRecords.removeWhere((item) => item.id == id); notifyListeners(); }
+  void removePracticeRecord(String id) { _practiceRecords.removeWhere((item) => item.id == id); unawaited(ReminderNotificationService.instance.cancel('doctor-practice-$id')); notifyListeners(); }
   void updatePracticeProfile(DoctorPracticeProfile value) {
     practiceProfile.doctorName=value.doctorName; practiceProfile.clinicName=value.clinicName;
     practiceProfile.phone=value.phone; practiceProfile.email=value.email; practiceProfile.address=value.address;
