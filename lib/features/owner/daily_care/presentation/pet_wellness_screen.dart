@@ -26,7 +26,7 @@ class _PetWellnessScreenState extends State<PetWellnessScreen> {
     return Scaffold(appBar:AppBar(title:const Text('Daily wellness')),floatingActionButton:pets.isEmpty?null:FloatingActionButton.extended(onPressed:()=>_edit(context,pets),icon:const Icon(LucideIcons.plus),label:const Text('Log wellness'),backgroundColor:AppColors.primary,foregroundColor:Colors.white),body:pets.isEmpty?const Center(child:Text('Add a pet first.')):ListView(padding:const EdgeInsets.all(AppSpacing.lg),children:[
       AppSelectField<String>(label:'Pet',value:_petId!,items:pets.map((p)=>p.id).toList(),itemLabel:(id)=>pets.firstWhere((p)=>p.id==id).name,onChanged:(v)=>setState(()=>_petId=v)),
       const SizedBox(height:AppSpacing.md),
-      Row(children:[Expanded(child:_metric('Water today','${water} ml',LucideIcons.droplets)),const SizedBox(width:8),Expanded(child:_metric('Entries today',today.length.toString(),LucideIcons.heartPulse))]),
+      Row(children:[Expanded(child:_metric('Water today','${water} ml',LucideIcons.activity)),const SizedBox(width:8),Expanded(child:_metric('Entries today',today.length.toString(),LucideIcons.heartPulse))]),
       const SizedBox(height:AppSpacing.lg),
       Text('Wellness history',style:Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight:FontWeight.w900)),
       const SizedBox(height:AppSpacing.sm),
