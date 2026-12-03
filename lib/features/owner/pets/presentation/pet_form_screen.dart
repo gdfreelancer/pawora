@@ -134,7 +134,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
         const SizedBox(height: AppSpacing.md),
         _label('Weight (kg)'),
         TextFormField(controller: _weight, keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          validator: (v) => v != null && v.trim().isNotEmpty && double.tryParse(v) == null ? 'Enter a valid weight' : null,
+          validator: (v) { if (v == null || v.trim().isEmpty) return null; final value = double.tryParse(v); return value == null || !value.isFinite || value <= 0 ? 'Enter a weight greater than zero' : null; },
           decoration: const InputDecoration(hintText: 'e.g. 8.5')),
         const SizedBox(height: AppSpacing.md),
         _label('Color'),
