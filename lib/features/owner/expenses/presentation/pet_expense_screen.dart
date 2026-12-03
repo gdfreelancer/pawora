@@ -82,7 +82,7 @@ class _PetExpenseScreenState extends State<PetExpenseScreen> {
             Row(children: [
               Expanded(child: OutlinedButton.icon(onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PetExpenseBudgetScreen())), icon: const Icon(LucideIcons.chartBar, size: 17), label: const Text('Monthly budgets'))),
               const SizedBox(width: AppSpacing.sm),
-              Expanded(child: OutlinedButton.icon(onPressed: () => setState(() => _newestFirst = !_newestFirst), icon: const Icon(LucideIcons.clock, size: 17), label: Text(_newestFirst ? 'Newest first' : 'Oldest first'))),
+              Expanded(child: OutlinedButton.icon(onPressed: () => setState(() => _newestFirst = !_newestFirst), icon: const Icon(LucideIcons.calendarDays, size: 17), label: Text(_newestFirst ? 'Newest first' : 'Oldest first'))),
             ]),
             const SizedBox(height: AppSpacing.md),
             Row(children: [
