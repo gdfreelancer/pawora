@@ -33,6 +33,7 @@ dev_dependencies:
 flutter:
   uses-material-design: false
   assets:
+    - assets/app_icon/
     - assets/animations/
     - assets/images/pets/
     - assets/images/illustrations/
