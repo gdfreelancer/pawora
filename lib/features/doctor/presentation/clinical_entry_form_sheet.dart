@@ -163,6 +163,10 @@ class _ClinicalEntryFormSheetState extends State<ClinicalEntryFormSheet> {
 
   void _save() {
     if (!_formKey.currentState!.validate()) return;
+    if (_isTreatment && _followUp != null && DateTime(_followUp!.year, _followUp!.month, _followUp!.day).isBefore(DateTime(_date.year, _date.month, _date.day))) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Follow-up date cannot be earlier than the treatment start date.')));
+      return;
+    }
     final old = widget.entry;
     Navigator.pop(context, DoctorClinicalEntry(
       id: old?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
