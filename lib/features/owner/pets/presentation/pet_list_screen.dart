@@ -96,10 +96,10 @@ class _PetTile extends StatelessWidget {
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(pet.name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.text)),
         const SizedBox(height: 3),
-        Text('${pet.breed.isEmpty ? pet.speciesLabel : pet.breed} • ${pet.gender}',
+        Text('${pet.breed.isEmpty ? pet.speciesLabel : pet.breed} • ${pet.gender} • ${pet.status.label}',
           style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
         const SizedBox(height: 7),
-        Text(pet.ageLabel, style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.w800)),
+        Text(pet.ageLabel, style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.w800)),\n        const SizedBox(height: 4),\n        ClipRRect(borderRadius: BorderRadius.circular(6), child: LinearProgressIndicator(value: pet.profileCompleteness / 100, minHeight: 4, backgroundColor: AppColors.surfaceSoft, color: AppColors.primary)),
       ])),
       const Icon(LucideIcons.chevronRight, color: AppColors.textMuted, size: 20),
     ])),
