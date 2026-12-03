@@ -14,7 +14,7 @@ import '../../../../core/widgets/app_tab_selector.dart';
 import '../../../../core/presentation/status_settings_screen.dart';
 import '../../expenses/presentation/pet_expense_screen.dart';
 import '../../../feedback/presentation/feedback_screen.dart';
-import '../../../analytics/presentation/health_analytics_screen.dart';
+import '../../../analytics/presentation/health_analytics_screen.dart';\nimport '../../profile/presentation/owner_profile_screen.dart';
 
 class OwnerAdditionalScreen extends StatefulWidget {
   const OwnerAdditionalScreen({super.key});
@@ -52,7 +52,7 @@ class _OwnerAdditionalScreenState extends State<OwnerAdditionalScreen> {
            if (index == 2) {
              setState(() => tab = 0);
              Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PetExpenseScreen()));
-           } else if (index == 5) {
+           } else if (index == 4) {\n             setState(() => tab = 0);\n             Navigator.of(context).push(MaterialPageRoute(builder: (_) => const OwnerProfileScreen()));\n           } else if (index == 5) {
              setState(() => tab = 0);
              Navigator.of(context).push(MaterialPageRoute(builder: (_) => const FeedbackScreen()));
            } else if (index == 6) {
