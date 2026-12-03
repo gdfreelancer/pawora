@@ -54,7 +54,14 @@ class Pet {
   String color;
   String microchip;
   String notes;
-  String? imagePath;\n  String allergies;\n  String chronicConditions;\n  PetLifecycleStatus status;\n  int get profileCompleteness {\n    final checks = [name.isNotEmpty, breed.isNotEmpty, dateOfBirth != null, weightKg != null, color.isNotEmpty, microchip.isNotEmpty, allergies.isNotEmpty || chronicConditions.isNotEmpty];\n    return (checks.where((value) => value).length * 100 / checks.length).round();\n  }
+  String? imagePath;
+  String allergies;
+  String chronicConditions;
+  PetLifecycleStatus status;
+  int get profileCompleteness {
+    final checks = [name.isNotEmpty, breed.isNotEmpty, dateOfBirth != null, weightKg != null, color.isNotEmpty, microchip.isNotEmpty, allergies.isNotEmpty || chronicConditions.isNotEmpty];
+    return (checks.where((value) => value).length * 100 / checks.length).round();
+  }
 
   int? get ageInYears {
     final dob = dateOfBirth;
