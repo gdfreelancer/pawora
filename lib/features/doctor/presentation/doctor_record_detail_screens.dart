@@ -182,3 +182,53 @@ void _openPatient(BuildContext context, String id) {
 void _openTreatment(BuildContext context, String id) {
   Navigator.of(context).push(MaterialPageRoute(builder: (_) => DoctorTreatmentDetailScreen(entryId: id)));
 }
+
+
+class DoctorClinicalEntryDetailScreen extends StatelessWidget {
+  const DoctorClinicalEntryDetailScreen({super.key, required this.entryId});
+  final String entryId;
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: DoctorStore.instance,
+    builder: (context, _) {
+      final store = DoctorStore.instance;
+      final entry = store.clinicalEntries.where((item) => item.id == entryId).firstOrNull;
+      if (entry == null) return const Scaffold(body: Center(child: Text('Clinical record not found')));
+      final patient = store.patientById(entry.patientId);
+      return Scaffold(
+        appBar: AppBar(title: Text('${entry.kind.singular} details'), actions: [
+          IconButton(tooltip: 'Edit record', icon: const Icon(LucideIcons.pencil, color: AppColors.primary), onPressed: patient == null ? null : () async {
+            final updated = await ClinicalEntryFormSheet.show(context, kind: entry.kind, patients: store.patients, entry: entry);
+            if (updated != null) store.updateClinicalEntry(updated);
+          }),
+        ]),
+        body: ListView(padding: const EdgeInsets.all(AppSpacing.lg), children: [
+          _DetailCard(title: entry.title, subtitle: '${entry.date.day}/${entry.date.month}/${entry.date.year}', rows: [
+            _DetailRow('Diagnosis', _value(entry.diagnosis)),
+            _DetailRow('Symptoms', _value(entry.symptoms)),
+            _DetailRow('Findings / results', _value(entry.findings)),
+            _DetailRow('Assessment and plan', _value(entry.plan)),
+            _DetailRow('Medicine / treatment', _value(entry.medicine)),
+            _DetailRow('Dosage', _value(entry.dosage)),
+            _DetailRow('Frequency', _value(entry.frequency)),
+            _DetailRow('Duration', _value(entry.duration)),
+            _DetailRow('Instructions', _value(entry.instructions)),
+            _DetailRow('Side effects', _value(entry.sideEffects)),
+            _DetailRow('Treatment milestones', _value(entry.milestones)),
+            _DetailRow('Status', entry.status),
+            _DetailRow('Follow-up', entry.followUpDate == null ? 'Not scheduled' : '${entry.followUpDate!.day}/${entry.followUpDate!.month}/${entry.followUpDate!.year}'),
+            _DetailRow('Prescriber', _value(entry.prescriber)),
+            _DetailRow('Refills', _value(entry.refills)),
+            _DetailRow('Attachment reference', _value(entry.attachmentReference)),
+            _DetailRow('Notes', _value(entry.notes)),
+          ]),
+          if (patient != null) ...[
+            const SizedBox(height: AppSpacing.md),
+            _LinkedCard(title: patient.name, subtitle: '${patient.speciesLabel} • ${patient.ownerName}', onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => PatientDetailScreen(patientId: patient.id)))),
+          ],
+        ]),
+      );
+    },
+  );
+}
