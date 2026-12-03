@@ -26,7 +26,7 @@ class _PetExpenseBudgetScreenState extends State<PetExpenseBudgetScreen>{
       ...budgets.map((budget){
         final actual=store.expenses.where((e)=>e.date.year==_month.year&&e.date.month==_month.month&&(budget.petId==null||e.petId==budget.petId)).fold<double>(0,(sum,e)=>sum+e.amount);
         final pet=budget.petId==null?null:pets.where((p)=>p.id==budget.petId).firstOrNull;
-        final ratio=(actual/budget.amount).clamp(0.0,1.0);
+        final ratio=(actual/budget.amount).clamp(0.0,1.0).toDouble();
         final over=actual>budget.amount;
         return Padding(padding:const EdgeInsets.only(bottom:AppSpacing.sm),child:PaworaCard(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
           Row(children:[Expanded(child:Text(pet?.name??'All pets',style:const TextStyle(fontWeight:FontWeight.w900,color:AppColors.text))),AppRecordActions(onEdit:()=>_edit(context,pets,existing:budget),onDelete:()=>store.removeBudget(budget.id))]),
@@ -60,5 +60,5 @@ class _BudgetFormState extends State<_BudgetForm>{
     TextFormField(controller:_amount,keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:const InputDecoration(labelText:'Monthly budget (₹)',prefixText:'₹ '),validator:(v){final n=double.tryParse(v??'');return n==null||n<=0?'Enter an amount greater than zero':null;}),
     const SizedBox(height:AppSpacing.md),
     SizedBox(width:double.infinity,child:ElevatedButton(onPressed:_save,child:const Text('Save budget'))),
-  ]))));
+  ])));
 }
