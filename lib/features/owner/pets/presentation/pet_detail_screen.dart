@@ -71,7 +71,16 @@ class _PetDetailScreenState extends State<PetDetailScreen> {
         _InfoRow(label: 'Date of birth', value: pet.dateOfBirth == null ? 'Not added' : '${pet.dateOfBirth!.day}/${pet.dateOfBirth!.month}/${pet.dateOfBirth!.year}'),
         _InfoRow(label: 'Color', value: pet.color.isEmpty ? 'Not added' : pet.color),
         _InfoRow(label: 'Microchip', value: pet.microchip.isEmpty ? 'Not added' : pet.microchip),
+        _InfoRow(label: 'Status', value: pet.status.label),
+        _InfoRow(label: 'Allergies', value: pet.allergies.isEmpty ? 'None added' : pet.allergies),
+        _InfoRow(label: 'Chronic conditions', value: pet.chronicConditions.isEmpty ? 'None added' : pet.chronicConditions),
         _InfoRow(label: 'Notes', value: pet.notes.isEmpty ? 'No notes yet' : pet.notes, last: true),
+      ])),
+      const SizedBox(height: AppSpacing.md),
+      PaworaCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [Expanded(child: Text('Profile completeness', style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.text))), Text('${pet.profileCompleteness}%', style: const TextStyle(fontWeight: FontWeight.w900, color: AppColors.primary))]),
+        const SizedBox(height: 8),
+        LinearProgressIndicator(value: pet.profileCompleteness / 100, minHeight: 7, borderRadius: BorderRadius.circular(8), backgroundColor: AppColors.surfaceSoft, color: AppColors.primary),
       ])),
       const SizedBox(height: AppSpacing.lg),
       Row(children:[
