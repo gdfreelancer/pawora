@@ -9,7 +9,7 @@ import '../../../../core/widgets/pawora_card.dart';
 import '../../pets/data/pet_store.dart';
 import '../../pets/domain/pet.dart';
 import '../data/pet_expense_store.dart';
-import '../domain/pet_expense.dart';
+import '../domain/pet_expense.dart';\nimport 'pet_expense_budget_screen.dart';
 
 class PetExpenseScreen extends StatefulWidget {
   const PetExpenseScreen({super.key});
@@ -236,7 +236,7 @@ class _PetExpenseFormState extends State<_PetExpenseForm> {
     'Grooming', 'Accessories', 'Toys', 'Training', 'Boarding',
     'Insurance', 'Travel', 'Other',
   ];
-  static const _paymentMethods = ['Cash', 'Card', 'UPI', 'Bank transfer', 'Other'];
+  static const _paymentMethods = ['Cash', 'Card', 'UPI', 'Bank transfer', 'Other'];\n  static const _recurrences = ['Does not repeat', 'Weekly', 'Monthly', 'Quarterly', 'Yearly'];
 
   @override
   void initState() {
@@ -244,7 +244,7 @@ class _PetExpenseFormState extends State<_PetExpenseForm> {
     final expense = widget.existing;
     _petId = expense?.petId ?? widget.pets.first.id;
     _category = expense?.category ?? _categories.first;
-    _paymentMethod = expense?.paymentMethod ?? _paymentMethods.first;
+    _paymentMethod = expense?.paymentMethod ?? _paymentMethods.first;\n    _recurrence = expense?.recurrence ?? _recurrences.first;
     _date = expense?.date ?? DateTime.now();
     _title.text = expense?.title ?? '';
     _amount.text = expense == null ? '' : expense.amount.toStringAsFixed(2);
