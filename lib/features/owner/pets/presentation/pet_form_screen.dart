@@ -20,10 +20,10 @@ class PetFormScreen extends StatefulWidget {
 
 class _PetFormScreenState extends State<PetFormScreen> {
   final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _name, _breed, _weight, _color, _microchip, _notes;
+  late final TextEditingController _name, _breed, _weight, _color, _microchip, _notes, _allergies, _conditions;
   late PetSpecies _species;
   late String _speciesName;
-  late String _gender;
+  late String _gender;\n  late PetLifecycleStatus _status;
   DateTime? _dob;
   String? _imagePath;
   bool _saving = false;
@@ -38,7 +38,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
     _weight = TextEditingController(text: pet?.weightKg?.toString() ?? '');
     _color = TextEditingController(text: pet?.color ?? '');
     _microchip = TextEditingController(text: pet?.microchip ?? '');
-    _notes = TextEditingController(text: pet?.notes ?? '');
+    _notes = TextEditingController(text: pet?.notes ?? '');\n    _allergies = TextEditingController(text: pet?.allergies ?? '');\n    _conditions = TextEditingController(text: pet?.chronicConditions ?? '');\n    _status = pet?.status ?? PetLifecycleStatus.active;
     _species = pet?.species ?? PetSpecies.dog;
     _speciesName = pet?.speciesName ?? pet?.species.label ?? 'Dog';
     _gender = pet?.gender ?? 'Not specified';
@@ -52,7 +52,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
   void dispose() {
     PetAttributeCatalogStore.instance.removeListener(_refreshOptions);
     _name.dispose(); _breed.dispose(); _weight.dispose();
-    _color.dispose(); _microchip.dispose(); _notes.dispose();
+    _color.dispose(); _microchip.dispose(); _notes.dispose(); _allergies.dispose(); _conditions.dispose();
     super.dispose();
   }
 
@@ -81,7 +81,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
       name: _name.text.trim(), species: _species, speciesName: _speciesName, breed: _breed.text.trim(),
       gender: _gender, dateOfBirth: _dob, weightKg: double.tryParse(_weight.text.trim()),
       color: _color.text.trim(), microchip: _microchip.text.trim(),
-      notes: _notes.text.trim(), imagePath: _imagePath,
+      notes: _notes.text.trim(), imagePath: _imagePath,\n      allergies: _allergies.text.trim(), chronicConditions: _conditions.text.trim(), status: _status,
     ));
   }
 
@@ -105,7 +105,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
               child: const Icon(LucideIcons.camera, color: Colors.white, size: 17)),
           ]))),
         const SizedBox(height: AppSpacing.xs),
-        const Center(child: Text('Add a pet photo', style: TextStyle(color: AppColors.textMuted, fontSize: 12))),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [\n          TextButton.icon(onPressed: _pickPhoto, icon: const Icon(LucideIcons.imagePlus, size: 16), label: const Text('Choose photo')),\n          if (_imagePath != null) TextButton(onPressed: () => setState(() => _imagePath = null), child: const Text('Remove photo')),\n        ]),
         const SizedBox(height: AppSpacing.lg),
         _label('Pet name'),
         TextFormField(controller: _name, textCapitalization: TextCapitalization.words,
