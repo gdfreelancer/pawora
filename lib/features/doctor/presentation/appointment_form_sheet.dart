@@ -7,6 +7,7 @@ import '../../../core/widgets/primary_button.dart';
 import '../../../core/widgets/app_select_field.dart';
 import '../../../core/widgets/app_date_field.dart';
 import '../domain/doctor_models.dart';
+import '../data/doctor_store.dart';
 import '../../../core/notifications/record_reminder.dart';
 import '../../../core/notifications/reminder_settings_store.dart';
 import '../../../core/widgets/record_reminder_field.dart';
@@ -74,17 +75,27 @@ class _AppointmentFormSheetState extends State<AppointmentFormSheet> {
 
   void _save() {
     if (!_formKey.currentState!.validate()) return;
+    final duration = _endDateTime.difference(_dateTime).inMinutes;
+    if (duration <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Appointment end time must be after its start time.')));
+      return;
+    }
     final old = widget.appointment;
-    Navigator.pop(context, DoctorAppointment(
+    final candidate = DoctorAppointment(
       id: old?.id ?? DateTime.now().microsecondsSinceEpoch.toString(),
       patientId: _patientId, title: _title.text.trim(), dateTime: _dateTime,
-      durationMinutes: _endDateTime.difference(_dateTime).inMinutes, reason: _reason.text.trim(), notes: _notes.text.trim(),
+      durationMinutes: duration, reason: _reason.text.trim(), notes: _notes.text.trim(),
       status: old?.status ?? DoctorAppointmentStatus.scheduled,
       statusName: old?.statusName,
       reminderEnabled: _reminderEnabled,
       reminderLeadMinutes: _reminderLeadMinutes,
       reminderCustomAt: _reminderCustomAt,
-    ));
+    );
+    if (DoctorStore.instance.hasAppointmentConflict(candidate)) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('This time overlaps another active appointment. Choose a different time.')));
+      return;
+    }
+    Navigator.pop(context, candidate);
   }
 
   @override
