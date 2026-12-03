@@ -111,7 +111,7 @@ class _PetFormScreenState extends State<PetFormScreen> {
           ]))),
         const SizedBox(height: AppSpacing.xs),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          TextButton.icon(onPressed: _pickPhoto, icon: const Icon(LucideIcons.imagePlus, size: 16), label: const Text('Choose photo')),
+          TextButton.icon(onPressed: _pickPhoto, icon: const Icon(LucideIcons.camera, size: 16), label: const Text('Choose photo')),
           if (_imagePath != null) TextButton(onPressed: () => setState(() => _imagePath = null), child: const Text('Remove photo')),
         ]),
         const SizedBox(height: AppSpacing.lg),
