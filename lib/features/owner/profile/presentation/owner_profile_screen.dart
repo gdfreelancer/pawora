@@ -53,7 +53,18 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen> {
       const SizedBox(height:AppSpacing.md),
       SizedBox(width:double.infinity,child:ElevatedButton.icon(onPressed:_save,icon:const Icon(LucideIcons.check,size:18),label:const Text('Save profile'))),
       const SizedBox(height:AppSpacing.sm),
-      const Text('Profile details are currently held in memory for this app session. They are not uploaded or saved to a database.',style:TextStyle(fontSize:11,color:AppColors.textMuted)),\n      const SizedBox(height:AppSpacing.lg),\n      PaworaCard(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[\n        const Text('Help & app information',style:TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),\n        const SizedBox(height:AppSpacing.sm),\n        const ListTile(contentPadding:EdgeInsets.zero,leading:Icon(LucideIcons.bellRing,color:AppColors.primary),title:Text('Reminders'),subtitle:Text('Manage default appointment and treatment reminders from More → Settings.')),\n        const ListTile(contentPadding:EdgeInsets.zero,leading:Icon(LucideIcons.calendarDays,color:AppColors.primary),title:Text('Calendar'),subtitle:Text('Switch between day, week and month views to review pet appointments and treatment plans.')),\n        const ListTile(contentPadding:EdgeInsets.zero,leading:Icon(LucideIcons.fileHeart,color:AppColors.primary),title:Text('Health reports'),subtitle:Text('Open a pet profile and use the report action to preview or share a PDF health summary.')),\n        const Divider(),\n        const Text('Pawora • Every Paw Matters',style:TextStyle(fontWeight:FontWeight.w800,color:AppColors.text)),\n        const Text('Version 1.0.0+1',style:TextStyle(fontSize:12,color:AppColors.textMuted)),\n      ])),
+      const Text('Profile details are currently held in memory for this app session. They are not uploaded or saved to a database.',style:TextStyle(fontSize:11,color:AppColors.textMuted)),
+      const SizedBox(height:AppSpacing.lg),
+      PaworaCard(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        const Text('Help & app information',style:TextStyle(fontWeight:FontWeight.w900,color:AppColors.text)),
+        const SizedBox(height:AppSpacing.sm),
+        const ListTile(contentPadding:EdgeInsets.zero,leading:Icon(LucideIcons.bellRing,color:AppColors.primary),title:Text('Reminders'),subtitle:Text('Manage default appointment and treatment reminders from More → Settings.')),
+        const ListTile(contentPadding:EdgeInsets.zero,leading:Icon(LucideIcons.calendarDays,color:AppColors.primary),title:Text('Calendar'),subtitle:Text('Switch between day, week and month views to review pet appointments and treatment plans.')),
+        const ListTile(contentPadding:EdgeInsets.zero,leading:Icon(LucideIcons.fileHeart,color:AppColors.primary),title:Text('Health reports'),subtitle:Text('Open a pet profile and use the report action to preview or share a PDF health summary.')),
+        const Divider(),
+        const Text('Pawora • Every Paw Matters',style:TextStyle(fontWeight:FontWeight.w800,color:AppColors.text)),
+        const Text('Version 1.0.0+1',style:TextStyle(fontSize:12,color:AppColors.textMuted)),
+      ])),
     ])),
   );
   Widget _field(String label,TextEditingController controller,{bool required=false,TextInputType type=TextInputType.text,int lines=1})=>Padding(padding:const EdgeInsets.only(bottom:AppSpacing.md),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Padding(padding:const EdgeInsets.only(bottom:5),child:Text(label,style:const TextStyle(fontWeight:FontWeight.w800,color:AppColors.text))),TextFormField(controller:controller,keyboardType:type,minLines:lines,maxLines:lines,textCapitalization:TextCapitalization.sentences,validator:(v)=>required&&(v==null||v.trim().isEmpty)?'Enter $label':null,decoration:InputDecoration(hintText:label))]));
