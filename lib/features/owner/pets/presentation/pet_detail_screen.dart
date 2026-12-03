@@ -54,7 +54,7 @@ class _PetDetailScreenState extends State<PetDetailScreen> {
         const SizedBox(height: AppSpacing.md),
         Text(pet.name, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900)),
         const SizedBox(height: 4),
-        Text('${pet.breed.isEmpty ? pet.speciesLabel : pet.breed} • ${pet.gender}',
+        Text('${pet.breed.isEmpty ? pet.speciesLabel : pet.breed} • ${pet.gender} • ${pet.status.label}',
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.textMuted)),
         const SizedBox(height: AppSpacing.md),
         Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [
